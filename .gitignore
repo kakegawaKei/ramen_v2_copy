@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+*.tmp
+*.svg
+*.import
+*.otf
+*.png
+*.jpg
+assets/
