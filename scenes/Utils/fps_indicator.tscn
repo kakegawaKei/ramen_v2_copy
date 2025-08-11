@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://txix3stk3asb"]
+
+[ext_resource type="Script" uid="uid://bqvp4b5s8b1t4" path="res://scenes/Utils/fps_indicator.gd" id="1_1a5gk"]
+
+[node name="FpsIndicator" type="Label"]
+script = ExtResource("1_1a5gk")

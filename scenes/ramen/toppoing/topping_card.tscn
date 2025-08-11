@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://bb7oj6s262pny"]
+
+[ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/ramen/toppoing/topping_card.gd" id="1_5bdnv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdnv"]
+size = Vector2(146.5, 216)
+
+[node name="topping_card" type="Area2D"]
+priority = 1
+script = ExtResource("1_5bdnv")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 146.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.14902, 0.294118, 0.458824, 1)
+
+[node name="Selected" type="ColorRect" parent="."]
+visible = false
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 149.0
+offset_bottom = 212.0
+mouse_filter = 2
+color = Color(0.477351, 0.0984949, 0.396704, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+position = Vector2(73.75, 108)
+shape = SubResource("RectangleShape2D_5bdnv")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0

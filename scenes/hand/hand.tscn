@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgbx0xohbbxe7"]
+
+[ext_resource type="Script" uid="uid://c5kowrac84s1n" path="res://scenes/hand/hand.gd" id="1_jhnrk"]
+[ext_resource type="Texture2D" uid="uid://1e2t5scsy04u" path="res://assets/my_assets/images/hand.png" id="1_pvaie"]
+
+[node name="Hand" type="Node2D"]
+z_index = 20
+script = ExtResource("1_jhnrk")
+
+[node name="Hand" type="Sprite2D" parent="."]
+position = Vector2(48, 59)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_pvaie")
+
+[node name="action_name" type="Label" parent="."]
+offset_left = 92.0
+offset_top = -89.0
+offset_right = 132.0
+offset_bottom = -41.0

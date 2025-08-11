@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3 uid="uid://dvqa8hb5bnv5v"]
+
+[ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
+[ext_resource type="PackedScene" uid="uid://txix3stk3asb" path="res://scenes/Utils/fps_indicator.tscn" id="3_7vl8c"]
+[ext_resource type="Texture2D" uid="uid://pgx3x2a7b2ch" path="res://assets/my_assets/images/main.png" id="4_3gaqk"]
+[ext_resource type="Script" uid="uid://ch5lhrx4dvxi6" path="res://scenes/kitchen/kitchen.gd" id="4_ap21y"]
+[ext_resource type="Script" uid="uid://blwlcr8rq103b" path="res://scenes/kitchen/ramen_indicator.gd" id="5_ap21y"]
+[ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/kitchen/CardPlace.tscn" id="5_bm8ic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
+size = Vector2(1051, 442)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3gaqk"]
+font_size = 24
+font_color = Color(0.054902, 0.0666667, 0.121569, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_n7h7b")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_3gaqk")
+
+[node name="FpsIndicator" parent="." instance=ExtResource("3_7vl8c")]
+offset_right = 51.0
+offset_bottom = 23.0
+
+[node name="kitchen" type="Node2D" parent="."]
+script = ExtResource("4_ap21y")
+
+[node name="CardPlace" parent="kitchen" instance=ExtResource("5_bm8ic")]
+position = Vector2(632, 621)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/CardPlace"]
+position = Vector2(525.5, 221)
+shape = SubResource("RectangleShape2D_bm8ic")
+
+[node name="RamenIndicator" type="Label" parent="kitchen"]
+offset_left = 108.0
+offset_top = 231.0
+offset_right = 362.0
+offset_bottom = 413.0
+text = "調理予定のラーメン
+Color/ BaeScore/ Mult
+Newness/0/0
+Volume/0/0
+Tasste/0/0"
+label_settings = SubResource("LabelSettings_3gaqk")
+script = ExtResource("5_ap21y")
