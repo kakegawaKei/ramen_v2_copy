@@ -1,13 +1,15 @@
 class_name ToppingData
 
-var score:int= 0:
-	set(v):
-		score = v
-	get:
-		return score
+var topping_id:String
+var topping_name:String
+
+var score:int= 0
 		
 var colors:Array = []:
 	set(arr):
 		colors = arr
 	get:
 		return colors.duplicate()
+
+var category: String
+var rarity

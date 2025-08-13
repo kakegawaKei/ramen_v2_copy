@@ -21,5 +21,8 @@ func add_card(card:ToppingCard):
 	var y = idx_y * h
 	
 	cards.append(card)
-	add_child(card)
+	
+	#card.get_parent().remove_child(card)        # aからbを外す
+	add_child(card)  
+	
 	card.global_position = global_position + Vector2(x,y)

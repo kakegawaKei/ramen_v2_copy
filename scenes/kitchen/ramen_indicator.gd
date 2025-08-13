@@ -5,4 +5,5 @@ func _ready():
 	
 
 func _on_kitchen__select_topping(data:ToppingData):
+	pass
 	

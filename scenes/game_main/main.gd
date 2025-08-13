@@ -27,6 +27,9 @@ func start_stage() -> void:
 		card.set_data(data)
 		$kitchen/CardPlace.add_card(card)
 
+	var ramen_scene = load("res://scenes/ramen/ramen.tscn")
+	$"/root/Main/kitchen".set_ramen(ramen_scene.instantiate())
+
 func _run_stage_loop() -> void:
 	while not cleared:
 		customer_count += 1

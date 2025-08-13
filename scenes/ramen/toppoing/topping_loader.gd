@@ -1,0 +1,46 @@
+class_name ToppingLoader
+extends RefCounted
+
+
+var topping_data
+
+var topping_card_scene = preload("res://scenes/ramen/toppoing/topping_card.tscn")
+var topping_textures = {}
+var is_init = false
+	
+func init():
+	is_init = true
+	topping_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/ramen/topping.json"))
+
+func create_topping_data(topping_id:String):
+	if not is_init:
+		init()
+		
+	var product = ToppingData.new()
+	
+	var colors = []
+	for c in topping_data[topping_id]["colors_array"]:
+		if c == "":
+			continue
+		if c not in GameSetting.topping_colors:
+			push_error("no such color ", c, " in ", topping_id)
+			return null	
+		colors.append(c)
+	product.colors = colors
+
+	product.rarity = topping_data[topping_id]["rarity"]
+	product.score = topping_data[topping_id]["score"]
+	product.category = topping_data[topping_id]["category"]
+	
+	product.topping_id = topping_id
+	product.topping_name = topping_data[topping_id]["parts_name"]
+	
+	return product
+
+func create_topping_card(topping_id:String) -> ToppingCard:
+	var data = create_topping_data(topping_id)
+	var product = topping_card_scene.instantiate()
+	product.set_data(data)
+	
+	return product
+	

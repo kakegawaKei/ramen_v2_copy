@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://6y54jx8vrt1a"]
+
+[ext_resource type="Script" uid="uid://djvwp0skitmg7" path="res://scenes/ramen/toppoing/debug_topping_loader.gd" id="1_ang76"]
+[ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/kitchen/CardPlace.tscn" id="2_jxdmx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tihem"]
+size = Vector2(1716, 881)
+
+[node name="DebugToppingLoader" type="Node2D"]
+script = ExtResource("1_ang76")
+
+[node name="CardPlace" parent="." instance=ExtResource("2_jxdmx")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardPlace"]
+position = Vector2(901, 538)
+shape = SubResource("RectangleShape2D_tihem")

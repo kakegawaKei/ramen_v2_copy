@@ -1,0 +1,171 @@
+{
+  "soup1_syoyu": {
+	"topping_id": "soup1_syoyu",
+	"parts_name": "SYOYU_SOUP",
+	"category": "soup",
+	"rarity": 1,
+	"score": 6,
+	"colors_array": [
+	  "",
+	  "",
+	  "newness",
+	  ""
+	]
+  },
+  "soup2_sio": {
+	"topping_id": "soup2_sio",
+	"parts_name": "SIO_SOUP",
+	"category": "soup",
+	"rarity": 1,
+	"score": 6,
+	"colors_array": [
+	  "",
+	  "volume",
+	  "",
+	  ""
+	]
+  },
+  "t01_sheet": {
+	"topping_id": "t01_sheet",
+	"parts_name": "t01_sheet",
+	"category": "topping",
+	"rarity": 0,
+	"score": 1,
+	"colors_array": [
+	  "",
+	  "",
+	  "newness",
+	  ""
+	]
+  },
+  "t02_junck": {
+	"topping_id": "t02_junck",
+	"parts_name": "t02_junck",
+	"category": "topping",
+	"rarity": 0,
+	"score": 2,
+	"colors_array": [
+	  "",
+	  "",
+	  "",
+	  "white"
+	]
+  },
+  "t11_negi": {
+	"topping_id": "t11_negi",
+	"parts_name": "t11_negi",
+	"category": "topping",
+	"rarity": 1,
+	"score": 6,
+	"colors_array": [
+	  "taste",
+	  "",
+	  "",
+	  ""
+	]
+  },
+  "t12_buta": {
+	"topping_id": "t12_buta",
+	"parts_name": "t12_buta",
+	"category": "topping",
+	"rarity": 1,
+	"score": 3,
+	"colors_array": [
+	  "taste",
+	  "volume",
+	  "",
+	  ""
+	]
+  },
+  "t13_tamago": {
+	"topping_id": "t13_tamago",
+	"parts_name": "t13_tamago",
+	"category": "topping",
+	"rarity": 1,
+	"score": 6,
+	"colors_array": [
+	  "",
+	  "volume",
+	  "",
+	  ""
+	]
+  },
+  "t14_kurage": {
+	"topping_id": "t14_kurage",
+	"parts_name": "t14_kurage",
+	"category": "topping",
+	"rarity": 1,
+	"score": 6,
+	"colors_array": [
+	  "",
+	  "",
+	  "newness",
+	  ""
+	]
+  },
+  "t15_nori": {
+	"topping_id": "t15_nori",
+	"parts_name": "t15_nori",
+	"category": "topping",
+	"rarity": 1,
+	"score": 12,
+	"colors_array": [
+	  "",
+	  "",
+	  "",
+	  "white"
+	]
+  },
+  "t21_menma": {
+	"topping_id": "t21_menma",
+	"parts_name": "t21_menma",
+	"category": "topping",
+	"rarity": 2,
+	"score": 12,
+	"colors_array": [
+	  "taste",
+	  "",
+	  "",
+	  ""
+	]
+  },
+  "t22_ebi": {
+	"topping_id": "t22_ebi",
+	"parts_name": "t22_ebi",
+	"category": "topping",
+	"rarity": 2,
+	"score": 12,
+	"colors_array": [
+	  "",
+	  "volume",
+	  "",
+	  ""
+	]
+  },
+  "t23_icecream": {
+	"topping_id": "t23_icecream",
+	"parts_name": "t23_icecream",
+	"category": "topping",
+	"rarity": 2,
+	"score": 0,
+	"colors_array": [
+	  "",
+	  "",
+	  "newness",
+	  ""
+	]
+  },
+  "t41_legendbuta": {
+	"topping_id": "t41_legendbuta",
+	"parts_name": "t41_legendbuta",
+	"category": "topping",
+	"rarity": 4,
+	"score": 48,
+	"colors_array": [
+	  "",
+	  "",
+	  "",
+	  "white"
+	]
+  }
+}

@@ -1,6 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://bd73vdmojbcja"]
+[gd_scene load_steps=3 format=3 uid="uid://bd73vdmojbcja"]
 
 [ext_resource type="Script" uid="uid://d3yvwxhllm1jv" path="res://scenes/ramen/ramen.gd" id="1_8q6kl"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_8q6kl"]
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
 [node name="Ramen" type="Node2D"]
 script = ExtResource("1_8q6kl")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_8q6kl")
