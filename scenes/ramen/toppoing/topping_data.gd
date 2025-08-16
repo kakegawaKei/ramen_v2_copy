@@ -13,3 +13,5 @@ var colors:Array = []:
 
 var category: String
 var rarity
+
+var topping_effects:Array[ToppingEffect] = []

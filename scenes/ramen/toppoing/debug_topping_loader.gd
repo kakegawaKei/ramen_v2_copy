@@ -2,6 +2,10 @@ extends Node2D
 
 func _ready():
 	
+	call_deferred("main")
+	
+	
+func main():
 	var loader = ToppingLoader.new()
 	
 	#var topping_data = loader.create_topping_data("t02_junck")
@@ -13,8 +17,10 @@ func _ready():
 	var pl = PackLoader.new()
 	pl.init()
 	
-	for i in 4:
+	await get_tree().create_timer(3).timeout
+	for i in 9:
 		var pack = pl.create_topping_pack("pack01_normal")
-		for c in pack.open_pack():
-			$CardPlace.add_card(c)
+		#print(pack)
+		$CardPlace.add_cards(pack.open_pack())
 			#print(c)
+		await get_tree().create_timer(1).timeout

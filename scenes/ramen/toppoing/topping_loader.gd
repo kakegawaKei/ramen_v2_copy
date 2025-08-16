@@ -18,15 +18,11 @@ func create_topping_data(topping_id:String):
 		
 	var product = ToppingData.new()
 	
-	var colors = []
-	for c in topping_data[topping_id]["colors_array"]:
-		if c == "":
-			continue
-		if c not in GameSetting.topping_colors:
-			push_error("no such color ", c, " in ", topping_id)
-			return null	
-		colors.append(c)
-	product.colors = colors
+	var c =  topping_data[topping_id]["color"]
+	if c not in GameSetting.topping_colors:
+		push_error("no such color ", c, " in ", topping_id)
+		return null	
+	product.colors = [c]
 
 	product.rarity = topping_data[topping_id]["rarity"]
 	product.score = topping_data[topping_id]["score"]
@@ -35,7 +31,15 @@ func create_topping_data(topping_id:String):
 	product.topping_id = topping_id
 	product.topping_name = topping_data[topping_id]["parts_name"]
 	
+	if "effect_id" in topping_data[topping_id]:
+		var effect_id = topping_data[topping_id]["effect_id"]
+		var effect_scale = 0
+		if "effect_scale" in topping_data[topping_id]:
+			effect_scale =  topping_data[topping_id]["effect_scale"]
+		product.topping_effects.append(ToppingEffect.create(effect_id, effect_scale))
 	return product
+	
+	
 
 func create_topping_card(topping_id:String) -> ToppingCard:
 	var data = create_topping_data(topping_id)

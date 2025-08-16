@@ -17,15 +17,15 @@ func start_stage() -> void:
 	customer_count = 0
 	# ステージ初期化処理
 	
-	# カードを配る
-	var card_scene = load("res://scenes/ramen/toppoing/topping_card.tscn")
-	for i in 10:
-		var card:ToppingCard = card_scene.instantiate()
-		var data = ToppingData.new()
-		data.colors = ["newness"]
-		data.score = 1
-		card.set_data(data)
-		$kitchen/CardPlace.add_card(card)
+	## カードを配る
+	#var card_scene = load("res://scenes/ramen/toppoing/topping_card.tscn")
+	#for i in 10:
+		#var card:ToppingCard = card_scene.instantiate()
+		#var data = ToppingData.new()
+		#data.colors = ["newness"]
+		#data.score = 1
+		#card.set_data(data)
+		#$kitchen/CardPlace.add_card(card)
 
 	var ramen_scene = load("res://scenes/ramen/ramen.tscn")
 	$"/root/Main/kitchen".set_ramen(ramen_scene.instantiate())

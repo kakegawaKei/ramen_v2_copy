@@ -1,171 +1,114 @@
 {
-  "soup1_syoyu": {
-	"topping_id": "soup1_syoyu",
-	"parts_name": "SYOYU_SOUP",
-	"category": "soup",
-	"rarity": 1,
-	"score": 6,
-	"colors_array": [
-	  "",
-	  "",
-	  "newness",
-	  ""
-	]
-  },
-  "soup2_sio": {
-	"topping_id": "soup2_sio",
-	"parts_name": "SIO_SOUP",
-	"category": "soup",
-	"rarity": 1,
-	"score": 6,
-	"colors_array": [
-	  "",
-	  "volume",
-	  "",
-	  ""
-	]
-  },
-  "t01_sheet": {
-	"topping_id": "t01_sheet",
-	"parts_name": "t01_sheet",
+  "t_atuage": {
+	"topping_id": "t_atuage",
+	"parts_name": "t_atuage",
 	"category": "topping",
-	"rarity": 0,
+	"rarity": 1,
 	"score": 1,
-	"colors_array": [
-	  "",
-	  "",
-	  "newness",
-	  ""
-	]
+	"color": "taste"
   },
-  "t02_junck": {
-	"topping_id": "t02_junck",
-	"parts_name": "t02_junck",
+  "t_negi": {
+	"topping_id": "t_negi",
+	"parts_name": "t_negi",
 	"category": "topping",
-	"rarity": 0,
+	"rarity": 2,
 	"score": 2,
-	"colors_array": [
-	  "",
-	  "",
-	  "",
-	  "white"
-	]
+	"color": "taste",
+	"effect_id": "ef_wild"
   },
-  "t11_negi": {
-	"topping_id": "t11_negi",
-	"parts_name": "t11_negi",
+  "t_big_mennma": {
+	"topping_id": "t_big_mennma",
+	"parts_name": "t_big_mennma",
 	"category": "topping",
-	"rarity": 1,
-	"score": 6,
-	"colors_array": [
-	  "taste",
-	  "",
-	  "",
-	  ""
-	]
+	"rarity": 2,
+	"score": 2,
+	"color": "taste"
   },
-  "t12_buta": {
-	"topping_id": "t12_buta",
-	"parts_name": "t12_buta",
+  "t_tomato": {
+	"topping_id": "t_tomato",
+	"parts_name": "t_tomato",
 	"category": "topping",
-	"rarity": 1,
+	"rarity": 3,
 	"score": 3,
-	"colors_array": [
-	  "taste",
-	  "volume",
-	  "",
-	  ""
-	]
+	"color": "taste",
+	"effect_id": "ef_multiply",
+	"effect_scale": 2
   },
-  "t13_tamago": {
-	"topping_id": "t13_tamago",
-	"parts_name": "t13_tamago",
+  "t_junkmeat": {
+	"topping_id": "t_junkmeat",
+	"parts_name": "t_junkmeat",
 	"category": "topping",
 	"rarity": 1,
+	"score": 1,
+	"color": "volume"
+  },
+  "t_buta1": {
+	"topping_id": "t_buta1",
+	"parts_name": "t_buta1",
+	"category": "topping",
+	"rarity": 2,
+	"score": 2,
+	"color": "volume",
+	"effect_id": "ef_wild"
+  },
+  "t_tamago": {
+	"topping_id": "t_tamago",
+	"parts_name": "t_tamago",
+	"category": "topping",
+	"rarity": 2,
+	"score": 2,
+	"color": "volume"
+  },
+  "t_buta2": {
+	"topping_id": "t_buta2",
+	"parts_name": "t_buta2",
+	"category": "topping",
+	"rarity": 3,
+	"score": 5,
+	"color": "volume"
+  },
+  "t_sheet": {
+	"topping_id": "t_sheet",
+	"parts_name": "t_sheet",
+	"category": "topping",
+	"rarity": 1,
+	"score": 1,
+	"color": "newness",
+	"effect_id": "ef_wild"
+  },
+  "t_kurage": {
+	"topping_id": "t_kurage",
+	"parts_name": "t_kurage",
+	"category": "topping",
+	"rarity": 2,
+	"score": 2,
+	"color": "newness"
+  },
+  "t_ebi": {
+	"topping_id": "t_ebi",
+	"parts_name": "t_ebi",
+	"category": "topping",
+	"rarity": 2,
+	"score": 2,
+	"color": "newness"
+  },
+  "t_icecream": {
+	"topping_id": "t_icecream",
+	"parts_name": "t_icecream",
+	"category": "topping",
+	"rarity": 3,
+	"score": 3,
+	"color": "newness",
+	"effect_id": "ef_additional_play",
+	"effect_scale": 4
+  },
+  "t_legend_buta": {
+	"topping_id": "t_legend_buta",
+	"parts_name": "t_legend_buta",
+	"category": "topping",
+	"rarity": 5,
 	"score": 6,
-	"colors_array": [
-	  "",
-	  "volume",
-	  "",
-	  ""
-	]
-  },
-  "t14_kurage": {
-	"topping_id": "t14_kurage",
-	"parts_name": "t14_kurage",
-	"category": "topping",
-	"rarity": 1,
-	"score": 6,
-	"colors_array": [
-	  "",
-	  "",
-	  "newness",
-	  ""
-	]
-  },
-  "t15_nori": {
-	"topping_id": "t15_nori",
-	"parts_name": "t15_nori",
-	"category": "topping",
-	"rarity": 1,
-	"score": 12,
-	"colors_array": [
-	  "",
-	  "",
-	  "",
-	  "white"
-	]
-  },
-  "t21_menma": {
-	"topping_id": "t21_menma",
-	"parts_name": "t21_menma",
-	"category": "topping",
-	"rarity": 2,
-	"score": 12,
-	"colors_array": [
-	  "taste",
-	  "",
-	  "",
-	  ""
-	]
-  },
-  "t22_ebi": {
-	"topping_id": "t22_ebi",
-	"parts_name": "t22_ebi",
-	"category": "topping",
-	"rarity": 2,
-	"score": 12,
-	"colors_array": [
-	  "",
-	  "volume",
-	  "",
-	  ""
-	]
-  },
-  "t23_icecream": {
-	"topping_id": "t23_icecream",
-	"parts_name": "t23_icecream",
-	"category": "topping",
-	"rarity": 2,
-	"score": 0,
-	"colors_array": [
-	  "",
-	  "",
-	  "newness",
-	  ""
-	]
-  },
-  "t41_legendbuta": {
-	"topping_id": "t41_legendbuta",
-	"parts_name": "t41_legendbuta",
-	"category": "topping",
-	"rarity": 4,
-	"score": 48,
-	"colors_array": [
-	  "",
-	  "",
-	  "",
-	  "white"
-	]
+	"color": "volume",
+	"effect_id": "ef_wild"
   }
 }

@@ -1,22 +1,25 @@
-[gd_scene load_steps=3 format=3 uid="uid://bb7oj6s262pny"]
+[gd_scene load_steps=5 format=3 uid="uid://bb7oj6s262pny"]
 
 [ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/ramen/toppoing/topping_card.gd" id="1_5bdnv"]
+[ext_resource type="Texture2D" uid="uid://df1q2x6bbq5v6" path="res://assets/my_assets/images/icons/icons.png" id="2_i0bs4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdnv"]
 size = Vector2(146.5, 216)
+
+[sub_resource type="LabelSettings" id="LabelSettings_i0bs4"]
+font_size = 32
 
 [node name="topping_card" type="Area2D"]
 priority = 1
 script = ExtResource("1_5bdnv")
 
 [node name="ColorRect" type="ColorRect" parent="."]
-visible = false
 offset_left = 3.0
 offset_top = 2.0
 offset_right = 146.0
 offset_bottom = 210.0
 mouse_filter = 2
-color = Color(0.14902, 0.294118, 0.458824, 1)
+color = Color(0.57, 0.57, 0.57, 1)
 
 [node name="Selected" type="ColorRect" parent="."]
 visible = false
@@ -28,10 +31,60 @@ mouse_filter = 2
 color = Color(0.477351, 0.0984949, 0.396704, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-z_index = 1
+visible = false
 position = Vector2(73.75, 108)
 shape = SubResource("RectangleShape2D_5bdnv")
 
-[node name="Label" type="Label" parent="."]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Score" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 51.0
+offset_right = 50.0
+offset_bottom = 96.0
+text = "10"
+label_settings = SubResource("LabelSettings_i0bs4")
+
+[node name="newness" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(20.375, 37.4951)
+scale = Vector2(0.120117, 0.120117)
+texture = ExtResource("2_i0bs4")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 258)
+
+[node name="taste" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(20.375, 37.4951)
+scale = Vector2(0.120117, 0.120117)
+texture = ExtResource("2_i0bs4")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 258)
+
+[node name="volume" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(19.375, 39.4951)
+scale = Vector2(0.120117, 0.120117)
+texture = ExtResource("2_i0bs4")
+region_enabled = true
+region_rect = Rect2(512, 0, 256, 256)
+
+[node name="Effect" type="Label" parent="."]
+offset_left = 7.0
+offset_top = 182.0
+offset_right = 47.0
+offset_bottom = 205.0
+text = "
+"
+
+[node name="Name" type="Label" parent="."]
+offset_left = 40.0
+offset_top = 20.0
+offset_right = 80.0
+offset_bottom = 43.0
+text = "10"
+
+[node name="Rality" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 48.0
+offset_bottom = 50.0
+text = "☆"

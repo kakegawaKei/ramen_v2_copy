@@ -1,28 +1,64 @@
 extends Area2D
+class_name CardPlace
+
+enum Type  {NONE, HAND, SELECTED}
 
 @export var n_rows = 2
 @export var n_columns = 6
-@export var card_limit = 12
+@export var card_limit = 24
+@export var type:= Type.NONE
 
 
 var cards: Array[ToppingCard] = []
 
-func add_card(card:ToppingCard):
+func add_card(new_card:ToppingCard, initial_position= global_position):
+	_add_card(new_card,initial_position)
+	_align_cards()
+	
+func add_cards(new_cards: Array[ToppingCard], initial_position= global_position):
+	for c in new_cards:
+		_add_card(c,initial_position)
+	_align_cards()
+	
+func _add_card(card:ToppingCard, initial_position):
 	if cards.size() >= card_limit:
 		push_error(self,"Hits card limitation ",card_limit)
-	
-	var idx_x:int = cards.size() % n_columns
-	var idx_y:int = floori(cards.size() / n_columns)
-	
-	var w = $CollisionShape2D.shape.size.x / n_columns
-	var h = $CollisionShape2D.shape.size.y / n_rows
-	
-	var x = idx_x * w
-	var y = idx_y * h
-	
+		return
 	cards.append(card)
-	
-	#card.get_parent().remove_child(card)        # aからbを外す
 	add_child(card)  
+	card.global_position = initial_position
+	card.place = self
+	#card.get_parent().remove_child(card)        # aからbを外す
 	
-	card.global_position = global_position + Vector2(x,y)
+func remove_card(card:ToppingCard):
+	cards.erase(card)
+	remove_child(card)  
+	_align_cards()
+	
+func _align_cards():
+	var w = $CollisionShape2D.shape.size.x / get_n_columns()
+	var h = $CollisionShape2D.shape.size.y / n_rows
+
+	for idx in cards.size():
+		var card = cards[idx]
+		var idx_x:int =idx % get_n_columns()
+		var idx_y:int = floori(idx / get_n_columns())
+		
+		var x = idx_x * w
+		var y = idx_y * h
+	
+		card.move_to(get_start_pos() + Vector2(x,y))
+
+		
+func get_n_columns():
+	if cards.size() <= n_rows * n_columns:
+		return n_columns
+	else:
+		return ceili( float(cards.size())/ n_rows)
+	
+func get_start_pos():
+	return $CollisionShape2D.global_position - $CollisionShape2D.shape.size / 2
+
+func can_add_pack(pack):
+	return pack.num_card + cards.size() <= card_limit
+		

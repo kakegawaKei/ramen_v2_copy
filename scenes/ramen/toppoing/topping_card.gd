@@ -1,9 +1,10 @@
 class_name ToppingCard
 extends Area2D
 
+
 var data:ToppingData
 var is_selected = false
-
+var place :CardPlace
 
 #func _ready():
 	#input_event.connect(_on_input_event)
@@ -24,7 +25,29 @@ func set_data(_data: ToppingData):
 	data = _data
 	
 	for c in data.colors:
-		$Label.text += c + "/"
+		if c != "white":
+			find_child(c).visible = true
+	
+	$Score.text = str(data.score)
+	$Name.text = data.topping_name
+	
+	$Effect.text = ""
+	
+	$Rality.text = ""
+	for i in data.rarity:
+		$Rality.text += "☆"
+	
+	for effect in data.topping_effects:
+		match effect.effect_id:
+			"ef_multiply":
+				$Effect.text += "x" + str(effect.scale)
+			"ef_additional_play":
+				$Effect.text += "+1 card"
+			"ef_wild":
+				$Effect.text += "Wild"
+				
 
-	$Label.text += "\n"
-	$Label.text += str(data.score)
+func move_to(v, duration = GameSetting.aBeat):
+	var tween = create_tween() 
+	tween.set_parallel()
+	tween.tween_property(self, "global_position", v, duration)
