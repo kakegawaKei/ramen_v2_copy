@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=14 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="PackedScene" uid="uid://txix3stk3asb" path="res://scenes/Utils/fps_indicator.tscn" id="3_7vl8c"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/card/CardPlace.tscn" id="5_bm8ic"]
 [ext_resource type="PackedScene" uid="uid://dxyqjr3qi55f" path="res://scenes/ramen/pack/pack_buttom.tscn" id="7_jg30g"]
 [ext_resource type="Script" uid="uid://dvs7w6i17l22r" path="res://scenes/game_main/cooking_start_button.gd" id="8_nfo7t"]
+[ext_resource type="PackedScene" uid="uid://clg61mrqe1ysf" path="res://scenes/game_main/score_indicator.tscn" id="9_1oqiu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
 size = Vector2(1051, 442)
@@ -79,3 +80,6 @@ script = ExtResource("8_nfo7t")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CookingStartButton"]
 position = Vector2(107, 30.5)
 shape = SubResource("RectangleShape2D_nfo7t")
+
+[node name="ScoreIndicator" parent="." instance=ExtResource("9_1oqiu")]
+position = Vector2(1460, 85)

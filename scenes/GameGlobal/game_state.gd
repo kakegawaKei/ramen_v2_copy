@@ -4,6 +4,8 @@ var rng :RandomNumberGenerator
 var  current_customer:Customer
 var current_ramen:Ramen
 
+var stage:Stage
+
 func _ready() -> void:
 	init_rnd(0)
 	
@@ -25,3 +27,6 @@ func cleanup_customer():
 func cleanup_ramen():
 	current_ramen.free()
 	current_ramen = null
+
+func set_stage(s):
+	stage = s

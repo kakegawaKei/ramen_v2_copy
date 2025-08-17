@@ -17,11 +17,15 @@ func start_stage() -> void:
 	cleared = false
 	customer_count = 0
 	# ステージ初期化処理
+	var stage = Stage.new()
+	stage.init("stage_id", "stage_lv")
+	GameState.set_stage(stage)
+	
+func pop_cusstomer():
 	
 	#客来店
 	var customer_card = load("res://scenes/card/customer_card.tscn").instantiate()
-	var cd = CustomerData.new()
-	cd.init()
+	var cd = GameState.stage.pop_customer_data()
 	customer_card.set_data(cd)
 	Cards_Selecteds.add_card(customer_card)
 	
@@ -37,40 +41,46 @@ func start_stage() -> void:
 
 	
 func _run_stage_loop() -> void:
+	start_stage()
 	while not cleared:
 		customer_count += 1
 
-		await start_stage()
+		await pop_cusstomer()
 		
 		#調理開始を待つ
 		await EventBus.state__start_cooking
 		#調理演出の終了を待つ
 		
 		# 3) 評価
-		#var score := evaluate(problem, solution)
+		#var score := 
+		await scoreing(GameState.current_customer, GameState.current_ramen)
 		#ui.show_evaluation(score)
 
 		# 4) クリア判定
 		#cleared = check_clear(score)
-		if not cleared:
-			#ui.show_try_again()
-			# UIの「次の問題へ」押下を待つ（または数秒待つでもOK）
-			await get_tree().create_timer(1).timeout
-			
 
 		# 5) ステージ終了処理
-		end_stage()
+		exit_custmer()
+		
+		if GameState.stage.is_finished():
+			await get_tree().create_timer(1).timeout
+			break
+	end_stage()
 
-func evaluate(problem, solution) -> Dictionary:
-	# --- ここをゲーム固有の採点に置き換える ---
-	#var ok := (problem == solution)   # ダミー判定
-	#return {"ok": ok, "detail": {}}
-	return {}
+func scoreing(customer:Customer,ramen:Ramen):
+	var score = ramen.get_score()
+	GameState.stage.add_score(score)
+	if score >= customer.data.target_score:
+		GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
+		
 
 func check_clear(score: Dictionary) -> bool:
 	return score.ok
 
-func end_stage() -> void:
+func exit_custmer():
 	Cards_Selecteds.cleanup()
 	GameState.cleanup_customer()
 	GameState.cleanup_ramen()
+	
+func end_stage() -> void:
+	pass

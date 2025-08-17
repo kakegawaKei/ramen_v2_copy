@@ -84,7 +84,6 @@ func check_playable_cards():
 			else:
 				last_colors = GameState.current_customer.data.colors
 				
-			print_debug(last_colors)
 			
 			var eq =  card.data.colors[0] in last_colors
 			for ef in card.data.topping_effects: 
