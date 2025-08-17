@@ -57,4 +57,7 @@ signal interaction__packbutton_clicked(pack: Node, info)
 #signal mode_changed(mode: Mode)              # 例：除去ボタン→REMOVE
 #signal turn_changed(is_player_turn: bool)    # ターン管理から通知
 
-signal kitchen__update_selected_toppings(datas:Array[ToppingData])
+signal kitchen__update_ramen(ramen:Ramen)
+signal interaction__cooking_start_button_clicked(button)
+
+signal state__start_cooking()

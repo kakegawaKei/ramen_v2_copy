@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bpqorikjkupnv"]
+
+[ext_resource type="Script" uid="uid://x8y1suuppwea" path="res://scenes/customer/customer.gd" id="1_8noaa"]
+
+[node name="Customer" type="Node2D"]
+script = ExtResource("1_8noaa")

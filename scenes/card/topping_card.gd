@@ -1,25 +1,21 @@
 class_name ToppingCard
-extends Area2D
+extends Card
 
 
 var data:ToppingData
-var is_selected = false
-var place :CardPlace
 
-#func _ready():
-	#input_event.connect(_on_input_event)
-func selected(v):
-	is_selected = v
-	
-	$Selected.visible = is_selected
+func _ready():	
+	type = Type.TOPPING
+
 	
 
 func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		# クリック情報を作ってEventBus経由で通知
-		var local_pos := to_local(event.position)
-		EventBus.interaction__card_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
-		print_debug("clicked")
+		if is_selectable:
+			# クリック情報を作ってEventBus経由で通知
+			var local_pos := to_local(event.position)
+			EventBus.interaction__card_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
+			print_debug("clicked")
 
 func set_data(_data: ToppingData):
 	data = _data
@@ -46,8 +42,3 @@ func set_data(_data: ToppingData):
 			"ef_wild":
 				$Effect.text += "Wild"
 				
-
-func move_to(v, duration = GameSetting.aBeat):
-	var tween = create_tween() 
-	tween.set_parallel()
-	tween.tween_property(self, "global_position", v, duration)

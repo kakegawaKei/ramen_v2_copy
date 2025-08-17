@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bb7oj6s262pny"]
 
-[ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/ramen/toppoing/topping_card.gd" id="1_5bdnv"]
+[ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/card/topping_card.gd" id="1_5bdnv"]
 [ext_resource type="Texture2D" uid="uid://df1q2x6bbq5v6" path="res://assets/my_assets/images/icons/icons.png" id="2_i0bs4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdnv"]
@@ -12,6 +12,7 @@ font_size = 32
 [node name="topping_card" type="Area2D"]
 priority = 1
 script = ExtResource("1_5bdnv")
+metadata/_custom_type_script = "uid://dg1oy3lvbfw0w"
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = 3.0
@@ -21,7 +22,7 @@ offset_bottom = 210.0
 mouse_filter = 2
 color = Color(0.57, 0.57, 0.57, 1)
 
-[node name="Selected" type="ColorRect" parent="."]
+[node name="Selectable" type="ColorRect" parent="."]
 visible = false
 offset_left = 6.0
 offset_top = 4.0

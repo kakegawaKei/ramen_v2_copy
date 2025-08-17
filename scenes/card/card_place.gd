@@ -9,18 +9,18 @@ enum Type  {NONE, HAND, SELECTED}
 @export var type:= Type.NONE
 
 
-var cards: Array[ToppingCard] = []
+var cards: Array[Card] = []
 
-func add_card(new_card:ToppingCard, initial_position= global_position):
+func add_card(new_card:Card, initial_position= global_position):
 	_add_card(new_card,initial_position)
 	_align_cards()
 	
-func add_cards(new_cards: Array[ToppingCard], initial_position= global_position):
+func add_cards(new_cards: Array[Card], initial_position= global_position):
 	for c in new_cards:
 		_add_card(c,initial_position)
 	_align_cards()
 	
-func _add_card(card:ToppingCard, initial_position):
+func _add_card(card:Card, initial_position):
 	if cards.size() >= card_limit:
 		push_error(self,"Hits card limitation ",card_limit)
 		return
@@ -28,9 +28,10 @@ func _add_card(card:ToppingCard, initial_position):
 	add_child(card)  
 	card.global_position = initial_position
 	card.place = self
+	card.selectable(true)
 	#card.get_parent().remove_child(card)        # aからbを外す
 	
-func remove_card(card:ToppingCard):
+func remove_card(card:Card):
 	cards.erase(card)
 	remove_child(card)  
 	_align_cards()
@@ -61,4 +62,19 @@ func get_start_pos():
 
 func can_add_pack(pack):
 	return pack.num_card + cards.size() <= card_limit
+		
+func get_cards(type:Card.Type) -> Array[Card]:
+	var res:Array[Card] = []
+	for card in cards:
+		if card.type == type:
+			res.append(card)
+	return res
+		
+func cleanup():
+	var _cards = cards.duplicate()
+	for card in _cards:
+		cards.erase(card)
+		remove_child(card)  
+		card.free()
+	_align_cards()
 		

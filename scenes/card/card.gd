@@ -1,0 +1,22 @@
+class_name Card
+extends Area2D
+
+enum Type {TOPPING,CUSTOMER,NONE}
+
+var type = Type.NONE
+
+var is_selectable = true
+var place :CardPlace
+
+func _ready():	
+	type = Type.TOPPING
+
+func selectable(v):
+	is_selectable = v
+	if $Selectable:
+		$Selectable.visible = not is_selectable
+	
+func move_to(v, duration = GameSetting.aBeat):
+	var tween = create_tween() 
+	tween.set_parallel()
+	tween.tween_property(self, "global_position", v, duration)

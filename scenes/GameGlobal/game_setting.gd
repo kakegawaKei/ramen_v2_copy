@@ -1,4 +1,6 @@
 extends Node
 
-var topping_colors:Array[String] = ["newness", "volume", "taste", "white"]
+var topping_colors:Array[String] = ["newness", "volume", "taste"]
 const aBeat = 60.0/128.0
+
+var wilid_card_effect_ids = ["ef_wild"]

@@ -4,7 +4,7 @@ extends RefCounted
 
 var topping_data
 
-var topping_card_scene = preload("res://scenes/ramen/toppoing/topping_card.tscn")
+var topping_card_scene = preload("res://scenes/card/topping_card.tscn")
 var topping_textures = {}
 var is_init = false
 	

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://clg61mrqe1ysf"]
+
+[node name="ScoreIndicator" type="Node2D"]
+
+[node name="CurrentScore" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="TargetScore" type="Label" parent="."]
+offset_top = 28.0
+offset_right = 40.0
+offset_bottom = 51.0
+
+[node name="FeverLevel" type="Label" parent="."]
+offset_top = 63.0
+offset_right = 40.0
+offset_bottom = 86.0
+
+[node name="RemeininggCustomer" type="Label" parent="."]
+offset_top = 126.0
+offset_right = 40.0
+offset_bottom = 149.0
