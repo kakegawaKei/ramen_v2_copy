@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://djcofr0vxxcn"]
+
+[ext_resource type="Script" uid="uid://bnvc8pxgow7qi" path="res://scenes/ui/ui_tester.gd" id="1_hclup"]
+[ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_mmo03"]
+
+[node name="UiTester" type="Node2D"]
+script = ExtResource("1_hclup")
+
+[node name="NumberIndicator" parent="." instance=ExtResource("2_mmo03")]
+offset_left = 72.0
+offset_top = 69.0
+offset_right = 72.0
+offset_bottom = 69.0

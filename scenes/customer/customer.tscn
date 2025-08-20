@@ -1,6 +1,24 @@
-[gd_scene load_steps=2 format=3 uid="uid://bpqorikjkupnv"]
+[gd_scene load_steps=3 format=3 uid="uid://bpqorikjkupnv"]
 
 [ext_resource type="Script" uid="uid://x8y1suuppwea" path="res://scenes/customer/customer.gd" id="1_8noaa"]
+[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="2_duem0"]
 
 [node name="Customer" type="Node2D"]
 script = ExtResource("1_8noaa")
+
+[node name="eval" type="Node2D" parent="."]
+position = Vector2(0, -17)
+
+[node name="smile" type="Sprite2D" parent="eval"]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_duem0")
+region_enabled = true
+region_rect = Rect2(0, 256, 256, 256)
+
+[node name="sad" type="Sprite2D" parent="eval"]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_duem0")
+region_enabled = true
+region_rect = Rect2(256, 256, 256, 256)

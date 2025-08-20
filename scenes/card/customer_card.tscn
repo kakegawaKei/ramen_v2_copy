@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://clu0j2x13oye3"]
 
 [ext_resource type="PackedScene" uid="uid://d11y1tywx8a3c" path="res://scenes/card/card.tscn" id="1_5dqhh"]
-[ext_resource type="Texture2D" uid="uid://df1q2x6bbq5v6" path="res://assets/my_assets/images/icons/icons.png" id="2_3k3c3"]
 [ext_resource type="Script" uid="uid://b1u5to0fp1spr" path="res://scenes/card/customer_card.gd" id="2_gao31"]
+[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="3_gao31"]
 
 [node name="CustomerCard" instance=ExtResource("1_5dqhh")]
 script = ExtResource("2_gao31")
@@ -16,24 +16,24 @@ text = "10"
 
 [node name="newness" type="Sprite2D" parent="." index="4"]
 visible = false
-position = Vector2(20.375, 37.4951)
-scale = Vector2(0.120117, 0.120117)
-texture = ExtResource("2_3k3c3")
+position = Vector2(23.25, 40)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_gao31")
 region_enabled = true
-region_rect = Rect2(0, 0, 256, 258)
+region_rect = Rect2(0, 0, 249, 249)
 
 [node name="taste" type="Sprite2D" parent="." index="5"]
 visible = false
-position = Vector2(20.375, 37.4951)
-scale = Vector2(0.120117, 0.120117)
-texture = ExtResource("2_3k3c3")
+position = Vector2(23.25, 40)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_gao31")
 region_enabled = true
-region_rect = Rect2(256, 0, 256, 258)
+region_rect = Rect2(289, 0, 182, 249)
 
 [node name="volume" type="Sprite2D" parent="." index="6"]
 visible = false
-position = Vector2(19.375, 39.4951)
-scale = Vector2(0.120117, 0.120117)
-texture = ExtResource("2_3k3c3")
+position = Vector2(22.25, 42)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_gao31")
 region_enabled = true
-region_rect = Rect2(512, 0, 256, 256)
+region_rect = Rect2(511, 101, 250, 148)

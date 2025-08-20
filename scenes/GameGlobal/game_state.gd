@@ -30,3 +30,6 @@ func cleanup_ramen():
 
 func set_stage(s):
 	stage = s
+
+func SelectedCards()->CardPlace:
+	return $/root/Main/kitchen/CardPlace

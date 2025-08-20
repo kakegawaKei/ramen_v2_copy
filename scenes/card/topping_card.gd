@@ -41,4 +41,6 @@ func set_data(_data: ToppingData):
 				$Effect.text += "+1 card"
 			"ef_wild":
 				$Effect.text += "Wild"
-				
+			
+func consume(score):
+	pass

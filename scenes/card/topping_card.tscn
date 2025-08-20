@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bb7oj6s262pny"]
 
 [ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/card/topping_card.gd" id="1_5bdnv"]
-[ext_resource type="Texture2D" uid="uid://df1q2x6bbq5v6" path="res://assets/my_assets/images/icons/icons.png" id="2_i0bs4"]
+[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="2_anhmj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdnv"]
 size = Vector2(146.5, 216)
@@ -46,27 +46,27 @@ label_settings = SubResource("LabelSettings_i0bs4")
 
 [node name="newness" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(20.375, 37.4951)
-scale = Vector2(0.120117, 0.120117)
-texture = ExtResource("2_i0bs4")
+position = Vector2(23.25, 40)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_anhmj")
 region_enabled = true
-region_rect = Rect2(0, 0, 256, 258)
+region_rect = Rect2(0, 0, 249, 249)
 
 [node name="taste" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(20.375, 37.4951)
-scale = Vector2(0.120117, 0.120117)
-texture = ExtResource("2_i0bs4")
+position = Vector2(23.25, 40)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_anhmj")
 region_enabled = true
-region_rect = Rect2(256, 0, 256, 258)
+region_rect = Rect2(289, 0, 182, 249)
 
 [node name="volume" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(19.375, 39.4951)
-scale = Vector2(0.120117, 0.120117)
-texture = ExtResource("2_i0bs4")
+position = Vector2(22.25, 42)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_anhmj")
 region_enabled = true
-region_rect = Rect2(512, 0, 256, 256)
+region_rect = Rect2(511, 101, 250, 148)
 
 [node name="Effect" type="Label" parent="."]
 offset_left = 7.0

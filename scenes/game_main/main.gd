@@ -31,7 +31,7 @@ func pop_cusstomer():
 	
 	var customer = load("res://scenes/customer/customer.tscn").instantiate()
 	customer.set_data(cd)
-	$"/root/Main/".add_child(customer)
+	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
 	
 	#ラーメンをセット
@@ -68,9 +68,18 @@ func _run_stage_loop() -> void:
 	end_stage()
 
 func scoreing(customer:Customer,ramen:Ramen):
+	
+	for card in GameState.SelectedCards().get_cards(Card.Type.TOPPING):
+		card.consume(ramen.get_score_of(card.data))
+		
 	var score = ramen.get_score()
 	GameState.stage.add_score(score)
-	if score >= customer.data.target_score:
+	
+	var is_clear = score >= customer.data.target_score
+		
+	await customer.react(is_clear)
+	
+	if is_clear:
 		GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
 		
 

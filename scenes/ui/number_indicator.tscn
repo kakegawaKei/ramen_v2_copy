@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqcxuodb0cq1o"]
+
+[ext_resource type="Script" uid="uid://c661p1l1ktlpc" path="res://scenes/ui/number_indicator.gd" id="1_k6ybv"]
+
+[node name="NumberIndicator" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_k6ybv")
+
+[node name="HB" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1

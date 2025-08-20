@@ -40,17 +40,22 @@ func calc_effect():
 	pass
 	
 func redraw():
-	
-	var text = "score = " + str(get_score())
-	$Label.text = text
+	#
+	#var text = "score = " + str(get_score())
+	#$Label.text = text
+	pass
 		
 	
-	
+	#
 func get_score():
 	var score = 0
 	for topping in toppings:
-		score += topping.score * topping_multiplaiers[topping]
+		
+		score += get_score_of(topping)
 	return score
+	
+func get_score_of(topping:ToppingData ):
+	return  topping.score * topping_multiplaiers[topping]
 	
 func get_last_color():
 	if toppings.size() == 0:
