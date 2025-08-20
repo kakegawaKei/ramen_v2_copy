@@ -44,13 +44,13 @@ func card_goto(card:ToppingCard, cp:CardPlace):
 	var gp = card.global_position
 	
 	if card.place.type == CardPlace.Type.SELECTED:
-		GameState.current_ramen.remove_topping(card.data)	
+		GameState.current_ramen.remove_topping(card)	
 	card.place.remove_card(card)		
 	
 	cp.add_card(card,gp)
 	check_playable_cards()
 	if cp.type == CardPlace.Type.SELECTED:
-		GameState.current_ramen.add_topping(card.data)
+		GameState.current_ramen.add_topping(card)
 		
 	
 func _on_packbutton_clicked(packbutton: Node, info) -> void:

@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bb7oj6s262pny"]
+[gd_scene load_steps=6 format=3 uid="uid://bb7oj6s262pny"]
 
 [ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/card/topping_card.gd" id="1_5bdnv"]
 [ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="2_anhmj"]
+[ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="3_684td"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdnv"]
 size = Vector2(146.5, 216)
@@ -89,3 +90,10 @@ offset_top = 1.0
 offset_right = 48.0
 offset_bottom = 50.0
 text = "☆"
+
+[node name="NumberIndicator" parent="." instance=ExtResource("3_684td")]
+offset_left = 40.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 10.0
+scale = Vector2(0.439999, 0.439999)

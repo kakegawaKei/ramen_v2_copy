@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://bd73vdmojbcja"]
+[gd_scene load_steps=4 format=3 uid="uid://bd73vdmojbcja"]
 
 [ext_resource type="Script" uid="uid://d3yvwxhllm1jv" path="res://scenes/ramen/ramen.gd" id="1_8q6kl"]
+[ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_ag06d"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8q6kl"]
 font_size = 24
@@ -13,3 +14,10 @@ script = ExtResource("1_8q6kl")
 offset_right = 40.0
 offset_bottom = 23.0
 label_settings = SubResource("LabelSettings_8q6kl")
+
+[node name="NumberIndicator" parent="." instance=ExtResource("2_ag06d")]
+offset_left = -36.0
+offset_top = -36.0
+offset_right = -36.0
+offset_bottom = -36.0
+scale = Vector2(0.553384, 0.553384)

@@ -1,9 +1,16 @@
 class_name Ramen
 extends Node2D
 
-var toppings:Array[ToppingData] = []
-var topping_multiplaiers:Dictionary[ToppingData, float] = {} 
+var toppings:Array[ToppingData]:
+	get():
+		var res:Array[ToppingData] = []
+		for c in cards:
+			res.append(c.data)
+		return res
+var topping_multiplaiers:Dictionary[ToppingCard, float] = {} 
 
+var cards:Array[ToppingCard] = []
+var applied_toppings = {}
 
 var topping_limit = 3
 
@@ -14,9 +21,9 @@ func initialize():
 	redraw()
 	EventBus.kitchen__update_ramen.emit(self)
 	
-func add_topping(topping :ToppingData):
+func add_topping(topping :ToppingCard):
 	print_debug("add_toping")
-	toppings.append(topping)
+	cards.append(topping)
 	topping_multiplaiers[topping] = 1.0
 	
 		
@@ -26,9 +33,9 @@ func add_topping(topping :ToppingData):
 	
 	
 	
-func remove_topping(topping :ToppingData):
+func remove_topping(topping :ToppingCard):
 	print_debug("remove_toping")
-	toppings.erase(topping)
+	cards.erase(topping)
 	topping_multiplaiers.erase(topping)
 	calc_effect()
 	
@@ -49,13 +56,21 @@ func redraw():
 	#
 func get_score():
 	var score = 0
-	for topping in toppings:
+	for topping in applied_toppings:
 		
 		score += get_score_of(topping)
 	return score
 	
-func get_score_of(topping:ToppingData ):
-	return  topping.score * topping_multiplaiers[topping]
+func get_score_of(topping:ToppingCard ):
+	return  applied_toppings[topping]
+	
+func apply_topping(topping:ToppingCard):
+	if topping in applied_toppings:
+		push_error(topping," is aleady applied")
+		return
+	applied_toppings[topping] =  topping.data.score * topping_multiplaiers[topping]
+	$NumberIndicator.set_number(get_score())
+	
 	
 func get_last_color():
 	if toppings.size() == 0:

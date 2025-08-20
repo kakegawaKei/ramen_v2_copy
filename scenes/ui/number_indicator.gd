@@ -16,8 +16,10 @@ static func get_texture(idx):
 	
 func _ready():
 	container = $HB
+	reset()
 	
 func set_number(num:int):
+	reset()
 	if num < 0:
 		add_texture(get_texture(-1))
 		num *= -1
@@ -31,6 +33,9 @@ func set_number(num:int):
 		add_texture(get_texture(n))
 		num /= 10
 	
+func reset():
+	for c in $HB.get_children():
+		$HB.remove_child(c)
 
 
 func add_texture(tex: Texture2D, name := "DynamicTexture") -> TextureRect:

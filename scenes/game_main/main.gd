@@ -69,13 +69,14 @@ func _run_stage_loop() -> void:
 
 func scoreing(customer:Customer,ramen:Ramen):
 	
-	for card in GameState.SelectedCards().get_cards(Card.Type.TOPPING):
-		card.consume(ramen.get_score_of(card.data))
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	for card in ramen.cards:
+		ramen.apply_topping(card)
+		await card.consume(ramen.get_score_of(card))
 		
-	var score = ramen.get_score()
-	GameState.stage.add_score(score)
+	GameState.stage.add_score(ramen.get_score())
 	
-	var is_clear = score >= customer.data.target_score
+	var is_clear = ramen.get_score() >= customer.data.target_score
 		
 	await customer.react(is_clear)
 	

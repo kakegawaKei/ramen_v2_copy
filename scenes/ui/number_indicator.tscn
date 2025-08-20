@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://cqcxuodb0cq1o"]
+[gd_scene load_steps=3 format=3 uid="uid://cqcxuodb0cq1o"]
 
 [ext_resource type="Script" uid="uid://c661p1l1ktlpc" path="res://scenes/ui/number_indicator.gd" id="1_k6ybv"]
+[ext_resource type="Texture2D" uid="uid://c7l1spefn3vef" path="res://texture/ui_num/num_0.tres" id="2_k6ybv"]
 
 [node name="NumberIndicator" type="Control"]
 layout_mode = 3
@@ -12,3 +13,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HB"]
+layout_mode = 2
+texture = ExtResource("2_k6ybv")
