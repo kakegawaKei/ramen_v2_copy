@@ -42,7 +42,6 @@ func set_data(_data: ToppingData):
 			"ef_wild":
 				$Effect.text += "Wild"
 			
-func consume(score):
-	$NumberIndicator.set_number(score)
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
-	$NumberIndicator.visible = false
+func consume():
+	visible = false
+	pass

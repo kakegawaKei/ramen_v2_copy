@@ -2,6 +2,7 @@ extends Node2D
 
 func _ready():
 	EventBus.stage_score_updated.connect(_on_stage_score_updated)
+	EventBus.stage_initialized.connect(_on_stage_initialized)
 	call_deferred("draw")
 	
 func _on_stage_score_updated(stage:Stage, key:String, delta):
@@ -9,6 +10,9 @@ func _on_stage_score_updated(stage:Stage, key:String, delta):
 	
 	draw()
 
+func _on_stage_initialized():
+	draw()
+	
 func draw():
 	var stage = GameState.stage
 	

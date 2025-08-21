@@ -20,3 +20,5 @@ func move_to(v, duration = GameSetting.aBeat):
 	var tween = create_tween() 
 	tween.set_parallel()
 	tween.tween_property(self, "global_position", v, duration)
+	
+	await get_tree().create_timer(duration).timeout

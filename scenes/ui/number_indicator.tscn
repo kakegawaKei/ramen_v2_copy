@@ -3,15 +3,15 @@
 [ext_resource type="Script" uid="uid://c661p1l1ktlpc" path="res://scenes/ui/number_indicator.gd" id="1_k6ybv"]
 [ext_resource type="Texture2D" uid="uid://c7l1spefn3vef" path="res://texture/ui_num/num_0.tres" id="2_k6ybv"]
 
-[node name="NumberIndicator" type="Control"]
-layout_mode = 3
-anchors_preset = 0
+[node name="NumberIndicator" type="CenterContainer"]
+custom_minimum_size = Vector2(512, 128)
+offset_right = 1024.0
+offset_bottom = 248.0
 script = ExtResource("1_k6ybv")
 
 [node name="HB" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_direction = 3
+layout_mode = 2
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="HB"]

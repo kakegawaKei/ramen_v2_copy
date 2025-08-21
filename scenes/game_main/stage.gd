@@ -10,18 +10,23 @@ var num_customer
 var current_customer_idx
 var fever_lv = 0
 var fever_lv_th = 5
+var reward_cash = 100
 
 func init(stage_id, stage_level):
-	target_score = 50
+	target_score = 5
 	current_score = 0
-	num_customer = 10
+	num_customer = 1
 	current_customer_idx = 0
+	
 	
 func pop_customer_data() -> CustomerData:
 	current_customer_idx += 1
 		
 	var cd = CustomerData.new()
-	cd.init()
+	if is_fever():
+		cd.init_as_fever()
+	else:
+		cd.init()
 	return cd
 
 func is_finished():
@@ -34,3 +39,16 @@ func add_score(delta):
 func add_fever_lv(delta):
 	fever_lv += delta
 	EventBus.stage_score_updated.emit(self, "fever_lv", delta)
+
+func is_fever():
+	#return true
+	return fever_lv >= fever_lv_th
+
+func get_fever_bonus():
+	return 1.5
+
+func is_cleared():
+	return current_score >= target_score
+
+func get_reward_cash():
+	return reward_cash

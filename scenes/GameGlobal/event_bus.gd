@@ -63,3 +63,4 @@ signal interaction__cooking_start_button_clicked(button)
 signal state__start_cooking()
 
 signal stage_score_updated(stage:Stage, key:String, delta)
+signal stage_initialized()

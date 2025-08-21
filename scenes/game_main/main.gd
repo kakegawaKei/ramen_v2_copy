@@ -11,8 +11,13 @@ func _ready() -> void:
 	# 1) ステージ開始処理
 	Cards_Selecteds = $/root/Main/kitchen/SelectedCards
 	# ループ開始（_ready 内で await は避け、deferred 呼び出し）
+	start_run()
 	call_deferred("_run_stage_loop")
 
+func start_run():
+	var run = Run.new()
+	GameState.set_run(run)
+	
 func start_stage() -> void:
 	cleared = false
 	customer_count = 0
@@ -20,6 +25,7 @@ func start_stage() -> void:
 	var stage = Stage.new()
 	stage.init("stage_id", "stage_lv")
 	GameState.set_stage(stage)
+	EventBus.stage_initialized.emit()
 	
 func pop_cusstomer():
 	
@@ -42,7 +48,7 @@ func pop_cusstomer():
 	
 func _run_stage_loop() -> void:
 	start_stage()
-	while not cleared:
+	while not GameState.stage.is_finished():
 		customer_count += 1
 
 		await pop_cusstomer()
@@ -56,33 +62,47 @@ func _run_stage_loop() -> void:
 		await scoreing(GameState.current_customer, GameState.current_ramen)
 		#ui.show_evaluation(score)
 
-		# 4) クリア判定
-		#cleared = check_clear(score)
-
 		# 5) ステージ終了処理
 		exit_custmer()
 		
-		if GameState.stage.is_finished():
-			await get_tree().create_timer(1).timeout
-			break
 	end_stage()
+	if not GameState.stage.is_cleared():
+		print_debug("Game Over")
+		return
+		
+	#ステージクリア時の処理
+	print_debug("Stage cleared")
+	GameState.run.add_cash(GameState.stage.get_reward_cash())
+	
+		
+		
 
 func scoreing(customer:Customer,ramen:Ramen):
 	
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	for card in ramen.cards:
+		await card.move_to($/root/Main/toppingCardConsumePosition.global_position)
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		card.consume()
 		ramen.apply_topping(card)
-		await card.consume(ramen.get_score_of(card))
-		
-	GameState.stage.add_score(ramen.get_score())
+		await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	
+	if GameState.stage.is_fever():
+		await ramen.apply_fever_bonus( GameState.stage.get_fever_bonus())
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		
+	await ramen.flash()
+	await ramen.show_score()
+	
+	GameState.stage.add_score(ramen.get_score())
 	var is_clear = ramen.get_score() >= customer.data.target_score
+	
 		
 	await customer.react(is_clear)
 	
 	if is_clear:
 		GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
-		
+		cleared = true
 
 func check_clear(score: Dictionary) -> bool:
 	return score.ok

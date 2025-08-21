@@ -69,8 +69,12 @@ func apply_topping(topping:ToppingCard):
 		push_error(topping," is aleady applied")
 		return
 	applied_toppings[topping] =  topping.data.score * topping_multiplaiers[topping]
-	$NumberIndicator.set_number(get_score())
 	
+	
+	$NumberIndicator.set_number(get_score_of(topping))
+	$NumberIndicator.visible = true
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	$NumberIndicator.visible = false
 	
 func get_last_color():
 	if toppings.size() == 0:
@@ -80,3 +84,24 @@ func get_last_color():
 	
 func num_toppin():
 	return toppings.size()
+
+func flash():
+	$flash.visible = true
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	$flash.visible = false
+	
+func apply_fever_bonus(bonus):
+	for topping in applied_toppings:
+		applied_toppings[topping] *= bonus
+	$NumberIndicator.visible = true
+	$NumberIndicator.set_number(bonus,2)
+	$NumberIndicator.add_prefix("x")
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	$NumberIndicator.visible = false
+	# 演出をここに
+
+func show_score():
+	$NumberIndicator.set_number(get_score())
+	$NumberIndicator.visible = true
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	$NumberIndicator.visible = false

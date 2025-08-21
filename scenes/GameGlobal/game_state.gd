@@ -5,6 +5,7 @@ var  current_customer:Customer
 var current_ramen:Ramen
 
 var stage:Stage
+var run:Run
 
 func _ready() -> void:
 	init_rnd(0)
@@ -30,6 +31,9 @@ func cleanup_ramen():
 
 func set_stage(s):
 	stage = s
+
+func set_run(r):
+	run = r
 
 func SelectedCards()->CardPlace:
 	return $/root/Main/kitchen/CardPlace

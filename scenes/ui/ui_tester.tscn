@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_mmo03"]
 
 [node name="UiTester" type="Node2D"]
+position = Vector2(776, 143)
 script = ExtResource("1_hclup")
 
 [node name="NumberIndicator" parent="." instance=ExtResource("2_mmo03")]

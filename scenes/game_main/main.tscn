@@ -86,3 +86,6 @@ position = Vector2(1460, 85)
 
 [node name="CustomerLocation" type="Node2D" parent="."]
 position = Vector2(288, 195)
+
+[node name="toppingCardConsumePosition" type="Node2D" parent="."]
+position = Vector2(323, 670)

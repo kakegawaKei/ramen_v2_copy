@@ -12,4 +12,9 @@ func init():
 	target_score = Util.random_choice({5:10,6:20,7:10},GameState.rng)
 	
 	
+func init_as_fever():
+	colors = GameSetting.topping_colors.duplicate()
+	target_score = 0
+	
+	
 	
