@@ -18,6 +18,8 @@ func start_run():
 	var run = Run.new()
 	GameState.set_run(run)
 	
+	run.init()
+	
 func start_stage() -> void:
 	cleared = false
 	customer_count = 0
@@ -26,6 +28,14 @@ func start_stage() -> void:
 	stage.init("stage_id", "stage_lv")
 	GameState.set_stage(stage)
 	EventBus.stage_initialized.emit()
+	
+	var deck := Deck.new()
+	deck.init(GameState.run.make_deck_card_list())
+	GameState.set_deck(deck) 
+	
+	for i in GameState.num_initial_hand:
+		var card = deck.draw()
+		GameState.hands().add_card(card)
 	
 func pop_cusstomer():
 	

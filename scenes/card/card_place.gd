@@ -59,9 +59,12 @@ func get_n_columns():
 	
 func get_start_pos():
 	return $CollisionShape2D.global_position - $CollisionShape2D.shape.size / 2
-
-func can_add_pack(pack):
-	return pack.num_card + cards.size() <= card_limit
+#
+#func can_add_pack(pack):
+	#return pack.num_card + cards.size() <= card_limit
+	
+func can_add_card():
+	return 1 + cards.size() <= card_limit
 		
 func get_cards(type:Card.Type) -> Array[Card]:
 	var res:Array[Card] = []

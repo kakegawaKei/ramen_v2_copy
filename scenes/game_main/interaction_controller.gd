@@ -61,12 +61,12 @@ func _on_packbutton_clicked(packbutton: Node, info) -> void:
 
 	match mode:
 		Mode.COOKING:
-			if not $/root/Main/kitchen/CardPlace.can_add_pack(packbutton.pack):
+			if not $/root/Main/kitchen/CardPlace.can_add_card():
 				print_debug("card place is full")
 				return
-			var cards:Array[Card] = []
-			cards.assign(packbutton.pack.open_pack())
-			$/root/Main/kitchen/CardPlace.add_cards(cards, packbutton.global_position)
+			#var cards:Array[Card] = []
+			#cards.assign(packbutton.pack.open_pack())
+			$/root/Main/kitchen/CardPlace.add_card(GameState.deck.draw(), packbutton.global_position)
 			print(packbutton.global_position)
 			check_playable_cards()
 			
@@ -84,10 +84,15 @@ func check_playable_cards():
 			else:
 				last_colors = GameState.current_customer.data.colors
 				
-			
-			var eq =  card.data.colors[0] in last_colors
+			var eq
+			if card.data.colors.size() == 0:
+				eq = false
+			else:
+				eq =  card.data.colors[0] in last_colors
 			for ef in card.data.topping_effects: 
 				eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids
+			if last_colors.size() == 0:
+				eq = false
 			card.selectable(eq)
 	else:
 		for card in Cards_Hands.get_cards(Card.Type.TOPPING):

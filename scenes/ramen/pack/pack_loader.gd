@@ -15,11 +15,11 @@ func init():
 	while line.size() >= 3:
 		var pack_id = line[0]
 		var topping_id = line[1]
-		var weight = int(line[2])
+		var num = int(line[2])
 		
 		if pack_id not in pack_data:
 			pack_data[pack_id] = {"pack_table":{}}
-		pack_data[pack_id]["pack_table"][topping_id] = weight
+		pack_data[pack_id]["pack_table"][topping_id] = num
 		
 		line = csv.get_csv_line()
 

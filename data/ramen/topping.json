@@ -12,7 +12,7 @@
 	"parts_name": "t_negi",
 	"category": "topping",
 	"rarity": 2,
-	"score": 2,
+	"score": 0,
 	"color": "taste",
 	"effect_id": "ef_wild"
   },
@@ -42,18 +42,18 @@
 	"score": 1,
 	"color": "volume"
   },
-  "t_buta1": {
-	"topping_id": "t_buta1",
-	"parts_name": "t_buta1",
-	"category": "topping",
-	"rarity": 2,
-	"score": 2,
-	"color": "volume",
-	"effect_id": "ef_wild"
-  },
   "t_tamago": {
 	"topping_id": "t_tamago",
 	"parts_name": "t_tamago",
+	"category": "topping",
+	"rarity": 2,
+	"score": 0,
+	"color": "volume",
+	"effect_id": "ef_wild"
+  },
+  "t_buta1": {
+	"topping_id": "t_buta1",
+	"parts_name": "t_buta1",
 	"category": "topping",
 	"rarity": 2,
 	"score": 2,
@@ -73,16 +73,16 @@
 	"category": "topping",
 	"rarity": 1,
 	"score": 1,
-	"color": "newness",
-	"effect_id": "ef_wild"
+	"color": "newness"
   },
   "t_kurage": {
 	"topping_id": "t_kurage",
 	"parts_name": "t_kurage",
 	"category": "topping",
 	"rarity": 2,
-	"score": 2,
-	"color": "newness"
+	"score": 0,
+	"color": "newness",
+	"effect_id": "ef_wild"
   },
   "t_ebi": {
 	"topping_id": "t_ebi",
@@ -108,7 +108,14 @@
 	"category": "topping",
 	"rarity": 5,
 	"score": 6,
-	"color": "volume",
+	"effect_id": "ef_wild"
+  },
+  "t_cube": {
+	"topping_id": "t_cube",
+	"parts_name": "t_cube",
+	"category": "topping",
+	"rarity": 1,
+	"score": 1,
 	"effect_id": "ef_wild"
   }
 }

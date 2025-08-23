@@ -1,0 +1,30 @@
+class_name Deck
+var deck_card_list
+var idx = 0
+
+func init(deck_card_list):
+	self.deck_card_list = deck_card_list
+	shuffle()
+	
+func shuffle():
+	idx = 0
+	
+	for i in 100:
+		var x = GameState.rng.randi_range(0,deck_card_list.size()-1)
+		var y = GameState.rng.randi_range(0,deck_card_list.size()-1)
+		_swap(x,y)
+		
+func _swap(x,y):
+	var tmp = deck_card_list[x]
+	deck_card_list[x] = deck_card_list[y]
+	deck_card_list[y] = tmp
+	
+func draw() ->ToppingCard:
+	
+	var topping_id = deck_card_list[idx]
+	idx += 1
+	if idx >= deck_card_list.size():
+		shuffle()
+
+	var card = Loader.topping_loader.create_topping_card(topping_id)	
+	return card

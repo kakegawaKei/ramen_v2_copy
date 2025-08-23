@@ -1,11 +1,10 @@
 extends Area2D
 
-@export var pack_id = "pack01_normal"
-
-var pack
-func _ready():
-	pack = Loader.pack_loader.create_topping_pack(pack_id)
-	
+#
+#var deck
+#func _ready():
+	#var deck_card_list = GameState.run.make_deck_card_list()
+	#
 	
 func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	
@@ -14,5 +13,4 @@ func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		var local_pos := to_local(event.position)
 		EventBus.interaction__packbutton_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 		print_debug("clicked")
-		
 		
