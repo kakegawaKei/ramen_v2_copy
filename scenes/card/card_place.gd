@@ -12,31 +12,41 @@ enum Type  {NONE, HAND, SELECTED}
 var cards: Array[Card] = []
 
 func add_card(new_card:Card, initial_position= global_position):
-	_add_card(new_card,initial_position)
-	_align_cards()
-	
-func add_cards(new_cards: Array[Card], initial_position= global_position):
-	for c in new_cards:
-		_add_card(c,initial_position)
-	_align_cards()
+	var align_instant = false
+	if not initial_position:
+		initial_position= global_position
+		align_instant = true
+	var res = _add_card(new_card,initial_position)
+	_align_cards(align_instant)
+	return res 
+	#
+#func add_cards(new_cards: Array[Card], initial_position= global_position):
+	#var align_instant = false
+	#if not initial_position:
+		#initial_position= global_position
+		#align_instant = true
+	#for c in new_cards:
+		#_add_card(c,initial_position)
+	#_align_cards(align_instant)
 	
 func _add_card(card:Card, initial_position):
 	if cards.size() >= card_limit:
 		push_error(self,"Hits card limitation ",card_limit)
-		return
+		return false
 	cards.append(card)
 	add_child(card)  
 	card.global_position = initial_position
 	card.place = self
 	card.selectable(true)
+	return true
 	#card.get_parent().remove_child(card)        # aからbを外す
 	
 func remove_card(card:Card):
 	cards.erase(card)
 	remove_child(card)  
-	_align_cards()
+	_align_cards(false)
 	
-func _align_cards():
+func _align_cards(align_instant):
 	var w = $CollisionShape2D.shape.size.x / get_n_columns()
 	var h = $CollisionShape2D.shape.size.y / n_rows
 
@@ -48,7 +58,10 @@ func _align_cards():
 		var x = idx_x * w
 		var y = idx_y * h
 	
-		card.move_to(get_start_pos() + Vector2(x,y))
+		if align_instant:
+			card.move_to(get_start_pos() + Vector2(x,y),0)
+		else:
+			card.move_to(get_start_pos() + Vector2(x,y))
 
 		
 func get_n_columns():
@@ -79,5 +92,5 @@ func cleanup():
 		cards.erase(card)
 		remove_child(card)  
 		card.free()
-	_align_cards()
+	_align_cards(false)
 		

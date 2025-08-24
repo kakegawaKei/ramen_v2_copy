@@ -9,7 +9,7 @@ func init():
 	for c in GameSetting.topping_colors:
 		tb[c] = 10
 	colors = [Util.random_choice(tb,GameState.rng)]
-	target_score = Util.random_choice({5:10,6:20,7:10},GameState.rng)
+	target_score = Util.random_choice({1:10,2:20,3:10},GameState.rng)
 	
 	
 func init_as_fever():

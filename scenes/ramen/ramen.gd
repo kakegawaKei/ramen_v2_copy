@@ -1,15 +1,15 @@
 class_name Ramen
 extends Node2D
+#
+#var toppings:Array[ToppingData]:
+	#get():
+		#var res:Array[ToppingData] = []
+		#for c in cards:
+			#res.append(c.data)
+		#return res
+#var topping_multiplaiers:Dictionary[ToppingCard, float] = {} 
 
-var toppings:Array[ToppingData]:
-	get():
-		var res:Array[ToppingData] = []
-		for c in cards:
-			res.append(c.data)
-		return res
-var topping_multiplaiers:Dictionary[ToppingCard, float] = {} 
-
-var cards:Array[ToppingCard] = []
+#var cards:Array[ToppingCard] = []
 var applied_toppings = {}
 
 var topping_limit = 3
@@ -21,30 +21,30 @@ func initialize():
 	redraw()
 	EventBus.kitchen__update_ramen.emit(self)
 	
-func add_topping(topping :ToppingCard):
-	print_debug("add_toping")
-	cards.append(topping)
-	topping_multiplaiers[topping] = 1.0
-	
-		
-	calc_effect()
-	redraw()
-	EventBus.kitchen__update_ramen.emit(self)
-	
-	
-	
-func remove_topping(topping :ToppingCard):
-	print_debug("remove_toping")
-	cards.erase(topping)
-	topping_multiplaiers.erase(topping)
-	calc_effect()
-	
-	redraw()
-	EventBus.kitchen__update_ramen.emit(self)
+#func add_topping(topping :ToppingCard):
+	#print_debug("add_toping")
+	#cards.append(topping)
+	#topping_multiplaiers[topping] = 1.0
+	#
+		#
+	#calc_effect()
+	#redraw()
+	#EventBus.kitchen__update_ramen.emit(self)
+	#
+	#
+	#
+#func remove_topping(topping :ToppingCard):
+	#print_debug("remove_toping")
+	#cards.erase(topping)
+	#topping_multiplaiers.erase(topping)
+	#calc_effect()
+	#
+	#redraw()
+	#EventBus.kitchen__update_ramen.emit(self)
 
-func calc_effect():
-	topping_limit = 3
-	pass
+#func calc_effect():
+	#topping_limit = 3
+	#pass
 	
 func redraw():
 	#
@@ -68,22 +68,21 @@ func apply_topping(topping:ToppingCard):
 	if topping in applied_toppings:
 		push_error(topping," is aleady applied")
 		return
-	applied_toppings[topping] =  topping.data.score * topping_multiplaiers[topping]
-	
+	applied_toppings[topping] =  topping.get_score()
 	
 	$NumberIndicator.set_number(get_score_of(topping))
 	$NumberIndicator.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	$NumberIndicator.visible = false
-	
-func get_last_color():
-	if toppings.size() == 0:
-		return []
-		
-	return toppings[toppings.size()-1].colors
-	
-func num_toppin():
-	return toppings.size()
+	#
+#func get_last_color():
+	#if toppings.size() == 0:
+		#return []
+		#
+	#return toppings[toppings.size()-1].colors
+	#
+#func num_toppin():
+	#return toppings.size()
 
 func flash():
 	$flash.visible = true

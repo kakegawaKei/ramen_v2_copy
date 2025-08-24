@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://0blw0tihiwug"]
+
+[ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/card/CardPlace.tscn" id="1_fdmun"]
+[ext_resource type="Script" uid="uid://ciwq5t3hrm4ir" path="res://scenes/card/play_area.gd" id="2_113eh"]
+
+[node name="PlayArea" instance=ExtResource("1_fdmun")]
+script = ExtResource("2_113eh")

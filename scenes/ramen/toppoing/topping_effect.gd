@@ -16,23 +16,24 @@ static func create(effect_id:String, effect_scale:int) -> ToppingEffect:
 	return res
 
 
-func effect(ramen:Ramen, effect_source:ToppingData):
+func effect(play_area:PlayArea, effect_source:ToppingCard):
 	match effect_id:
 		"ef_multiply":
-			ef_multiply(ramen, effect_source)
+			ef_multiply(play_area, effect_source)
 		"ef_additional_play":
-			ef_additional_play(ramen, effect_source)
+			ef_additional_play(play_area, effect_source)
 		"ef_wild":
 			pass
 
-func ef_multiply(ramen:Ramen, effect_source:ToppingData):
+func ef_multiply(play_area:PlayArea, effect_source:ToppingCard):
 	
-	for t in ramen.toppings:
+	for t in play_area.get_toppings():
 		if t != effect_source:
-			ramen.parts_multiplier[t] *= scale
+			t.set_score_mult(scale)
 		else:
 			break
+	pass
 	
 	
-func ef_additional_play(ramen:Ramen, effect_source:ToppingData):
-	ramen.topping_limit = 4
+func ef_additional_play(play_area:PlayArea, effect_source:ToppingCard):
+	play_area.num_additional_play = 1

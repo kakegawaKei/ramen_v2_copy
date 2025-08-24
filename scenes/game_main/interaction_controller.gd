@@ -5,18 +5,18 @@ var mode: Mode = Mode.COOKING  # プレイヤーターン中の通常はSELECT
 var player_turn: bool = true
 
 
-var Cards_Hands:CardPlace
-var Cards_Selecteds:CardPlace
 var kitchen
 
+## このノードはglobalで呼びだしている
 func _ready() -> void:
 	EventBus.interaction__card_clicked.connect(_on_card_clicked)
 	EventBus.interaction__packbutton_clicked.connect(_on_packbutton_clicked)
 	EventBus.kitchen__update_ramen.connect(_on_kitchen__update_ramen)
 	EventBus.interaction__cooking_start_button_clicked.connect(_on_cooking_start_button_clicked)
 
-	Cards_Hands = $/root/Main/kitchen/CardPlace
-	Cards_Selecteds = $/root/Main/kitchen/SelectedCards
+	EventBus.interaction__delete_button_clicked.connect(_on_interaction__delete_button_clicked)
+	#GameState.hands() = $/root/Main/kitchen/CardPlace
+	#Cards_Selecteds = $/root/Main/kitchen/SelectedCards
 	kitchen =  $/root/Main/kitchen
 	
 	
@@ -36,21 +36,27 @@ func _on_card_clicked(_card: Node, info) -> void:
 			
 			match card.place.type:
 				CardPlace.Type.HAND:					
-					card_goto(card,Cards_Selecteds)
+					card_goto(card,GameState.play_area())
 				CardPlace.Type.SELECTED:					
-					card_goto(card,Cards_Hands)
+					card_goto(card,GameState.hands())
+		Mode.REMOVE:
+			match card.place.type:
+				CardPlace.Type.HAND:				
+					card.place.remove_card(card)
+			
 
 func card_goto(card:ToppingCard, cp:CardPlace):
 	var gp = card.global_position
 	
-	if card.place.type == CardPlace.Type.SELECTED:
-		GameState.current_ramen.remove_topping(card)	
-	card.place.remove_card(card)		
 	
+	
+	if cp.type == CardPlace.Type.SELECTED and not cp.can_add_card():
+		EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
+		return
+			
+	card.place.remove_card(card)		
 	cp.add_card(card,gp)
 	check_playable_cards()
-	if cp.type == CardPlace.Type.SELECTED:
-		GameState.current_ramen.add_topping(card)
 		
 	
 func _on_packbutton_clicked(packbutton: Node, info) -> void:
@@ -61,14 +67,7 @@ func _on_packbutton_clicked(packbutton: Node, info) -> void:
 
 	match mode:
 		Mode.COOKING:
-			if not $/root/Main/kitchen/CardPlace.can_add_card():
-				print_debug("card place is full")
-				return
-			#var cards:Array[Card] = []
-			#cards.assign(packbutton.pack.open_pack())
-			$/root/Main/kitchen/CardPlace.add_card(GameState.deck.draw(), packbutton.global_position)
-			print(packbutton.global_position)
-			check_playable_cards()
+			draw(true)
 			
 func _on_kitchen__update_ramen(ramen:Ramen)->void:
 	check_playable_cards()
@@ -76,27 +75,31 @@ func _on_kitchen__update_ramen(ramen:Ramen)->void:
 func check_playable_cards():
 	var ramen = GameState.current_ramen
 	
-	if ramen:
-		for card in Cards_Hands.get_cards(Card.Type.TOPPING):
-			var last_colors = []
-			if ramen.num_toppin() > 0:
-				last_colors = ramen.get_last_color()
+	match mode:
+		Mode.COOKING:
+			if ramen:
+				for card in GameState.hands().get_cards(Card.Type.TOPPING):
+					var last_colors = GameState.play_area().get_next_color()
+					
+					var eq
+					if card.data.colors.size() == 0:
+						eq = false
+					else:
+						eq =  card.data.colors[0] in last_colors
+					for ef in card.data.topping_effects: 
+						eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids
+					if last_colors.size() == 0:
+						eq = false
+						
+					eq = eq or GameSetting.cheat_all_cards_are_wild
+					card.selectable(eq)
 			else:
-				last_colors = GameState.current_customer.data.colors
-				
-			var eq
-			if card.data.colors.size() == 0:
-				eq = false
-			else:
-				eq =  card.data.colors[0] in last_colors
-			for ef in card.data.topping_effects: 
-				eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids
-			if last_colors.size() == 0:
-				eq = false
-			card.selectable(eq)
-	else:
-		for card in Cards_Hands.get_cards(Card.Type.TOPPING):
-			card.selectable(true)
+				for card in GameState.hands().get_cards(Card.Type.TOPPING):
+					card.selectable(true)
+		Mode.REMOVE:
+			for card in GameState.hands().get_cards(Card.Type.TOPPING):
+				card.selectable(true)
+		
 
 func _on_cooking_start_button_clicked(button):
 	print_debug("_on_cooking_start_button_clicked")
@@ -104,8 +107,37 @@ func _on_cooking_start_button_clicked(button):
 	if mode != Mode.COOKING:
 		return
 		
-	if GameState.current_ramen.num_toppin() == 0:
+	if GameState.play_area().num_topping() == 0:
 		return
 		
 	EventBus.state__start_cooking.emit()
 	
+func _on_interaction__delete_button_clicked():
+	print_debug("_on_interaction__delete_button_clicked")
+	match mode:
+		Mode.COOKING:
+			mode_change(Mode.REMOVE)
+		Mode.REMOVE:
+			mode_change(Mode.COOKING)
+
+func mode_change(m):
+	mode = m
+	check_playable_cards()
+
+
+func draw(pay_cost):
+	check_playable_cards()
+	
+	if not GameState.hands().can_add_card():
+		EventBus.send_system_message.emit("HANDS_IS_FULL", GameSetting.aBeat*4)
+		return
+	#var cards:Array[Card] = []
+	#cards.assign(packbutton.pack.open_pack())
+	
+	if not GameState.stage.drawable() and pay_cost:
+		EventBus.send_system_message.emit("CANT_PAY_DRAW_COST", GameSetting.aBeat*4)
+		return
+	if pay_cost:
+		GameState.stage.pay_draw_cost()
+	GameState.hands().add_card(GameState.deck.draw(),$/root/Main/kitchen/PackButtom.global_position)
+	check_playable_cards()

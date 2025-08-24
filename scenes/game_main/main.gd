@@ -5,11 +5,9 @@ var cleared: bool = false
 #
 #@onready var board := $"../PuzzleBoard"
 #@onready var ui := $"../UI"
-var Cards_Selecteds
 
 func _ready() -> void:
 	# 1) ステージ開始処理
-	Cards_Selecteds = $/root/Main/kitchen/SelectedCards
 	# ループ開始（_ready 内で await は避け、deferred 呼び出し）
 	start_run()
 	call_deferred("_run_stage_loop")
@@ -33,9 +31,7 @@ func start_stage() -> void:
 	deck.init(GameState.run.make_deck_card_list())
 	GameState.set_deck(deck) 
 	
-	for i in GameState.num_initial_hand:
-		var card = deck.draw()
-		GameState.hands().add_card(card)
+	refill_hands()
 	
 func pop_cusstomer():
 	
@@ -43,7 +39,7 @@ func pop_cusstomer():
 	var customer_card = load("res://scenes/card/customer_card.tscn").instantiate()
 	var cd = GameState.stage.pop_customer_data()
 	customer_card.set_data(cd)
-	Cards_Selecteds.add_card(customer_card)
+	GameState.play_area().add_card(customer_card)
 	
 	var customer = load("res://scenes/customer/customer.tscn").instantiate()
 	customer.set_data(cd)
@@ -90,7 +86,7 @@ func _run_stage_loop() -> void:
 func scoreing(customer:Customer,ramen:Ramen):
 	
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
-	for card in ramen.cards:
+	for card in GameState.play_area().get_toppings():
 		await card.move_to($/root/Main/toppingCardConsumePosition.global_position)
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		card.consume()
@@ -118,9 +114,21 @@ func check_clear(score: Dictionary) -> bool:
 	return score.ok
 
 func exit_custmer():
-	Cards_Selecteds.cleanup()
+	GameState.play_area().cleanup()
+	GameState.play_area().reset()
 	GameState.cleanup_customer()
 	GameState.cleanup_ramen()
+	
+	refill_hands()
+	
+func refill_hands():
+	var a = GameState.run.num_initial_hand - GameState.hands().cards.size()
+	if a <= 0 :
+		return
+	for i in a:
+		InteractionController.draw(false)
+		await get_tree().create_timer(GameSetting.aBeat).timeout
+		
 	
 func end_stage() -> void:
 	pass

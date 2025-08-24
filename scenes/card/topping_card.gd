@@ -3,6 +3,7 @@ extends Card
 
 
 var data:ToppingData
+var score_mult = 1
 
 func _ready():	
 	type = Type.TOPPING
@@ -45,3 +46,9 @@ func set_data(_data: ToppingData):
 func consume():
 	visible = false
 	pass
+	
+func get_score():
+	return data.score * score_mult
+
+func set_score_mult(mult):
+	score_mult *= mult

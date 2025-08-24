@@ -64,3 +64,7 @@ signal state__start_cooking()
 
 signal stage_score_updated(stage:Stage, key:String, delta)
 signal stage_initialized()
+
+signal interaction__delete_button_clicked()
+
+signal send_system_message(message:String, duration:float)

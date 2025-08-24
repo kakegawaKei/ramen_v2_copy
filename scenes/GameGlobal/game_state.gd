@@ -7,7 +7,6 @@ var current_ramen:Ramen
 var stage:Stage
 var run:Run
 var deck:Deck
-var num_initial_hand = 6
 
 func _ready() -> void:
 	init_rnd(0)
@@ -40,8 +39,8 @@ func set_run(r):
 func set_deck(d):
 	deck = d
 
-func selectedCards()->CardPlace:
-	return $/root/Main/kitchen/SelectedCards
+func play_area()->PlayArea:
+	return $/root/Main/kitchen/PlayArea
 
 func hands()->CardPlace:
 	return $/root/Main/kitchen/CardPlace
