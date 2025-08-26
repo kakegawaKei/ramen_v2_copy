@@ -1,8 +1,16 @@
-[gd_scene load_steps=5 format=3 uid="uid://bd73vdmojbcja"]
+[gd_scene load_steps=13 format=3 uid="uid://bd73vdmojbcja"]
 
 [ext_resource type="Script" uid="uid://d3yvwxhllm1jv" path="res://scenes/ramen/ramen.gd" id="1_8q6kl"]
 [ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_ag06d"]
+[ext_resource type="Texture2D" uid="uid://d2f4pfx2xpnf4" path="res://assets/my_assets/images/kitchen/donburi_base.png" id="2_nm87d"]
 [ext_resource type="Texture2D" uid="uid://cdl1per2qbp3x" path="res://assets/my_assets/images/ramen/flash.png" id="3_0g3pw"]
+[ext_resource type="Texture2D" uid="uid://bmkweq5278b3r" path="res://assets/my_assets/images/kitchen/donburi_huta.png" id="5_0ct64"]
+[ext_resource type="Texture2D" uid="uid://lkavoo8riel7" path="res://assets/my_assets/images/topping/mabo.png" id="5_tqghr"]
+[ext_resource type="Texture2D" uid="uid://bd5p1p7riu87h" path="res://assets/my_assets/images/topping/junk_buta.png" id="6_2kd4u"]
+[ext_resource type="Texture2D" uid="uid://84brqml37frq" path="res://assets/my_assets/images/kitchen/donburi_huta_semi.png" id="6_88r5c"]
+[ext_resource type="Texture2D" uid="uid://1nvdth4cbx8e" path="res://assets/my_assets/images/topping/nori.png" id="7_os3xr"]
+[ext_resource type="Texture2D" uid="uid://dpbnnewiufuxp" path="res://assets/my_assets/images/topping/ebi.png" id="8_w8gsw"]
+[ext_resource type="Texture2D" uid="uid://2xpawak1b1qo" path="res://assets/my_assets/images/kitchen/donburi_front.png" id="11_2kd4u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8q6kl"]
 font_size = 24
@@ -11,10 +19,39 @@ font_color = Color(0, 0, 0, 1)
 [node name="Ramen" type="Node2D"]
 script = ExtResource("1_8q6kl")
 
+[node name="donburi" type="Sprite2D" parent="."]
+position = Vector2(-8, -30)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_nm87d")
+
 [node name="Label" type="Label" parent="."]
 offset_right = 40.0
 offset_bottom = 23.0
 label_settings = SubResource("LabelSettings_8q6kl")
+
+[node name="toppingSprite1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-73, -77)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("5_tqghr")
+
+[node name="toppingSprite2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(60, -60)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("6_2kd4u")
+
+[node name="toppingSprite3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(42, 9)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("7_os3xr")
+
+[node name="toppingSprite4" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-103, 13)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("8_w8gsw")
 
 [node name="flash" type="Sprite2D" parent="."]
 visible = false
@@ -23,8 +60,25 @@ scale = Vector2(0.21638, 0.222516)
 texture = ExtResource("3_0g3pw")
 
 [node name="NumberIndicator" parent="." instance=ExtResource("2_ag06d")]
+visible = false
 offset_left = -307.0
 offset_top = -202.0
 offset_right = 717.0
 offset_bottom = 46.0
 scale = Vector2(0.6, 0.6)
+
+[node name="donburi2" type="Sprite2D" parent="."]
+position = Vector2(-8, -30)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_2kd4u")
+
+[node name="huta" type="Sprite2D" parent="."]
+position = Vector2(-8, -30)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_0ct64")
+
+[node name="huta2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-8, -30)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_88r5c")

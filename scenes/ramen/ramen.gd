@@ -70,10 +70,21 @@ func apply_topping(topping:ToppingCard):
 		return
 	applied_toppings[topping] =  topping.get_score()
 	
+	_add_topping_sprite(topping)
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	
 	$NumberIndicator.set_number(get_score_of(topping))
 	$NumberIndicator.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	$NumberIndicator.visible = false
+	
+	
+func _add_topping_sprite(topping:ToppingCard):
+	var idx = applied_toppings.size()
+	var sprite = find_child("toppingSprite"+str(idx))
+	
+	sprite.texture = topping.data.texture
+	sprite.visible=true
 	#
 #func get_last_color():
 	#if toppings.size() == 0:
@@ -99,7 +110,14 @@ func apply_fever_bonus(bonus):
 	$NumberIndicator.visible = false
 	# 演出をここに
 
+func open():
+	$huta.visible=false
+	$huta2.visible=true
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	$huta2.visible=false
+
 func show_score():
+	
 	$NumberIndicator.set_number(get_score())
 	$NumberIndicator.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout

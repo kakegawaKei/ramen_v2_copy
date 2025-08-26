@@ -8,6 +8,8 @@ var topping_card_scene = preload("res://scenes/card/topping_card.tscn")
 var topping_textures = {}
 var is_init = false
 	
+var textures:Dictionary[String,Texture2D]= {}
+
 func init():
 	is_init = true
 	topping_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/ramen/topping.json"))
@@ -34,6 +36,10 @@ func create_topping_data(topping_id:String):
 	product.topping_id = topping_id
 	product.topping_name = topping_data[topping_id]["parts_name"]
 	
+	if not topping_data[topping_id]["img"] in textures:
+		load_texture(topping_data[topping_id]["img"])
+	product.texture = textures[topping_data[topping_id]["img"]] 
+	
 	if "effect_id" in topping_data[topping_id]:
 		var effect_id = topping_data[topping_id]["effect_id"]
 		var effect_scale = 0
@@ -51,3 +57,5 @@ func create_topping_card(topping_id:String) -> ToppingCard:
 	
 	return product
 	
+func load_texture(file_name):
+	textures[file_name] = load("res://assets/my_assets/images/topping/"+file_name) as Texture2D

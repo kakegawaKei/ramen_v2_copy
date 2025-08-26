@@ -3,6 +3,8 @@ class_name ToppingData
 var topping_id:String
 var topping_name:String
 
+var texture:Texture2D
+
 var score:int= 0
 		
 var colors:Array = []:

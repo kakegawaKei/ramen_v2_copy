@@ -44,8 +44,12 @@ func set_data(_data: ToppingData):
 				$Effect.text += "Wild"
 			
 func consume():
+	$img.visible=false
+	$img_open.visible=true
+	
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	visible = false
-	pass
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 func get_score():
 	return data.score * score_mult

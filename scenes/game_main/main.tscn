@@ -42,6 +42,7 @@ offset_bottom = 23.0
 script = ExtResource("4_ap21y")
 
 [node name="CardPlace" parent="kitchen" instance=ExtResource("5_bm8ic")]
+z_index = 10
 position = Vector2(632, 621)
 type = 1
 
@@ -74,6 +75,7 @@ position = Vector2(1799, 951)
 script = ExtResource("8_8kxc4")
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
+z_index = 15
 position = Vector2(544, 41)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/PlayArea"]
@@ -95,7 +97,7 @@ position = Vector2(1460, 85)
 position = Vector2(288, 195)
 
 [node name="toppingCardConsumePosition" type="Node2D" parent="."]
-position = Vector2(323, 670)
+position = Vector2(323, 520)
 
 [node name="SYstemMessageWindow" parent="." instance=ExtResource("11_td470")]
 offset_left = 769.0

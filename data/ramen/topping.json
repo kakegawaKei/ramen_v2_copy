@@ -5,16 +5,18 @@
 	"category": "topping",
 	"rarity": 1,
 	"score": 1,
-	"color": "taste"
+	"color": "taste",
+	"img": "atuage.png"
   },
-  "t_negi": {
-	"topping_id": "t_negi",
-	"parts_name": "t_negi",
+  "t_hourensou": {
+	"topping_id": "t_hourensou",
+	"parts_name": "t_hourensou",
 	"category": "topping",
 	"rarity": 2,
-	"score": 0,
+	"score": 1,
 	"color": "taste",
-	"effect_id": "ef_wild"
+	"effect_id": "ef_wild",
+	"img": "hourensou.png"
   },
   "t_big_mennma": {
 	"topping_id": "t_big_mennma",
@@ -22,7 +24,8 @@
 	"category": "topping",
 	"rarity": 2,
 	"score": 2,
-	"color": "taste"
+	"color": "taste",
+	"img": "mennma.png"
   },
   "t_tomato": {
 	"topping_id": "t_tomato",
@@ -32,7 +35,8 @@
 	"score": 3,
 	"color": "taste",
 	"effect_id": "ef_multiply",
-	"effect_scale": 2
+	"effect_scale": 2,
+	"img": "tomato.png"
   },
   "t_junkmeat": {
 	"topping_id": "t_junkmeat",
@@ -40,32 +44,36 @@
 	"category": "topping",
 	"rarity": 1,
 	"score": 1,
-	"color": "volume"
+	"color": "volume",
+	"img": "junk_buta.png"
   },
   "t_tamago": {
 	"topping_id": "t_tamago",
 	"parts_name": "t_tamago",
 	"category": "topping",
 	"rarity": 2,
-	"score": 0,
+	"score": 1,
 	"color": "volume",
-	"effect_id": "ef_wild"
+	"effect_id": "ef_wild",
+	"img": "ajitama.png"
+  },
+  "t_mabo": {
+	"topping_id": "t_mabo",
+	"parts_name": "t_mabo",
+	"category": "topping",
+	"rarity": 2,
+	"score": 2,
+	"color": "volume",
+	"img": "mabo.png"
   },
   "t_buta1": {
 	"topping_id": "t_buta1",
 	"parts_name": "t_buta1",
 	"category": "topping",
-	"rarity": 2,
-	"score": 2,
-	"color": "volume"
-  },
-  "t_buta2": {
-	"topping_id": "t_buta2",
-	"parts_name": "t_buta2",
-	"category": "topping",
 	"rarity": 3,
 	"score": 5,
-	"color": "volume"
+	"color": "volume",
+	"img": "buta.png"
   },
   "t_sheet": {
 	"topping_id": "t_sheet",
@@ -73,16 +81,18 @@
 	"category": "topping",
 	"rarity": 1,
 	"score": 1,
-	"color": "newness"
+	"color": "newness",
+	"img": "nori.png"
   },
   "t_kurage": {
 	"topping_id": "t_kurage",
 	"parts_name": "t_kurage",
 	"category": "topping",
 	"rarity": 2,
-	"score": 0,
+	"score": 1,
 	"color": "newness",
-	"effect_id": "ef_wild"
+	"effect_id": "ef_wild",
+	"img": "kurage.png"
   },
   "t_ebi": {
 	"topping_id": "t_ebi",
@@ -90,7 +100,8 @@
 	"category": "topping",
 	"rarity": 2,
 	"score": 2,
-	"color": "newness"
+	"color": "newness",
+	"img": "ebi.png"
   },
   "t_icecream": {
 	"topping_id": "t_icecream",
@@ -100,7 +111,8 @@
 	"score": 3,
 	"color": "newness",
 	"effect_id": "ef_additional_play",
-	"effect_scale": 4
+	"effect_scale": 4,
+	"img": "ice_cream.png"
   },
   "t_legend_buta": {
 	"topping_id": "t_legend_buta",
@@ -108,7 +120,8 @@
 	"category": "topping",
 	"rarity": 5,
 	"score": 6,
-	"effect_id": "ef_wild"
+	"effect_id": "ef_wild",
+	"img": "santen.png"
   },
   "t_cube": {
 	"topping_id": "t_cube",
@@ -116,6 +129,7 @@
 	"category": "topping",
 	"rarity": 1,
 	"score": 1,
-	"effect_id": "ef_wild"
+	"effect_id": "ef_wild",
+	"img": "cube.png"
   }
 }
