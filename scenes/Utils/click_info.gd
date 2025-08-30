@@ -6,6 +6,7 @@ var alt: bool
 var shift: bool
 var ctrl: bool
 var meta: bool
+var pressed: bool
 var screen_pos: Vector2
 var local_pos: Vector2
 var timestamp: int
@@ -22,4 +23,6 @@ static func from_mouse_event(ev: InputEventMouseButton, local_pos: Vector2) -> C
 	ci.screen_pos = ev.position
 	ci.local_pos = local_pos
 	ci.timestamp = Time.get_ticks_msec()
+	
+	ci.pressed = ev.pressed
 	return ci

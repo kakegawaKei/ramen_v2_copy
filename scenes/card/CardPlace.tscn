@@ -3,4 +3,6 @@
 [ext_resource type="Script" uid="uid://8g70gi32hqtb" path="res://scenes/card/card_place.gd" id="1_ene70"]
 
 [node name="CardPlace" type="Area2D"]
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_ene70")

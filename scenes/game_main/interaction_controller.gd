@@ -7,6 +7,10 @@ var player_turn: bool = true
 
 var kitchen
 
+var dragging_card = null
+var drag_offset
+var mouse_inside_window = true
+
 ## このノードはglobalで呼びだしている
 func _ready() -> void:
 	EventBus.interaction__card_clicked.connect(_on_card_clicked)
@@ -22,6 +26,7 @@ func _ready() -> void:
 	
 
 func _on_card_clicked(_card: Node, info) -> void:
+	info = info as ClickInfo
 	print_debug("_on_card_clicked")
 	if not player_turn:
 		return  # プレイヤーターン外は何もしない
@@ -32,28 +37,54 @@ func _on_card_clicked(_card: Node, info) -> void:
 		
 	match mode:
 		Mode.COOKING:
-			print_debug(card.place.type)
 			
-			match card.place.type:
-				CardPlace.Type.HAND:					
-					card_goto(card,GameState.play_area())
-				CardPlace.Type.SELECTED:					
-					card_goto(card,GameState.hands())
+			if info.pressed:
+				hold_dragging_card(card)
+			else:
+				release_dragging_card()
+			#
+			#match card.place.type:
+				#CardPlace.Type.HAND:					
+					#card_goto(card,GameState.play_area())
+				#CardPlace.Type.SELECTED:					
+					#card_goto(card,GameState.hands())
+					
+			info
 		Mode.REMOVE:
 			match card.place.type:
 				CardPlace.Type.HAND:				
 					card.place.remove_card(card)
 			
+func release_dragging_card():
+	if dragging_card:
+		if not dragging_card.destination:					
+			dragging_card.move_to(dragging_card.origin, GameSetting.aBeat/4)
+		elif dragging_card.destination:					
+			card_goto(dragging_card, dragging_card.destination)
+		dragging_card = null
+		
+func hold_dragging_card(card):
+	dragging_card = card
+	drag_offset = card.global_position - card.get_global_mouse_position()
+	dragging_card.origin = card.global_position
+		
+func _unhandled_input(event: InputEvent) -> void:
+	if dragging_card and event is InputEventMouseMotion:
+		dragging_card.global_position = dragging_card.get_global_mouse_position() + drag_offset
 
 func card_goto(card:ToppingCard, cp:CardPlace):
 	var gp = card.global_position
 	
-	
-	
-	if cp.type == CardPlace.Type.SELECTED and not cp.can_add_card():
-		EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
-		return
-			
+	if cp.type == CardPlace.Type.SELECTED: 
+		if not cp.can_add_card():
+			EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
+			card.move_to(dragging_card.origin, GameSetting.aBeat/4)
+			return
+		if not is_playable(card):
+			EventBus.send_system_message.emit("THE_CARD_IS_UNPLAYABLE",3)
+			card.move_to(dragging_card.origin, GameSetting.aBeat/4)
+			return
+				
 	card.place.remove_card(card)		
 	cp.add_card(card,gp)
 	check_playable_cards()
@@ -79,19 +110,7 @@ func check_playable_cards():
 		Mode.COOKING:
 			if ramen:
 				for card in GameState.hands().get_cards(Card.Type.TOPPING):
-					var last_colors = GameState.play_area().get_next_color()
-					
-					var eq
-					if card.data.colors.size() == 0:
-						eq = false
-					else:
-						eq =  card.data.colors[0] in last_colors
-					for ef in card.data.topping_effects: 
-						eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids
-					if last_colors.size() == 0:
-						eq = false
-						
-					eq = eq or GameSetting.cheat_all_cards_are_wild
+					var eq = is_playable(card)
 					card.selectable(eq)
 			else:
 				for card in GameState.hands().get_cards(Card.Type.TOPPING):
@@ -100,7 +119,23 @@ func check_playable_cards():
 			for card in GameState.hands().get_cards(Card.Type.TOPPING):
 				card.selectable(true)
 		
-
+func is_playable(card:ToppingCard):
+	var last_colors = GameState.play_area().get_next_color()
+	
+	var eq
+	if card.data.colors.size() == 0:
+		eq = false
+	else:
+		eq =  card.data.colors[0] in last_colors
+	for ef in card.data.topping_effects: 
+		eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids
+	if last_colors.size() == 0:
+		eq = false
+		
+	#eq = eq or GameSetting.cheat_all_cards_are_wild
+	
+	return eq
+	
 func _on_cooking_start_button_clicked(button):
 	print_debug("_on_cooking_start_button_clicked")
 	
@@ -141,3 +176,16 @@ func draw(pay_cost):
 		GameState.stage.pay_draw_cost()
 	GameState.hands().add_card(GameState.deck.draw(),$/root/Main/kitchen/PackButtom.global_position)
 	check_playable_cards()
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_MOUSE_ENTER:
+			mouse_inside_window = true
+		NOTIFICATION_WM_MOUSE_EXIT:
+			mouse_inside_window = false
+			release_dragging_card()
+
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			# アプリがフォーカスを失った場合もドラッグを終了したいなら
+			mouse_inside_window = false
+			release_dragging_card()

@@ -13,6 +13,7 @@ size = Vector2(146.5, 216)
 font_size = 32
 
 [node name="topping_card" type="Area2D"]
+collision_mask = 2
 priority = 1
 script = ExtResource("1_5bdnv")
 metadata/_custom_type_script = "uid://dg1oy3lvbfw0w"
@@ -102,3 +103,5 @@ offset_top = 10.0
 offset_right = 40.0
 offset_bottom = 10.0
 scale = Vector2(0.439999, 0.439999)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

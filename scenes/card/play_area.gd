@@ -26,6 +26,7 @@ func can_add_topping():
 		#for effect in card.data.topping_effects:
 			
 func add_card(new_card:Card, initial_position= global_position):
+	new_card.lock_for_drag = true
 	super.add_card(new_card,initial_position)
 	calc_effect()
 	

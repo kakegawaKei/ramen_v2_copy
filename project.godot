@@ -36,3 +36,8 @@ window/stretch/mode="viewport"
 
 theme/custom="uid://bqsklbvdd1aa4"
 theme/custom_font="uid://bgb5fymb4dtku"
+
+[layer_names]
+
+2d_physics/layer_1="topping_card"
+2d_physics/layer_2="card_area"

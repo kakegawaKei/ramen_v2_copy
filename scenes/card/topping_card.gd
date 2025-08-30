@@ -4,19 +4,31 @@ extends Card
 
 var data:ToppingData
 var score_mult = 1
+var destination:CardPlace
+var origin
 
 func _ready():	
 	type = Type.TOPPING
-
+	#area_entered.connect(_on_area_entered)
+	#area_exited.connect(_on_area_exited)
+	lock_for_drag = false
 	
 
 func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if is_moving or lock_for_drag:
+		return
 	if event is InputEventMouseButton and event.pressed:
-		if is_selectable:
-			# クリック情報を作ってEventBus経由で通知
-			var local_pos := to_local(event.position)
-			EventBus.interaction__card_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
-			print_debug("clicked")
+		#if is_selectable:
+		# クリック情報を作ってEventBus経由で通知
+		var local_pos := to_local(event.position)
+		EventBus.interaction__card_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
+		print_debug("clicked")
+	elif event is InputEventMouseButton and not event.pressed:
+		#if is_selectable:
+		# クリック情報を作ってEventBus経由で通知
+		var local_pos := to_local(event.position)
+		EventBus.interaction__card_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
+		print_debug("released")
 
 func set_data(_data: ToppingData):
 	data = _data
@@ -56,3 +68,19 @@ func get_score():
 
 func set_score_mult(mult):
 	score_mult *= mult
+
+
+func _on_area_entered(area: Area2D) -> void:
+	print(area is CardPlace)
+	if area is CardPlace:
+		area = area as CardPlace
+		if area.type == CardPlace.Type.SELECTED:
+			destination = area
+			print_debug("set_destination:",area)
+			pass # Replace with function body.
+
+
+func _on_area_exited(area: Area2D) -> void:
+	if area == destination:
+		destination = null
+		print_debug("remove_destination:",area)

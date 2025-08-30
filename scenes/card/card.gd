@@ -7,6 +7,8 @@ var type = Type.NONE
 
 var is_selectable = true
 var place :CardPlace
+var is_moving = false
+var lock_for_drag = true
 
 func _ready():	
 	type = Type.TOPPING
@@ -17,8 +19,10 @@ func selectable(v):
 		$Selectable.visible = not is_selectable
 	
 func move_to(v, duration = GameSetting.aBeat):
+	is_moving = true
 	var tween = create_tween() 
 	tween.set_parallel()
 	tween.tween_property(self, "global_position", v, duration)
 	
 	await get_tree().create_timer(duration).timeout
+	is_moving = false

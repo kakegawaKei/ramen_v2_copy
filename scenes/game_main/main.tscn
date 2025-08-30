@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://dmqd5yv8e6in7" path="res://scenes/kitchen/pack_buttom.gd" id="8_8kxc4"]
 [ext_resource type="Script" uid="uid://dvs7w6i17l22r" path="res://scenes/game_main/cooking_start_button.gd" id="8_nfo7t"]
 [ext_resource type="PackedScene" uid="uid://clg61mrqe1ysf" path="res://scenes/game_main/score_indicator.tscn" id="9_1oqiu"]
-[ext_resource type="PackedScene" uid="uid://0blw0tihiwug" path="res://scenes/card/play_area.tscn" id="9_aqb56"]
+[ext_resource type="Script" uid="uid://ciwq5t3hrm4ir" path="res://scenes/card/play_area.gd" id="9_mbify"]
 [ext_resource type="PackedScene" uid="uid://dnjloqcwyykf6" path="res://scenes/ui/s_ystem_message_window.tscn" id="11_td470"]
 [ext_resource type="Script" uid="uid://c618wddaem6r3" path="res://scenes/ui/fever_indicator.gd" id="13_mbify"]
 
@@ -21,8 +21,8 @@ size = Vector2(1051, 442)
 font_size = 24
 font_color = Color(0.054902, 0.0666667, 0.121569, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
-size = Vector2(833, 295)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxul6"]
+size = Vector2(829, 291)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nfo7t"]
 size = Vector2(234, 81)
@@ -74,13 +74,15 @@ position = Vector2(1787, 608)
 position = Vector2(1799, 951)
 script = ExtResource("8_8kxc4")
 
-[node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
-z_index = 15
-position = Vector2(544, 41)
+[node name="PlayArea" type="Area2D" parent="kitchen"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("9_mbify")
+metadata/_custom_type_script = "uid://ciwq5t3hrm4ir"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/PlayArea"]
-position = Vector2(426.5, 151.5)
-shape = SubResource("RectangleShape2D_mbify")
+position = Vector2(963.5, 185.5)
+shape = SubResource("RectangleShape2D_hxul6")
 
 [node name="CookingStartButton" type="Area2D" parent="."]
 position = Vector2(546, 367)

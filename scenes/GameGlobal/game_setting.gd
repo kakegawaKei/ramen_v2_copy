@@ -5,4 +5,4 @@ const aBeat = 60.0/128.0
 
 var wilid_card_effect_ids = ["ef_wild"]
 
-var cheat_all_cards_are_wild = false
+var cheat_all_cards_are_wild = true
