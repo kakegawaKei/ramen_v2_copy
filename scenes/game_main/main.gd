@@ -1,7 +1,5 @@
 extends Node2D
 
-var customer_count: int = 0
-var cleared: bool = false
 #
 #@onready var board := $"../PuzzleBoard"
 #@onready var ui := $"../UI"
@@ -15,12 +13,14 @@ func _ready() -> void:
 func start_run():
 	var run = Run.new()
 	GameState.set_run(run)
-	
 	run.init()
 	
+	var sm = SkillManager.new()
+	GameState.skill_manager = sm
+	sm.init()
+	
 func start_stage() -> void:
-	cleared = false
-	customer_count = 0
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	# ステージ初期化処理
 	var stage = Stage.new()
 	stage.init("stage_id", "stage_lv")
@@ -31,36 +31,45 @@ func start_stage() -> void:
 	deck.init(GameState.run.make_deck_card_list())
 	GameState.set_deck(deck) 
 	
-	refill_hands()
+	await refill_hands()
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 func pop_cusstomer():
+	
+	
 	
 	#客来店
 	var customer_card = load("res://scenes/card/customer_card.tscn").instantiate()
 	var cd = GameState.stage.pop_customer_data()
 	customer_card.set_data(cd)
-	GameState.play_area().add_card(customer_card)
-	
 	var customer = load("res://scenes/customer/customer.tscn").instantiate()
 	customer.set_data(cd)
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
+	GameState.play_area().add_card(customer_card)
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
 	$"/root/Main/kitchen".set_ramen(ramen)
 	GameState.new_ramen(ramen)
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
+	await ramen.open()
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
 
 	
 func _run_stage_loop() -> void:
-	start_stage()
+	await start_stage()
 	while not GameState.stage.is_finished():
-		customer_count += 1
 
 		await pop_cusstomer()
-		
+		InteractionController.set_state(InteractionController.State.PLAYING)
 		#調理開始を待つ
 		await EventBus.state__start_cooking
+		InteractionController.set_state(InteractionController.State.IDLE)
 		#調理演出の終了を待つ
 		
 		# 3) 評価
@@ -85,15 +94,14 @@ func _run_stage_loop() -> void:
 
 func scoreing(customer:Customer,ramen:Ramen):
 	
-	ramen.open()
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
-	for card in GameState.play_area().get_toppings():
-		await card.move_to($/root/Main/toppingCardConsumePosition.global_position)
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		card.consume()
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		ramen.apply_topping(card)
-		await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	#for card in GameState.play_area().get_toppings():
+		#await card.move_to($/root/Main/toppingCardConsumePosition.global_position)
+		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		#card.consume()
+		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		#ramen.apply_topping(card)
+		#await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	
 	if GameState.stage.is_fever():
 		await ramen.apply_fever_bonus( GameState.stage.get_fever_bonus())
@@ -111,14 +119,12 @@ func scoreing(customer:Customer,ramen:Ramen):
 	
 	if is_clear:
 		GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
-		cleared = true
 
 func check_clear(score: Dictionary) -> bool:
 	return score.ok
 
 func exit_custmer():
 	GameState.play_area().cleanup()
-	GameState.play_area().reset()
 	GameState.cleanup_customer()
 	GameState.cleanup_ramen()
 	
@@ -129,8 +135,16 @@ func refill_hands():
 	if a <= 0 :
 		return
 	for i in a:
-		InteractionController.draw(false)
-		await get_tree().create_timer(GameSetting.aBeat).timeout
+		var timing
+		if GameState.stage.current_customer_idx == 0:
+			timing = InteractionController.DrawTiming.INITIAL_REFILL
+		else:
+			timing = InteractionController.DrawTiming.REFILL
+			
+		InteractionController.drawcard(timing)
+		#await get_tree().create_timer(GameSetting.aBeat/4).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	return
 		
 	
 func end_stage() -> void:

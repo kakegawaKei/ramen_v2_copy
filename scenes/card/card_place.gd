@@ -1,7 +1,7 @@
 extends Area2D
 class_name CardPlace
 
-enum Type  {NONE, HAND, SELECTED}
+enum Type  {NONE, HAND, SELECTED, TRASH}
 
 @export var n_rows = 2
 @export var n_columns = 6
@@ -11,13 +11,13 @@ enum Type  {NONE, HAND, SELECTED}
 
 var cards: Array[Card] = []
 
-func add_card(new_card:Card, initial_position= global_position):
+func add_card(new_card:Card, initial_position= global_position, move_instant=false):
 	var align_instant = false
 	if not initial_position:
 		initial_position= global_position
 		align_instant = true
 	var res = _add_card(new_card,initial_position)
-	_align_cards(align_instant)
+	_align_cards(align_instant or move_instant)
 	return res 
 	#
 #func add_cards(new_cards: Array[Card], initial_position= global_position):

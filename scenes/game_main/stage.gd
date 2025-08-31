@@ -56,8 +56,11 @@ func get_reward_cash():
 func get_draw_cost() -> int:
 	return 1
 	
-func drawable():
+func can_pay_trash_cost():
 	return current_score >= get_draw_cost()
 
 func pay_draw_cost():
 	add_score(get_draw_cost() * -1)
+	
+func remaining_customer():
+	return num_customer - current_customer_idx

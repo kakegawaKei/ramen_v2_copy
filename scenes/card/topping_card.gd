@@ -4,8 +4,9 @@ extends Card
 
 var data:ToppingData
 var score_mult = 1
-var destination:CardPlace
+var destination
 var origin
+var score_bonus = 0
 
 func _ready():	
 	type = Type.TOPPING
@@ -36,8 +37,13 @@ func set_data(_data: ToppingData):
 	for c in data.colors:
 		if c != "white":
 			find_child(c).visible = true
-	
+	draw()
+func draw():
 	$Score.text = str(data.score)
+	
+	if score_bonus > 0:
+		$Score.text += " +" +str(score_bonus)
+		
 	$Name.text = data.topping_name
 	
 	$Effect.text = ""
@@ -64,17 +70,15 @@ func consume():
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 func get_score():
-	return data.score * score_mult
+	return (data.score + score_bonus) * score_mult
 
 func set_score_mult(mult):
 	score_mult *= mult
 
 
 func _on_area_entered(area: Area2D) -> void:
-	print(area is CardPlace)
-	if area is CardPlace:
-		area = area as CardPlace
-		if area.type == CardPlace.Type.SELECTED:
+	if area.has_method("add_card") and area.type:
+		if area.type in [CardPlace.Type.SELECTED, CardPlace.Type.TRASH]:
 			destination = area
 			print_debug("set_destination:",area)
 			pass # Replace with function body.
@@ -84,3 +88,7 @@ func _on_area_exited(area: Area2D) -> void:
 	if area == destination:
 		destination = null
 		print_debug("remove_destination:",area)
+
+func add_score_bonus(bonus):
+	score_bonus += bonus
+	draw()

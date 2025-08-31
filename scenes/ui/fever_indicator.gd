@@ -21,3 +21,8 @@ func _on_stage_score_updated(stage:Stage, key:String, delta):
 		else:
 			text += "目標達成！！" 
 	
+	else:
+		text = "Feverまであと "+ str(stage.fever_lv_th - stage.fever_lv) +"評判ポイント"
+		
+	text += "\n"
+	text += "残り客数 " + str(stage.remaining_customer()) + "人"

@@ -18,7 +18,9 @@ func selectable(v):
 	if $Selectable:
 		$Selectable.visible = not is_selectable
 	
-func move_to(v, duration = GameSetting.aBeat):
+func move_to(v, duration = -1):
+	if duration == -1:
+		duration = GameSetting.aBeat
 	is_moving = true
 	var tween = create_tween() 
 	tween.set_parallel()

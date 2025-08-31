@@ -7,6 +7,9 @@
 [node name="CustomerCard" instance=ExtResource("1_5dqhh")]
 script = ExtResource("2_gao31")
 
+[node name="Name" parent="." index="2"]
+visible = false
+
 [node name="Label" type="Label" parent="." index="3"]
 offset_left = 18.0
 offset_top = 75.0

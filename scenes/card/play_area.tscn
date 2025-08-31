@@ -1,7 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://0blw0tihiwug"]
+[gd_scene load_steps=4 format=3 uid="uid://0blw0tihiwug"]
 
-[ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/card/CardPlace.tscn" id="1_fdmun"]
 [ext_resource type="Script" uid="uid://ciwq5t3hrm4ir" path="res://scenes/card/play_area.gd" id="2_113eh"]
+[ext_resource type="Script" uid="uid://8g70gi32hqtb" path="res://scenes/card/card_place.gd" id="2_e1f3k"]
 
-[node name="PlayArea" instance=ExtResource("1_fdmun")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_63d8m"]
+size = Vector2(563, 250)
+
+[node name="PlayArea" type="Area2D"]
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("2_113eh")
+
+[node name="CardPlace" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("2_e1f3k")
+metadata/_custom_type_script = "uid://8g70gi32hqtb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardPlace"]
+position = Vector2(281.5, 125)
+shape = SubResource("RectangleShape2D_63d8m")

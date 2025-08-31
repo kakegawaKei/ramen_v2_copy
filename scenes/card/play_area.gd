@@ -1,6 +1,8 @@
-extends CardPlace
+extends Area2D
 class_name PlayArea
 
+var cp:CardPlace
+var type
 var num_playable_cards:
 	get():
 		return GameState.run.get_num_play() + num_additional_play
@@ -9,14 +11,16 @@ var num_additional_play = 0
 
 func _ready():
 	type = CardPlace.Type.SELECTED
+	cp = $CardPlace
+	
 	
 func num_topping():
 	return get_toppings().size()
 	
 func get_next_color():
-	if cards.size() == 0:
+	if cp.cards.size() == 0:
 		return []
-	return cards[cards.size()-1].data.colors
+	return cp.cards[cp.cards.size()-1].data.colors
 	
 func can_add_topping():
 	GameState.run.get_num_play()
@@ -27,11 +31,24 @@ func can_add_topping():
 			
 func add_card(new_card:Card, initial_position= global_position):
 	new_card.lock_for_drag = true
-	super.add_card(new_card,initial_position)
 	calc_effect()
+	cp.add_card(new_card,initial_position)
+	
+	if new_card is ToppingCard:
+		
+		await new_card.move_to($/root/Main/toppingCardConsumePosition.global_position)
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		new_card.consume()
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		GameState.current_ramen.apply_topping(new_card)
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		
+	cp._align_cards(true)
+	new_card.visible = true
+	EventBus.card_plaied.emit(new_card)
 	
 func remove_card(card:Card):
-	super.remove_card(card)
+	cp.remove_card(card)
 	calc_effect()
 	
 func calc_effect():
@@ -44,7 +61,7 @@ func calc_effect():
 	
 func get_toppings()->Array[ToppingCard]:
 	var res: Array[ToppingCard] = []
-	res.assign( get_cards(Card.Type.TOPPING) )
+	res.assign( cp.get_cards(Card.Type.TOPPING) )
 	return res
 
 func reset_effect():
@@ -53,8 +70,40 @@ func reset_effect():
 		c.set_score_mult(1.0)
 
 #  over write
-func can_add_card():
+func check_play_limit():
 	return 1 + get_toppings().size() <= num_playable_cards
 
-func reset():
+func cleanup():	
 	reset_effect()
+	cp.cleanup()
+
+
+func can_add_card(card:ToppingCard):
+	
+	if not check_play_limit():
+		EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
+		return false
+	if not is_playable(card):
+		EventBus.send_system_message.emit("THE_CARD_IS_UNPLAYABLE",3)
+		return false
+	return true
+	
+func is_playable(card:ToppingCard):
+	if not GameState.current_customer:
+		return true
+	var last_colors = get_next_color()
+	
+	var eq
+	if card.data.colors.size() == 0:
+		eq = false
+	else:
+		eq =  card.data.colors[0] in last_colors
+	for ef in card.data.topping_effects: 
+		eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids
+	if last_colors.size() == 0:
+		eq = false
+		
+	#eq = eq or GameSetting.cheat_all_cards_are_wild
+	
+	return eq
+	

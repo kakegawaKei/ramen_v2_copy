@@ -1,0 +1,18 @@
+extends Area2D
+
+var type = CardPlace.Type.TRASH
+
+func add_card(card, initial_position= global_position):
+	pass
+	GameState.stage.pay_draw_cost()
+	card.free()
+	
+	InteractionController.drawcard(InteractionController.DrawTiming.TRASH)
+
+func can_add_card(card):
+	
+	if not GameState.stage.can_pay_trash_cost():
+		EventBus.send_system_message.emit("CANT_PAY_DRAW_COST", GameSetting.aBeat*4)
+		return false
+	return true
+	

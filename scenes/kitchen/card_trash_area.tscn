@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://njimv2kroylq"]
+
+[ext_resource type="Script" uid="uid://hgqmbtue13lh" path="res://scenes/kitchen/card_trash_area.gd" id="1_rn6gh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22m46"]
+size = Vector2(172.5, 245)
+
+[node name="CardTrashArea" type="Area2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_rn6gh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(86.75, 121.5)
+shape = SubResource("RectangleShape2D_22m46")

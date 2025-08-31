@@ -8,6 +8,8 @@ var stage:Stage
 var run:Run
 var deck:Deck
 
+var skill_manager:SkillManager
+
 func _ready() -> void:
 	init_rnd(0)
 	

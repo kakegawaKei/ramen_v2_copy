@@ -68,3 +68,5 @@ signal stage_initialized()
 signal interaction__delete_button_clicked()
 
 signal send_system_message(message:String, duration:float)
+
+signal card_plaied(card)
