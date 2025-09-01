@@ -6,3 +6,6 @@ const aBeat = 60.0/128.0
 var wilid_card_effect_ids = ["ef_wild"]
 
 var cheat_all_cards_are_wild = true
+
+var card_width = 160
+var card_height = 280

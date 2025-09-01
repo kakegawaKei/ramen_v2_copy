@@ -27,4 +27,6 @@ func init():
 func create_topping_pack(pack_id) -> ToppingPack:
 	var pack = ToppingPack.new()
 	pack.pack_table = pack_data[pack_id]["pack_table"]
+	pack.pack_id = pack_id
+	pack.pack_name = "pack_"+str(pack_id)
 	return pack

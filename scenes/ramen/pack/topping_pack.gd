@@ -3,7 +3,8 @@ extends Node
 
 #var num_card = 3
 var pack_table #:Dictionary[String,int]
-
+var pack_name
+var pack_id
 #func open_pack()->Array[ToppingCard]:
 	#var res:Array[ToppingCard] = []
 	#for i in num_card:
@@ -12,3 +13,10 @@ var pack_table #:Dictionary[String,int]
 		#res.append(card)
 		#
 	#return res
+
+func get_topping_ids() -> Array:
+	var res = []
+	for topping_id in pack_table:
+		for n in pack_table[topping_id]:
+			res.append(topping_id)
+	return res

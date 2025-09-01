@@ -10,8 +10,8 @@ var score_bonus = 0
 
 func _ready():	
 	type = Type.TOPPING
-	#area_entered.connect(_on_area_entered)
-	#area_exited.connect(_on_area_exited)
+	area_entered.connect(_on_area_entered)
+	area_exited.connect(_on_area_exited)
 	lock_for_drag = false
 	
 

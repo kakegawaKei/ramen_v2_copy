@@ -11,12 +11,13 @@ var deck:Deck
 var skill_manager:SkillManager
 
 func _ready() -> void:
-	init_rnd(0)
+	init_rnd(100)
 	
 	
 func init_rnd(seed):
 	rng = RandomNumberGenerator.new()
-	rng.seed = seed
+	#rng.seed = seed
+	# stateを保存する
 
 func new_customer(cd:Customer):
 	current_customer = cd

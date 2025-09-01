@@ -3,7 +3,7 @@ class_name Run
 
 var cash = 0
 var pack_list:Array[ToppingPack] = []
-var num_initial_hand = 6
+var num_initial_hand = 7
 
 func add_cash(v):
 	cash += v
@@ -17,10 +17,8 @@ func init():
 func make_deck_card_list() -> Array[String]:
 	var res:Array[String] = []
 	for p in pack_list:
-		for topping_id in p.pack_table:
-			for n in p.pack_table[topping_id]:
-				res.append(topping_id)
-				
+		
+		res.append_array(p.get_topping_ids())
 	return res
 
 func get_num_play():

@@ -2,8 +2,8 @@ class_name Deck
 var deck_card_list
 var idx = 0
 
-func init(deck_card_list):
-	self.deck_card_list = deck_card_list
+func init():
+	self.deck_card_list = GameState.run.make_deck_card_list()
 	shuffle()
 	
 func shuffle():

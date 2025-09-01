@@ -28,7 +28,7 @@ func start_stage() -> void:
 	EventBus.stage_initialized.emit()
 	
 	var deck := Deck.new()
-	deck.init(GameState.run.make_deck_card_list())
+	deck.init()
 	GameState.set_deck(deck) 
 	
 	await refill_hands()

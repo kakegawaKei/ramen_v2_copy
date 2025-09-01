@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://doxeu00fkyhpf"]
+
+[ext_resource type="Script" uid="uid://6vj1jufk88qr" path="res://scenes/ui/pack_view.gd" id="1_5p8y6"]
+[ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/card/CardPlace.tscn" id="2_uh8y7"]
+
+[node name="PackView" type="Node2D"]
+script = ExtResource("1_5p8y6")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 174.0
+offset_bottom = 132.0
+
+[node name="CardPlace" parent="." instance=ExtResource("2_uh8y7")]
+position = Vector2(145, -1)
+fixed_span = true

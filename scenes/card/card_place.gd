@@ -7,7 +7,7 @@ enum Type  {NONE, HAND, SELECTED, TRASH}
 @export var n_columns = 6
 @export var card_limit = 24
 @export var type:= Type.NONE
-
+@export var fixed_span:= false
 
 var cards: Array[Card] = []
 
@@ -47,8 +47,14 @@ func remove_card(card:Card):
 	_align_cards(false)
 	
 func _align_cards(align_instant):
-	var w = $CollisionShape2D.shape.size.x / get_n_columns()
-	var h = $CollisionShape2D.shape.size.y / n_rows
+	var w
+	var h
+	if fixed_span:
+		w = GameSetting.card_width * 1.05
+		h = GameSetting.card_height *  1.05
+	else:
+		w = $CollisionShape2D.shape.size.x / get_n_columns()
+		h = $CollisionShape2D.shape.size.y / n_rows
 
 	for idx in cards.size():
 		var card = cards[idx]
@@ -71,7 +77,10 @@ func get_n_columns():
 		return ceili( float(cards.size())/ n_rows)
 	
 func get_start_pos():
-	return $CollisionShape2D.global_position - $CollisionShape2D.shape.size / 2
+	if fixed_span:
+		return  global_position
+	else:
+		return $CollisionShape2D.global_position - $CollisionShape2D.shape.size / 2
 #
 #func can_add_pack(pack):
 	#return pack.num_card + cards.size() <= card_limit
