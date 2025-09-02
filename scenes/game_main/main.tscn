@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=18 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="PackedScene" uid="uid://txix3stk3asb" path="res://scenes/Utils/fps_indicator.tscn" id="3_7vl8c"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://clg61mrqe1ysf" path="res://scenes/game_main/score_indicator.tscn" id="9_1oqiu"]
 [ext_resource type="PackedScene" uid="uid://0blw0tihiwug" path="res://scenes/card/play_area.tscn" id="9_aqb56"]
 [ext_resource type="PackedScene" uid="uid://dnjloqcwyykf6" path="res://scenes/ui/s_ystem_message_window.tscn" id="11_td470"]
+[ext_resource type="Script" uid="uid://4wh8b72qdtq1" path="res://scenes/skill/skill_manager.gd" id="13_hxul6"]
 [ext_resource type="Script" uid="uid://c618wddaem6r3" path="res://scenes/ui/fever_indicator.gd" id="13_mbify"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
@@ -70,17 +71,17 @@ position = Vector2(339, 861)
 position = Vector2(1737, 847)
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
-position = Vector2(534, 45)
+position = Vector2(534, 161)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/PlayArea"]
-position = Vector2(-208.5, 745.5)
+position = Vector2(-208.5, 628)
 shape = SubResource("RectangleShape2D_mbify")
 
 [node name="Deck" type="Node2D" parent="kitchen"]
 position = Vector2(1762, 622)
 
 [node name="CookingStartButton" type="Area2D" parent="."]
-position = Vector2(546, 367)
+position = Vector2(546, 467)
 script = ExtResource("8_nfo7t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CookingStartButton"]
@@ -109,3 +110,8 @@ offset_right = 879.0
 offset_bottom = 408.0
 text = "Fever"
 script = ExtResource("13_mbify")
+
+[node name="SkillManager" type="Node2D" parent="."]
+position = Vector2(535, 7)
+script = ExtResource("13_hxul6")
+metadata/_custom_type_script = "uid://4wh8b72qdtq1"

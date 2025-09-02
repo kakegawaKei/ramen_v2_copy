@@ -8,7 +8,6 @@ var stage:Stage
 var run:Run
 var deck:Deck
 
-var skill_manager:SkillManager
 
 func _ready() -> void:
 	init_rnd(100)
@@ -47,3 +46,6 @@ func play_area()->PlayArea:
 
 func hands()->CardPlace:
 	return $/root/Main/kitchen/CardPlace
+
+func skill_manager()->SkillManager:
+	return $/root/Main/SkillManager

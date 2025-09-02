@@ -57,10 +57,10 @@ func get_draw_cost() -> int:
 	return 1
 	
 func can_pay_trash_cost():
-	return current_score >= get_draw_cost()
+	return GameState.run.cash >= get_draw_cost()
 
 func pay_draw_cost():
-	add_score(get_draw_cost() * -1)
+	GameState.run.add_cash(get_draw_cost() * -1)
 	
 func remaining_customer():
 	return num_customer - current_customer_idx

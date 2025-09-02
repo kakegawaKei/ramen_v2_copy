@@ -1,7 +1,7 @@
 class_name Run
 
 
-var cash = 0
+var cash = 100
 var pack_list:Array[ToppingPack] = []
 var num_initial_hand = 7
 

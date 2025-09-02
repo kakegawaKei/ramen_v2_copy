@@ -15,9 +15,6 @@ func start_run():
 	GameState.set_run(run)
 	run.init()
 	
-	var sm = SkillManager.new()
-	GameState.skill_manager = sm
-	sm.init()
 	
 func start_stage() -> void:
 	await get_tree().create_timer(GameSetting.aBeat).timeout
@@ -30,6 +27,7 @@ func start_stage() -> void:
 	var deck := Deck.new()
 	deck.init()
 	GameState.set_deck(deck) 
+	GameState.skill_manager().init()
 	
 	await refill_hands()
 	await get_tree().create_timer(GameSetting.aBeat).timeout

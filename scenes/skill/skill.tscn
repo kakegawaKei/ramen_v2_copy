@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1r51gco2qk4d"]
+
+[ext_resource type="Script" uid="uid://cg2exu4ps05yo" path="res://scenes/skill/skill.gd" id="1_uksre"]
+[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="2_7vhdr"]
+[ext_resource type="Texture2D" uid="uid://cdl1per2qbp3x" path="res://assets/my_assets/images/ramen/flash.png" id="3_0ckqy"]
+
+[node name="Skill" type="Node2D"]
+script = ExtResource("1_uksre")
+
+[node name="icon" type="Sprite2D" parent="."]
+position = Vector2(128, 129)
+texture = ExtResource("2_7vhdr")
+region_enabled = true
+region_rect = Rect2(768, 0, 256, 256)
+
+[node name="activated" type="Sprite2D" parent="."]
+position = Vector2(136, 60.9999)
+scale = Vector2(0.202637, 0.202637)
+texture = ExtResource("3_0ckqy")
+region_rect = Rect2(768, 0, 256, 256)
+
+[node name="CountDown" type="Label" parent="."]
+offset_left = 68.0
+offset_top = 176.0
+offset_right = 183.0
+offset_bottom = 314.0

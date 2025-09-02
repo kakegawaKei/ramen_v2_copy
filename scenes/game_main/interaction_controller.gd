@@ -141,7 +141,7 @@ func drawcard(timing:DrawTiming):
 	
 	match timing:
 		DrawTiming.TRASH:
-			GameState.skill_manager.after_trash(card)
+			GameState.skill_manager().after_trash(card)
 
 func _notification(what: int) -> void:
 	match what:
