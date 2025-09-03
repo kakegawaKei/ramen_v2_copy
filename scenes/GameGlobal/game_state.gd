@@ -8,6 +8,8 @@ var stage:Stage
 var run:Run
 var deck:Deck
 
+enum State {ON_STAGE, INTERMISSION}
+var state = State.ON_STAGE
 
 func _ready() -> void:
 	init_rnd(100)
@@ -49,3 +51,6 @@ func hands()->CardPlace:
 
 func skill_manager()->SkillManager:
 	return $/root/Main/SkillManager
+
+func set_state(s:State):
+	state = s

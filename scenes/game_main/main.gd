@@ -45,7 +45,7 @@ func pop_cusstomer():
 	customer.set_data(cd)
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
-	GameState.play_area().add_card(customer_card)
+	GameState.play_area().put_draggable(customer_card)
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	

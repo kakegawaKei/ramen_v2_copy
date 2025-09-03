@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://c618wddaem6r3" path="res://scenes/ui/fever_indicator.gd" id="13_mbify"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
-size = Vector2(1051, 442)
+size = Vector2(1120.25, 419.25)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3gaqk"]
 font_size = 24
@@ -25,7 +25,7 @@ font_color = Color(0.054902, 0.0666667, 0.121569, 1)
 size = Vector2(315, 241)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nfo7t"]
-size = Vector2(234, 81)
+size = Vector2(106, 111.5)
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_n7h7b")
@@ -43,11 +43,14 @@ script = ExtResource("4_ap21y")
 
 [node name="CardPlace" parent="kitchen" instance=ExtResource("5_bm8ic")]
 z_index = 10
-position = Vector2(632, 621)
+position = Vector2(114, 739)
+n_rows = 1
+n_columns = 12
+card_limit = 12
 type = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/CardPlace"]
-position = Vector2(525.5, 221)
+position = Vector2(1021.13, 109.625)
 shape = SubResource("RectangleShape2D_bm8ic")
 
 [node name="RamenIndicator" type="Label" parent="kitchen"]
@@ -64,28 +67,28 @@ Tasste/0/0"
 label_settings = SubResource("LabelSettings_3gaqk")
 script = ExtResource("5_ap21y")
 
-[node name="ramen_position" type="Node2D" parent="kitchen"]
-position = Vector2(339, 861)
-
 [node name="CardTrashArea" parent="kitchen" instance=ExtResource("7_aqb56")]
 position = Vector2(1737, 847)
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
-position = Vector2(534, 161)
+position = Vector2(624, 372)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/PlayArea"]
-position = Vector2(-208.5, 628)
+position = Vector2(-288, 410)
 shape = SubResource("RectangleShape2D_mbify")
+
+[node name="ramen_position" type="Node2D" parent="kitchen"]
+position = Vector2(346, 717)
 
 [node name="Deck" type="Node2D" parent="kitchen"]
 position = Vector2(1762, 622)
 
 [node name="CookingStartButton" type="Area2D" parent="."]
-position = Vector2(546, 467)
+position = Vector2(102, 836)
 script = ExtResource("8_nfo7t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CookingStartButton"]
-position = Vector2(107, 30.5)
+position = Vector2(0, 165)
 shape = SubResource("RectangleShape2D_nfo7t")
 
 [node name="ScoreIndicator" parent="." instance=ExtResource("9_1oqiu")]

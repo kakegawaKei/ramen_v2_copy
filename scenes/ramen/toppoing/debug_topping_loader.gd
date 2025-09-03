@@ -21,6 +21,6 @@ func main():
 	for i in 9:
 		var pack = pl.create_topping_pack("pack01_normal")
 		#print(pack)
-		$CardPlace.add_cards(pack.open_pack())
+		$CardPlace.put_draggables(pack.open_pack())
 			#print(c)
 		await get_tree().create_timer(1).timeout

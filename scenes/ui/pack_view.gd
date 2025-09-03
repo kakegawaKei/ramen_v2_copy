@@ -1,14 +1,71 @@
-extends Node2D
+extends SellingItem
 
 var pack:ToppingPack
+var cp:CardPlace
+
+var cs_size_origin
+var cs_position_origin
 
 func set_pack(p):
 	pack = p
 	$Label.text = pack.pack_name
 	for id in pack.get_topping_ids():
 		var card = Loader.topping_loader.create_topping_card(id)
-		var cp = $CardPlace as CardPlace
-		cp.add_card(card,null,true)
+		cp.put_draggable(card,null,true)
+		
+	$Price.text =  "$"+str(selling_price())
 
 func _ready():
-	set_pack(Loader.pack_loader.create_topping_pack("p_green_basic"))
+	super._ready()
+	
+	cp = $CardPlace as CardPlace
+	mouse_entered.connect(_on_mouse_enterd)
+	mouse_exited.connect(_on_mouse_exited)
+	cp.visible = false
+	
+	var cs = $CollisionShape2D as CollisionShape2D
+	cs.shape = cs.shape.duplicate()
+	cs_size_origin = cs.shape.size
+	cs_position_origin = cs.position
+func _on_mouse_enterd():
+	if not InteractionController.check_overlay_activatable(self):
+		return
+	expand(true)
+
+func _on_mouse_exited():
+	InteractionController.deactivate_overlay(self)
+	expand(false)
+
+func selling_price():
+	return 100
+
+func expand(flag):
+	if flag:
+		cp.visible = true
+		
+		var cs = $CollisionShape2D as CollisionShape2D
+		
+		
+		cs.position
+		var w1 =  cs.shape.size.x
+		var h1 =  cs.shape.size.y
+		var w2 = cs.shape.size.x + cp.get_size().x
+		var h2 = cp.get_size().y 
+		cs.shape.size.x = w2
+		cs.shape.size.y = h2
+		cs.position.x += (w2-w1) / 2
+		cs.position.y += (h2-h1) / 2
+	else:
+		cp.visible = false
+		
+		var cs = $CollisionShape2D as CollisionShape2D
+		
+		cs.shape.size = cs_size_origin
+		cs.position = cs_position_origin
+		
+		
+
+func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		expand(false)
+	super._input_event(viewport, event, shape_idx)

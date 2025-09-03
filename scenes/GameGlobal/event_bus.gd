@@ -52,7 +52,7 @@ signal interactable_denotice_action(interectable:Interactable, actin_list)
 
 #signal interactable_clicked(interectable:Interactable, actin_list)
 
-signal interaction__card_clicked(card: Node, info)
+signal draggable_clicked(card: Node, info)
 signal interaction__packbutton_clicked(pack: Node, info)
 #signal mode_changed(mode: Mode)              # 例：除去ボタン→REMOVE
 #signal turn_changed(is_player_turn: bool)    # ターン管理から通知

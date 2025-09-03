@@ -29,10 +29,10 @@ func can_add_topping():
 		#pass
 		#for effect in card.data.topping_effects:
 			
-func add_card(new_card:Card, initial_position= global_position):
+func put_draggable(new_card:Card, initial_position= global_position):
 	new_card.lock_for_drag = true
 	calc_effect()
-	cp.add_card(new_card,initial_position)
+	cp.put_draggable(new_card,initial_position)
 	
 	if new_card is ToppingCard:
 		
@@ -47,9 +47,19 @@ func add_card(new_card:Card, initial_position= global_position):
 	new_card.visible = true
 	EventBus.card_plaied.emit(new_card)
 	
-func remove_card(card:Card):
-	cp.remove_card(card)
+func remove_draggable(card:Card):
+	cp.remove_draggable(card)
 	calc_effect()
+	
+func can_put_draggable(card:ToppingCard):
+	
+	if not check_play_limit():
+		EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
+		return false
+	if not is_playable(card):
+		EventBus.send_system_message.emit("THE_CARD_IS_UNPLAYABLE",3)
+		return false
+	return true
 	
 func calc_effect():
 	reset_effect()
@@ -78,15 +88,6 @@ func cleanup():
 	cp.cleanup()
 
 
-func can_add_card(card:ToppingCard):
-	
-	if not check_play_limit():
-		EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
-		return false
-	if not is_playable(card):
-		EventBus.send_system_message.emit("THE_CARD_IS_UNPLAYABLE",3)
-		return false
-	return true
 	
 func is_playable(card:ToppingCard):
 	if not GameState.current_customer:

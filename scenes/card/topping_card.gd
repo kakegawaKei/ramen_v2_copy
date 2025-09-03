@@ -22,13 +22,13 @@ func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知
 		var local_pos := to_local(event.position)
-		EventBus.interaction__card_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
+		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 		print_debug("clicked")
 	elif event is InputEventMouseButton and not event.pressed:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知
 		var local_pos := to_local(event.position)
-		EventBus.interaction__card_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
+		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 		print_debug("released")
 
 func set_data(_data: ToppingData):
@@ -77,7 +77,7 @@ func set_score_mult(mult):
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.has_method("add_card") and area.type:
+	if area.has_method("put_draggable") and area.type:
 		if area.type in [CardPlace.Type.SELECTED, CardPlace.Type.TRASH]:
 			destination = area
 			print_debug("set_destination:",area)
@@ -92,3 +92,10 @@ func _on_area_exited(area: Area2D) -> void:
 func add_score_bonus(bonus):
 	score_bonus += bonus
 	draw()
+
+
+func back_to_origin():
+	move_to(origin, GameSetting.aBeat/4)
+
+func leave_current_loccation():
+	get_parent().remove_draggable(self)		

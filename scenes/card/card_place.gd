@@ -11,25 +11,25 @@ enum Type  {NONE, HAND, SELECTED, TRASH}
 
 var cards: Array[Card] = []
 
-func add_card(new_card:Card, initial_position= global_position, move_instant=false):
+func put_draggable(new_card:Card, initial_position= global_position, move_instant=false):
 	var align_instant = false
 	if not initial_position:
 		initial_position= global_position
 		align_instant = true
-	var res = _add_card(new_card,initial_position)
+	var res = _put_draggable(new_card,initial_position)
 	_align_cards(align_instant or move_instant)
 	return res 
 	#
-#func add_cards(new_cards: Array[Card], initial_position= global_position):
+#func put_draggables(new_cards: Array[Card], initial_position= global_position):
 	#var align_instant = false
 	#if not initial_position:
 		#initial_position= global_position
 		#align_instant = true
 	#for c in new_cards:
-		#_add_card(c,initial_position)
+		#_put_draggable(c,initial_position)
 	#_align_cards(align_instant)
 	
-func _add_card(card:Card, initial_position):
+func _put_draggable(card:Card, initial_position):
 	if cards.size() >= card_limit:
 		push_error(self,"Hits card limitation ",card_limit)
 		return false
@@ -41,7 +41,7 @@ func _add_card(card:Card, initial_position):
 	return true
 	#card.get_parent().remove_child(card)        # aからbを外す
 	
-func remove_card(card:Card):
+func remove_draggable(card:Card):
 	cards.erase(card)
 	remove_child(card)  
 	_align_cards(false)
@@ -85,7 +85,7 @@ func get_start_pos():
 #func can_add_pack(pack):
 	#return pack.num_card + cards.size() <= card_limit
 	
-func can_add_card():
+func can_put_draggable():
 	return 1 + cards.size() <= card_limit
 		
 func get_cards(type:Card.Type) -> Array[Card]:
@@ -103,3 +103,12 @@ func cleanup():
 		card.free()
 	_align_cards(false)
 		
+func get_size():
+	if not fixed_span:
+		return $CollisionShape2D.size()
+	else:
+		var v = Vector2(
+			GameSetting.card_width * 1.05 * cards.size()
+			,GameSetting.card_height *  1.05
+		)
+		return v

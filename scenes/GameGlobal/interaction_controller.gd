@@ -1,9 +1,7 @@
 extends Node
 
-enum State { IDLE, PLAYING, REMOVE }
+enum State { IDLE, PLAYING, REMOVE, INTERMISSION }
 var state: State = State.IDLE
-var player_turn: bool = true
-
 
 var kitchen
 
@@ -11,55 +9,49 @@ var dragging_card = null
 var drag_offset
 var mouse_inside_window = true
 
+var overlay_root:Area2D
+#var overlay_waiting_stack:Array[Area2D] = []
+
 enum DrawTiming {REFILL,TRASH,INITIAL_REFILL}
 
 
 ## このノードはglobalで呼びだしている
 func _ready() -> void:
-	EventBus.interaction__card_clicked.connect(_on_card_clicked)
-	#EventBus.interaction__packbutton_clicked.connect(_on_packbutton_clicked)
-	#EventBus.kitchen__update_ramen.connect(_on_kitchen__update_ramen)
+	EventBus.draggable_clicked.connect(_on_draggable_clicked)
 	EventBus.card_plaied.connect(_on_card_plaied)
 	EventBus.interaction__cooking_start_button_clicked.connect(_on_cooking_start_button_clicked)
-
-	#EventBus.interaction__delete_button_clicked.connect(_on_interaction__delete_button_clicked)
-	#GameState.hands() = $/root/Main/kitchen/CardPlace
-	#Cards_Selecteds = $/root/Main/kitchen/SelectedCards
 	kitchen =  $/root/Main/kitchen
 	
 	
 
-func _on_card_clicked(_card: Node, info) -> void:
+func _on_draggable_clicked(draggable: Node, info) -> void:
 	info = info as ClickInfo
-	print_debug("_on_card_clicked")
-	if not player_turn:
-		return  # プレイヤーターン外は何もしない
-	if not _card is ToppingCard:
-		push_error("It is not ToppingCard:", _card)
-		return
-	var card = _card as ToppingCard
-		
+	print_debug("_on_draggable_clicked")
+	
+	#if not _card is ToppingCard:
+		#push_error("It is not ToppingCard:", _card)
+		#return
+	#var card = _card as ToppingCard
+		#
 	match state:
 		State.PLAYING:
-			
 			if info.pressed:
-				hold_dragging_card(card)
+				hold_dragging_card(draggable)
 			else:
 				release_dragging_card()
-			#
-			#match card.place.type:
-				#CardPlace.Type.HAND:					
-					#card_goto(card,GameState.play_area())
-				#CardPlace.Type.SELECTED:					
-					#card_goto(card,GameState.hands())
+		State.INTERMISSION:
+			if info.pressed:
+				hold_dragging_card(draggable)
+			else:
+				release_dragging_card()
 					
-			
+# ON_STAGE
 func release_dragging_card():
 	if dragging_card:
 		if not dragging_card.destination:					
-			dragging_card.move_to(dragging_card.origin, GameSetting.aBeat/4)
+			dragging_card.back_to_origin()
 		elif dragging_card.destination:					
-			card_goto(dragging_card, dragging_card.destination)
+			put_draggable_on(dragging_card, dragging_card.destination)
 		dragging_card = null
 		
 func hold_dragging_card(card):
@@ -71,32 +63,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	if dragging_card and event is InputEventMouseMotion:
 		dragging_card.global_position = dragging_card.get_global_mouse_position() + drag_offset
 
-func card_goto(card:ToppingCard, cp):
-	var gp = card.global_position
-	if not cp.has_method("add_card"):
+func put_draggable_on(draggable:Node2D, destination):
+	print_debug("put_draggable_on",draggable,destination)
+	var gp = draggable.global_position
+	if not destination.has_method("put_draggable"):
 		return
 	
-	if cp.has_method("can_add_card"):
-		if not cp.can_add_card(card):
-			card.move_to(dragging_card.origin, GameSetting.aBeat/4)
+	if destination.has_method("can_put_draggable"):
+		if not destination.can_put_draggable(draggable):
+			draggable.back_to_origin()
 			return 
 				
 	set_state(State.IDLE)
-	card.place.remove_card(card)		
-	cp.add_card(card,gp)
+	draggable.leave_current_loccation()
+	destination.put_draggable(draggable,gp)
 	set_state(State.PLAYING)
 		
 	#
-#func _on_packbutton_clicked(packbutton: Node, info) -> void:
-#
-	#print_debug("_on_pack_clicked")
-	#if not player_turn:
-		#return  # プレイヤーターン外は何もしない
-#
-	#match state:
-		#State.PLAYING:
-			#draw(true)
-			#
 func _on_card_plaied(card)->void:
 	print_debug("_on_card_plaied")
 	check_playable_cards()
@@ -129,14 +112,14 @@ func set_state(s):
 
 func drawcard(timing:DrawTiming):
 	
-	if not GameState.hands().can_add_card():
+	if not GameState.hands().can_put_draggable():
 		EventBus.send_system_message.emit("HANDS_IS_FULL", GameSetting.aBeat*4)
 		return
 	#var cards:Array[Card] = []
 	#cards.assign(packbutton.pack.open_pack())
 	
 	var card = GameState.deck.draw()
-	await GameState.hands().add_card(card,$/root/Main/kitchen/Deck.global_position)
+	await GameState.hands().put_draggable(card,$/root/Main/kitchen/Deck.global_position)
 	check_playable_cards()
 	
 	match timing:
@@ -155,3 +138,33 @@ func _notification(what: int) -> void:
 			# アプリがフォーカスを失った場合もドラッグを終了したいなら
 			mouse_inside_window = false
 			release_dragging_card()
+
+func check_overlay_activatable(a:Area2D):
+	if not overlay_root:
+		overlay_root = a
+		return true
+	
+	var p = a.get_parent()
+	while p:
+		if p == overlay_root:
+			return true
+			
+		p = p.get_parent()
+		
+	#if a not in overlay_waiting_stack:
+		#overlay_waiting_stack.append(a)
+	overlay_root._on_mouse_exited()
+	overlay_root = a
+	return true
+		
+func deactivate_overlay(a:Area2D):
+	if overlay_root == a:
+		overlay_root = null
+	#overlay_waiting_stack.erase(a)
+	#
+	#var next_overlay = overlay_waiting_stack.pop_front()
+	#if next_overlay:
+		#if next_overlay.get_tree():
+			#if next_overlay.has_method("_on_mouse_enterd"):
+				#next_overlay._on_mouse_entered()
+	#

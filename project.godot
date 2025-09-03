@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 
 EventBus="*res://scenes/GameGlobal/event_bus.gd"
 GameTerm="*res://scenes/GameGlobal/game_term.gd"
-InteractionController="*res://scenes/game_main/interaction_controller.gd"
+InteractionController="*res://scenes/GameGlobal/interaction_controller.gd"
 GameSetting="*res://scenes/GameGlobal/game_setting.gd"
 Loader="*res://scenes/GameGlobal/loader.gd"
 GameState="*res://scenes/GameGlobal/game_state.gd"
