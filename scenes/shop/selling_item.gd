@@ -25,6 +25,8 @@ func _on_area_exited(area: Area2D) -> void:
 
 func selling_price():
 	return 0
+func get_id():
+	return {}
 
 func back_to_origin():
 	global_position = origin
@@ -33,21 +35,21 @@ func leave_current_loccation():
 	get_parent().remove_child(self)
 
 
-func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func on_clicked(event: InputEvent) -> void:
 	if lock_for_drag:
 		return
 	if event is InputEventMouseButton and event.pressed:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知
 		var local_pos := to_local(event.position)
-		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 		print_debug("clicked")
+		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 	elif event is InputEventMouseButton and not event.pressed:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知
 		var local_pos := to_local(event.position)
-		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 		print_debug("released")
+		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 
 func move_to(a,b):
 	pass

@@ -1,0 +1,89 @@
+# InteractionController.gd
+extends Node2D
+const CLICKABLE_MASK := 1 << 7
+var hovered_items = []
+var _hover_cooldown_ms := 100
+var _last_hover_ms := -1
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+		print_debug("clicked")
+		var top := _pick_topmost_area(e.position)
+		print_debug(top)
+		if top:
+			# ここで直接メソッド呼び or EventBus へ
+			if top.has_method("on_clicked"):
+				top.call("on_clicked", e)
+	elif e is InputEventMouseMotion:
+		var now := Time.get_ticks_msec()
+		if now - _last_hover_ms >= _hover_cooldown_ms:
+			_last_hover_ms = now
+			_update_hover(e.position)
+
+func _pick_topmost_area(global_pos: Vector2) -> Area2D:
+	#print_debug("pta")
+	var p := PhysicsPointQueryParameters2D.new()
+	p.position = global_pos
+	p.collide_with_areas = true
+	p.collide_with_bodies = false
+	p.collision_mask = CLICKABLE_MASK
+	#p.max_results = 64
+
+	var hits := get_world_2d().direct_space_state.intersect_point(p,16)
+	if hits.is_empty(): return null
+	# 前面順（CanvasLayer > z_index(合成) > 兄弟順）
+	#hits = hits.filter(func(x):x["collider"].has_method("on_clicked"))
+	hits.sort_custom(Callable(self, "_cmp_frontmost"))
+	return hits[0].collider as Area2D
+
+func _cmp_frontmost(a, b) -> bool:
+	var A := a.collider as CanvasItem
+	var B := b.collider as CanvasItem
+	var za := _global_z(A); var zb := _global_z(B)
+	if za != zb: return za > zb
+	return A.get_index() > B.get_index()
+
+func _canvas_layer(c: CanvasItem) -> int:
+	var n: Node = c 
+	while n:
+		if n is CanvasLayer: 
+			return (n as CanvasLayer).layer
+			n = n.get_parent(); 
+	return 0
+
+func _global_z(c: CanvasItem) -> int:
+	var z := 0; var cur := c
+	while cur:
+		z += cur.z_index
+		if not cur.z_as_relative: break
+		cur = cur.get_parent() as CanvasItem
+	return z
+
+
+func _update_hover(global_pos: Vector2) -> void:
+	var top := _pick_topmost_area(global_pos)
+	print(top)
+	if not top:
+		
+		for hoverd_item in hovered_items:
+			if hoverd_item.has_method("overlay_hide"):
+				hoverd_item.overlay_hide()
+		hovered_items = []
+		return
+	print("_update_hover")
+	if top in hovered_items:
+		return
+	#
+	var new_array = []
+	for hoverd_item in hovered_items:
+		if hoverd_item.is_ancestor_of(top):
+			print("oya")
+			new_array.append(hoverd_item)
+		else:
+			print("noya")
+			if hoverd_item.has_method("overlay_hide"):
+				hoverd_item.overlay_hide()
+	hovered_items = new_array
+	hovered_items.append(top)
+	if top.has_method("overlay_show"):
+		top.overlay_show()

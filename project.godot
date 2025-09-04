@@ -23,6 +23,7 @@ InteractionController="*res://scenes/GameGlobal/interaction_controller.gd"
 GameSetting="*res://scenes/GameGlobal/game_setting.gd"
 Loader="*res://scenes/GameGlobal/loader.gd"
 GameState="*res://scenes/GameGlobal/game_state.gd"
+PointerController="*res://scenes/GameGlobal/pointer_controller.gd"
 
 [display]
 
@@ -41,3 +42,4 @@ theme/custom_font="uid://bgb5fymb4dtku"
 
 2d_physics/layer_1="topping_card"
 2d_physics/layer_2="card_area"
+2d_physics/layer_8="clickable"

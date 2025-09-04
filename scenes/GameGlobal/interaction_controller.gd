@@ -9,7 +9,7 @@ var dragging_card = null
 var drag_offset
 var mouse_inside_window = true
 
-var overlay_root:Area2D
+#var overlay_root:Area2D
 #var overlay_waiting_stack:Array[Area2D] = []
 
 enum DrawTiming {REFILL,TRASH,INITIAL_REFILL}
@@ -138,33 +138,33 @@ func _notification(what: int) -> void:
 			# アプリがフォーカスを失った場合もドラッグを終了したいなら
 			mouse_inside_window = false
 			release_dragging_card()
-
-func check_overlay_activatable(a:Area2D):
-	if not overlay_root:
-		overlay_root = a
-		return true
-	
-	var p = a.get_parent()
-	while p:
-		if p == overlay_root:
-			return true
-			
-		p = p.get_parent()
-		
-	#if a not in overlay_waiting_stack:
-		#overlay_waiting_stack.append(a)
-	overlay_root._on_mouse_exited()
-	overlay_root = a
-	return true
-		
-func deactivate_overlay(a:Area2D):
-	if overlay_root == a:
-		overlay_root = null
-	#overlay_waiting_stack.erase(a)
+#
+#func check_overlay_activatable(a:Area2D):
+	#if not overlay_root:
+		#overlay_root = a
+		#return true
 	#
-	#var next_overlay = overlay_waiting_stack.pop_front()
-	#if next_overlay:
-		#if next_overlay.get_tree():
-			#if next_overlay.has_method("_on_mouse_enterd"):
-				#next_overlay._on_mouse_entered()
-	#
+	#var p = a.get_parent()
+	#while p:
+		#if p == overlay_root:
+			#return true
+			#
+		#p = p.get_parent()
+		#
+	##if a not in overlay_waiting_stack:
+		##overlay_waiting_stack.append(a)
+	#overlay_root._on_mouse_exited()
+	#overlay_root = a
+	#return true
+		#
+#func deactivate_overlay(a:Area2D):
+	#if overlay_root == a:
+		#overlay_root = null
+	##overlay_waiting_stack.erase(a)
+	##
+	##var next_overlay = overlay_waiting_stack.pop_front()
+	##if next_overlay:
+		##if next_overlay.get_tree():
+			##if next_overlay.has_method("_on_mouse_enterd"):
+				##next_overlay._on_mouse_entered()
+	##

@@ -14,8 +14,8 @@ func _ready():
 	area_exited.connect(_on_area_exited)
 	lock_for_drag = false
 	
-
-func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+#
+func on_clicked(event: InputEvent) -> void:
 	if is_moving or lock_for_drag:
 		return
 	if event is InputEventMouseButton and event.pressed:

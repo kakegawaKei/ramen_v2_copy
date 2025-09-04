@@ -13,6 +13,7 @@ size = Vector2(146.5, 216)
 font_size = 32
 
 [node name="topping_card" type="Area2D"]
+collision_layer = 129
 collision_mask = 2
 priority = 1
 script = ExtResource("1_5bdnv")

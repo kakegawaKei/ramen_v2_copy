@@ -53,4 +53,13 @@ func skill_manager()->SkillManager:
 	return $/root/Main/SkillManager
 
 func set_state(s:State):
+	if state == s:
+		return
+	var map = {
+		State.ON_STAGE:"res://scenes/game_main/main.tscn",
+		State.INTERMISSION:"res://scenes/intermission/intermission.tscn"
+	}
+		
 	state = s
+	if state in map:
+		get_tree().change_scene_to_file(map[state])
