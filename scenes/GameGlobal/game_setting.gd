@@ -9,3 +9,5 @@ var cheat_all_cards_are_wild = true
 
 var card_width = 160
 var card_height = 280
+
+var num_initial_hand = 7

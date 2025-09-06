@@ -99,3 +99,6 @@ func back_to_origin():
 
 func leave_current_loccation():
 	get_parent().remove_draggable(self)		
+
+func rarity():
+	data.rarity

@@ -12,7 +12,7 @@ var mouse_inside_window = true
 #var overlay_root:Area2D
 #var overlay_waiting_stack:Array[Area2D] = []
 
-enum DrawTiming {REFILL,TRASH,INITIAL_REFILL}
+enum DrawTiming {REFILL,TRASH,INITIAL_REFILL,SKILL}
 
 
 ## このノードはglobalで呼びだしている
@@ -124,7 +124,8 @@ func drawcard(timing:DrawTiming):
 	
 	match timing:
 		DrawTiming.TRASH:
-			GameState.skill_manager().after_trash(card)
+			await GameState.skill_manager().after_trash(card)
+	await GameState.skill_manager().after_draw(card)
 
 func _notification(what: int) -> void:
 	match what:

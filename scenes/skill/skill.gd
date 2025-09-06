@@ -2,13 +2,25 @@ extends Node2D
 class_name Skill
 
 var activate_timing
+var deactivate_timing
 var count_down_timing
+var count_up = false
 
 var count_donw_steps
 var count_down_timer
 var skill_effect_id
+
+var is_halt = false
+var halt_reboot_timing
+var halt_timing
+
 var effect_params = {}
 var skill_id
+var condition_id
+var n
+var m
+var x
+var lv = 1
 
 
 func init():
@@ -17,6 +29,7 @@ func init():
 	
 	count_donw_steps = 3
 	count_down_timer = count_donw_steps
+	x = 1
 	
 	skill_effect_id = "give_score_bonus_to_card"
 	
@@ -28,24 +41,95 @@ func init():
 	$activated.visible = false
 	
 
-func trigger(timing, trigger_card:ToppingCard):
+#func assertion():
+	#if activation_type == "until_deactivate" and not deactivate_timing:
+		#print_debug("WARNING! YOU MUST DEFINE THE DEACTIVATION TIMING FOR UNTILL TYPE SKILL")
+		
+func trigger(timing, trigger_card:ToppingCard, given_n= 0):
+	
+	if timing in ("play_after_nth_card"):
+		if given_n < n:
+			return
+	
+	if timing == halt_reboot_timing:
+		skill_halt(false)
+		
+	if timing == halt_timing:
+		skill_halt(true)
+		
+	if not _check_condition(trigger_card):
+		return
 	
 	if timing == count_down_timing:
-		count_down_timer -= 1
+		count_down()
 		
-		$CountDown.text = str(count_down_timer)
-	
-	if count_down_timer == 0 or count_donw_steps == 0:
-		skill_activate(trigger_card)
-		$CountDown.text = str(count_down_timer)
-		count_down_timer = count_donw_steps
+	if timing == activate_timing:
+		if count_down_timer == 0 or count_donw_steps == 0:
+			skill_activate(trigger_card)
+			$CountDown.text = str(count_down_timer)
+			count_down_timer = count_donw_steps
 	
 
 func skill_activate(trigger_card:ToppingCard):
-	pass
+	if is_halt:
+		return
+		
 	$activated.visible = true
 	await get_tree().create_timer(GameSetting.aBeat/4).timeout
 	$activated.visible = false
 	match skill_effect_id:
 		"give_score_bonus_to_card":
-			trigger_card.add_score_bonus(1)
+			trigger_card.add_score_bonus(x*lv)
+		"give_score_mult_to_card":
+			trigger_card.add_score_mult(x*lv/100.0)
+		"give_score_mult_to_ramen":
+			GameState.current_ramen.add_score_mult(x*lv/100.0)
+		"get_cash":
+			GameState.run.add_cash(x*lv)
+		"draw_card":
+			InteractionController.drawcard(InteractionController.DrawTiming.SKILL)	
+		"add_hand_limit":
+			GameState.stage.add_hand_limit(lv*x)
+			
+		"unique_give_score_from_trashed_card":
+			var a = ceil(trigger_card.get_score() / 2)
+			var random_card = GameState.hands().random_choice().add_score_bonus(a)
+			
+		"unique_no_trash_card_score_boosting":
+			trigger_card.add_score_bonus(count_down_timer * lv*x)
+			
+			
+
+func skill_halt(v):
+	is_halt = v
+	count_down_timer = 0
+
+func get_lv_x():
+	return lv * x
+
+func _check_condition(card:ToppingCard):
+	match condition_id:
+		"play_m_or_less":
+			return GameState.play_area().num_topping() <= 3
+		"is_fever":
+			return GameState.stage.is_fever()
+		"card_rarity_m_or_less":
+			return card.rarity <= m
+		"card_rarity_m_or_over":
+			return card.rarity >= m
+		"card_rarity_equal_to_m":
+			return card.rarity == m
+	return true
+
+func count_down():
+	if is_halt:
+		return
+		
+	if not count_up:
+		count_down_timer += 1
+	else:
+		count_down_timer -= 1
+		
+	
+	$CountDown.text = str(count_down_timer)
+	

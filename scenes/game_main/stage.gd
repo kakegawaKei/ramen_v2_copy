@@ -11,7 +11,8 @@ var current_customer_idx
 var fever_lv = 0
 var fever_lv_th = 5
 var reward_cash = 100
-
+var hand_limit_bonus = 0
+	
 func init(stage_id, stage_level):
 	target_score = 50
 	current_score = 0
@@ -45,7 +46,7 @@ func is_fever():
 	return fever_lv >= fever_lv_th
 
 func get_fever_bonus():
-	return 1.5
+	return 0.5
 
 func is_cleared():
 	return current_score >= target_score
@@ -64,3 +65,9 @@ func pay_draw_cost():
 	
 func remaining_customer():
 	return num_customer - current_customer_idx
+
+func add_hand_limit_bonus(d):
+	hand_limit_bonus = d
+	
+func get_num_initial_hand():
+	return GameSetting.num_initial_hand + hand_limit_bonus

@@ -3,7 +3,6 @@ class_name Run
 
 var cash = 100
 var pack_list:Array[ToppingPack] = []
-var num_initial_hand = 7
 
 func add_cash(v):
 	cash += v

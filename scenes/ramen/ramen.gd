@@ -14,6 +14,8 @@ var applied_toppings = {}
 
 var topping_limit = 3
 
+var score_mult = 1.0
+
 func _ready():
 	call_deferred("initialize")
 	
@@ -21,30 +23,6 @@ func initialize():
 	redraw()
 	EventBus.kitchen__update_ramen.emit(self)
 	
-#func add_topping(topping :ToppingCard):
-	#print_debug("add_toping")
-	#cards.append(topping)
-	#topping_multiplaiers[topping] = 1.0
-	#
-		#
-	#calc_effect()
-	#redraw()
-	#EventBus.kitchen__update_ramen.emit(self)
-	#
-	#
-	#
-#func remove_topping(topping :ToppingCard):
-	#print_debug("remove_toping")
-	#cards.erase(topping)
-	#topping_multiplaiers.erase(topping)
-	#calc_effect()
-	#
-	#redraw()
-	#EventBus.kitchen__update_ramen.emit(self)
-
-#func calc_effect():
-	#topping_limit = 3
-	#pass
 	
 func redraw():
 	#
@@ -52,14 +30,15 @@ func redraw():
 	#$Label.text = text
 	pass
 		
-	
+func add_score_mult(d):
+	score_mult += d
 	#
 func get_score():
 	var score = 0
 	for topping in applied_toppings:
 		
 		score += get_score_of(topping)
-	return score
+	return score * score_mult
 	
 func get_score_of(topping:ToppingCard ):
 	return  applied_toppings[topping]
@@ -99,16 +78,16 @@ func flash():
 	$flash.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	$flash.visible = false
-	
-func apply_fever_bonus(bonus):
-	for topping in applied_toppings:
-		applied_toppings[topping] *= bonus
-	$NumberIndicator.visible = true
-	$NumberIndicator.set_number(bonus,2)
-	$NumberIndicator.add_prefix("x")
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
-	$NumberIndicator.visible = false
-	# 演出をここに
+	#
+#func apply_fever_bonus(bonus):
+	#for topping in applied_toppings:
+		#applied_toppings[topping] *= bonus
+	#$NumberIndicator.visible = true
+	#$NumberIndicator.set_number(bonus,2)
+	#$NumberIndicator.add_prefix("x")
+	#await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	#$NumberIndicator.visible = false
+	## 演出をここに
 
 func open():
 	$huta.visible=false

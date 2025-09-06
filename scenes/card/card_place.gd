@@ -112,3 +112,9 @@ func get_size():
 			,GameSetting.card_height *  1.05
 		)
 		return v
+
+func random_choice()->Card:
+	var map = {}
+	for c in cards:
+		map[c] = 1
+	return Util.random_choice(map,GameState.rng)

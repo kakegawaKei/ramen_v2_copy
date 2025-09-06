@@ -17,6 +17,11 @@ func _ready():
 func num_topping():
 	return get_toppings().size()
 	
+func get_toppings()->Array[ToppingCard]:
+	var res: Array[ToppingCard] = []
+	res.assign( cp.get_cards(Card.Type.TOPPING) )
+	return res
+	
 func get_next_color():
 	if cp.cards.size() == 0:
 		return []
@@ -42,6 +47,7 @@ func put_draggable(new_card:Card, initial_position= global_position):
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		GameState.current_ramen.apply_topping(new_card)
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		await GameState.skill_manager().play_card(new_card, num_topping())
 		
 	cp._align_cards(true)
 	new_card.visible = true
@@ -69,10 +75,6 @@ func calc_effect():
 		for te in card.data.topping_effects:
 			te.effect(self, card)
 	
-func get_toppings()->Array[ToppingCard]:
-	var res: Array[ToppingCard] = []
-	res.assign( cp.get_cards(Card.Type.TOPPING) )
-	return res
 
 func reset_effect():
 	num_additional_play = 0

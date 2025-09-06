@@ -32,6 +32,8 @@ func start_stage() -> void:
 	await refill_hands()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	await get_tree().create_timer(GameSetting.aBeat).timeout
+
+	GameState.skill_manager().start_stage()
 	
 func pop_cusstomer():
 	
@@ -46,8 +48,10 @@ func pop_cusstomer():
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
 	GameState.play_area().put_draggable(customer_card)
+	GameState.skill_manager().customer_incoming()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+	
+		
 	
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
@@ -58,6 +62,10 @@ func pop_cusstomer():
 	await ramen.open()
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 
+	# fever bonus
+	if GameState.stage.is_fever():
+		await ramen.add_score_mult( GameState.stage.get_fever_bonus())
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	
 func _run_stage_loop() -> void:
 	await start_stage()
@@ -101,10 +109,8 @@ func scoreing(customer:Customer,ramen:Ramen):
 		#ramen.apply_topping(card)
 		#await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	
-	if GameState.stage.is_fever():
-		await ramen.apply_fever_bonus( GameState.stage.get_fever_bonus())
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		
+	await GameState.skill_manager().calc_ramen_score_mult()
+
 	await ramen.flash()
 	await ramen.show_score()
 	
@@ -117,6 +123,9 @@ func scoreing(customer:Customer,ramen:Ramen):
 	
 	if is_clear:
 		GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
+		await GameState.skill_manager().customer_happy()
+	else:
+		await GameState.skill_manager().customer_unhappy()
 
 func check_clear(score: Dictionary) -> bool:
 	return score.ok
@@ -129,7 +138,7 @@ func exit_custmer():
 	refill_hands()
 	
 func refill_hands():
-	var a = GameState.run.num_initial_hand - GameState.hands().cards.size()
+	var a = GameState.stage.get_num_initial_hand() - GameState.hands().cards.size()
 	if a <= 0 :
 		return
 	for i in a:
