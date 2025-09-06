@@ -73,7 +73,7 @@ func get_score():
 	return (data.score + score_bonus) * score_mult
 
 func set_score_mult(mult):
-	score_mult *= mult
+	score_mult = mult
 
 
 func _on_area_entered(area: Area2D) -> void:

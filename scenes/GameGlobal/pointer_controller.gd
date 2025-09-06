@@ -62,25 +62,27 @@ func _global_z(c: CanvasItem) -> int:
 
 func _update_hover(global_pos: Vector2) -> void:
 	var top := _pick_topmost_area(global_pos)
-	print(top)
+	#print(top)
 	if not top:
 		
 		for hoverd_item in hovered_items:
+			if not is_instance_valid(hoverd_item):
+				continue
 			if hoverd_item.has_method("overlay_hide"):
 				hoverd_item.overlay_hide()
 		hovered_items = []
 		return
-	print("_update_hover")
+	#print("_update_hover")
 	if top in hovered_items:
 		return
 	#
 	var new_array = []
 	for hoverd_item in hovered_items:
 		if hoverd_item.is_ancestor_of(top):
-			print("oya")
+			#print("oya")
 			new_array.append(hoverd_item)
 		else:
-			print("noya")
+			#print("noya")
 			if hoverd_item.has_method("overlay_hide"):
 				hoverd_item.overlay_hide()
 	hovered_items = new_array

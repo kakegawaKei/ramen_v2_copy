@@ -1,0 +1,48 @@
+class_name SkillLoader
+extends RefCounted
+
+
+var data_table
+
+var skill_scene = preload("res://scenes/skill/skill.tscn")
+	
+var textures:Dictionary[String,Texture2D]= {}
+var is_init = false
+
+func init():
+	is_init = true
+	data_table = JSON.parse_string(FileAccess.get_file_as_string("res://data/run/skill.json"))
+
+func create_skill(skill_id:String):
+	if not is_init:
+		init()
+		
+	var data = data_table[skill_id]
+	var product = skill_scene.instantiate() as Skill
+
+	product.skill_id = data["skill_id"]
+	product.skill_name = data["skill_name"]
+	product.activate_timing = data["activate_timing"]
+	
+	product.halt_timing = _fetch(data,"halt_timing")
+	product.halt_reboot_timing = _fetch(data,"halt_reboot_timing")
+	product.count_down_timing = _fetch(data,"count_down_timing")
+	product.count_donw_steps = _fetch(data,"count_donw_steps",0)
+	product.desc = _fetch(data,"desc")
+	
+	product.condition_id = _fetch(data,"condition_id")
+	product.m = _fetch(data,"m")
+	product.effect_id = _fetch(data,"effect_id")
+	product.x = _fetch(data,"x")
+	
+	product.lv = 1
+	#product.skill_icon = _fetch(skill_icon,"x")
+	product.init()
+	
+	return product
+	
+	
+func _fetch(data,key, default= null):
+	if key in data:
+		return data[key]
+	return default

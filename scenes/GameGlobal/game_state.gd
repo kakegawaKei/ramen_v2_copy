@@ -2,7 +2,9 @@ extends Node
 
 var rng :RandomNumberGenerator
 var  current_customer:Customer
-var current_ramen:Ramen
+var current_ramen:Ramen:
+	get():
+		return play_area().ramen
 
 var stage:Stage
 var run:Run
@@ -23,8 +25,6 @@ func init_rnd(seed):
 func new_customer(cd:Customer):
 	current_customer = cd
 	
-func new_ramen(r:Ramen):
-	current_ramen = r
 
 func cleanup_customer():
 	current_customer.free()

@@ -5,7 +5,7 @@ var type = CardPlace.Type.TRASH
 func put_draggable(card, initial_position= global_position):
 	pass
 	GameState.stage.pay_draw_cost()
-	card.free()
+	card.queue_free()
 	
 	InteractionController.drawcard(InteractionController.DrawTiming.TRASH)
 

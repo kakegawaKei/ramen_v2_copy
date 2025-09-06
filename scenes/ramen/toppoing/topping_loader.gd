@@ -42,10 +42,9 @@ func create_topping_data(topping_id:String):
 	
 	if "effect_id" in topping_data[topping_id]:
 		var effect_id = topping_data[topping_id]["effect_id"]
-		var effect_scale = 0
-		if "effect_scale" in topping_data[topping_id]:
-			effect_scale =  topping_data[topping_id]["effect_scale"]
-		product.topping_effects.append(ToppingEffect.create(effect_id, effect_scale))
+		var scale = _fetch(topping_data[topping_id],"scale",0)
+		var duration = _fetch(topping_data[topping_id],"duration",0)
+		product.topping_effects.append(ToppingEffect.create(effect_id, scale,duration))
 	return product
 	
 	
@@ -59,3 +58,9 @@ func create_topping_card(topping_id:String) -> ToppingCard:
 	
 func load_texture(file_name):
 	textures[file_name] = load("res://assets/my_assets/images/topping/"+file_name) as Texture2D
+
+	
+func _fetch(data,key, default= null):
+	if key in data:
+		return data[key]
+	return default

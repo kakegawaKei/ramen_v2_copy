@@ -10,14 +10,19 @@ extends Node2D
 #var topping_multiplaiers:Dictionary[ToppingCard, float] = {} 
 
 #var cards:Array[ToppingCard] = []
-var applied_toppings = {}
+var toppings:Array[ToppingCard] = []
 
-var topping_limit = 3
+var _topping_limit = 3
+var topping_limit:
+	get():
+		return min(_topping_limit,GameSetting.num_max_topping)
 
 var score_mult = 1.0
 
 func _ready():
 	call_deferred("initialize")
+	
+	draw_score()
 	
 func initialize():
 	redraw()
@@ -32,36 +37,37 @@ func redraw():
 		
 func add_score_mult(d):
 	score_mult += d
+	draw_score()
 	#
 func get_score():
-	var score = 0
-	for topping in applied_toppings:
-		
-		score += get_score_of(topping)
-	return score * score_mult
+	return floor(get_base_score() * score_mult)
 	
-func get_score_of(topping:ToppingCard ):
-	return  applied_toppings[topping]
+func get_base_score():
+	var score = 0
+	for topping in toppings:
+		
+		score += topping.get_score()
+	return score
+	
 	
 func apply_topping(topping:ToppingCard):
-	if topping in applied_toppings:
+	if topping in toppings:
 		push_error(topping," is aleady applied")
 		return
-	applied_toppings[topping] =  topping.get_score()
+	add_child(topping)
+	toppings.append(topping)
 	
 	_add_topping_sprite(topping)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	draw_score()
 	
-	$NumberIndicator.set_number(get_score_of(topping))
-	$NumberIndicator.visible = true
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
-	$NumberIndicator.visible = false
+func add_topping_limit(d):
+	_topping_limit += d
 	
 	
 func _add_topping_sprite(topping:ToppingCard):
-	var idx = applied_toppings.size()
+	var idx = toppings.size()
 	var sprite = find_child("toppingSprite"+str(idx))
-	
 	sprite.texture = topping.data.texture
 	sprite.visible=true
 	#
@@ -101,3 +107,7 @@ func show_score():
 	$NumberIndicator.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	$NumberIndicator.visible = false
+
+func draw_score():
+	$ScoreMult.text = "x " + str(int(score_mult*100)) + "%"
+	$BaseScore.text = str(get_base_score())

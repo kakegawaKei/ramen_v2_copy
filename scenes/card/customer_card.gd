@@ -1,6 +1,7 @@
 extends Card
+class_name CustomerCard
 
-var data
+var data:CustomerData
 
 func _ready():
 	type = Type.CUSTOMER

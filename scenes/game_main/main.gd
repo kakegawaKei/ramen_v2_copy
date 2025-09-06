@@ -55,8 +55,7 @@ func pop_cusstomer():
 	
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
-	$"/root/Main/kitchen".set_ramen(ramen)
-	GameState.new_ramen(ramen)
+	GameState.play_area().set_ramen(ramen)
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	await ramen.open()

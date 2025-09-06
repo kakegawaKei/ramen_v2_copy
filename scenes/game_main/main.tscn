@@ -14,15 +14,15 @@
 [ext_resource type="Script" uid="uid://4wh8b72qdtq1" path="res://scenes/skill/skill_manager.gd" id="13_hxul6"]
 [ext_resource type="Script" uid="uid://c618wddaem6r3" path="res://scenes/ui/fever_indicator.gd" id="13_mbify"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
-size = Vector2(1120.25, 419.25)
-
 [sub_resource type="LabelSettings" id="LabelSettings_3gaqk"]
 font_size = 24
 font_color = Color(0.054902, 0.0666667, 0.121569, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
 size = Vector2(315, 241)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
+size = Vector2(1120.25, 419.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nfo7t"]
 size = Vector2(106, 111.5)
@@ -40,18 +40,6 @@ offset_bottom = 23.0
 
 [node name="kitchen" type="Node2D" parent="."]
 script = ExtResource("4_ap21y")
-
-[node name="CardPlace" parent="kitchen" instance=ExtResource("5_bm8ic")]
-z_index = 10
-position = Vector2(114, 739)
-n_rows = 1
-n_columns = 12
-card_limit = 12
-type = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/CardPlace"]
-position = Vector2(1021.13, 109.625)
-shape = SubResource("RectangleShape2D_bm8ic")
 
 [node name="RamenIndicator" type="Label" parent="kitchen"]
 visible = false
@@ -77,8 +65,23 @@ position = Vector2(624, 372)
 position = Vector2(-288, 410)
 shape = SubResource("RectangleShape2D_mbify")
 
-[node name="ramen_position" type="Node2D" parent="kitchen"]
-position = Vector2(346, 717)
+[node name="ramen_position" type="Node2D" parent="kitchen/PlayArea"]
+position = Vector2(-290, 411)
+
+[node name="customer_card_position" type="Node2D" parent="kitchen/PlayArea"]
+position = Vector2(-378, -73)
+
+[node name="CardPlace" parent="kitchen" instance=ExtResource("5_bm8ic")]
+z_index = 10
+position = Vector2(114, 739)
+n_rows = 1
+n_columns = 12
+card_limit = 12
+type = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/CardPlace"]
+position = Vector2(1021.13, 109.625)
+shape = SubResource("RectangleShape2D_bm8ic")
 
 [node name="Deck" type="Node2D" parent="kitchen"]
 position = Vector2(1762, 622)

@@ -104,5 +104,3 @@ offset_top = 10.0
 offset_right = 40.0
 offset_bottom = 10.0
 scale = Vector2(0.439999, 0.439999)
-
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]

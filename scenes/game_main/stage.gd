@@ -9,7 +9,7 @@ var current_score:
 var num_customer
 var current_customer_idx
 var fever_lv = 0
-var fever_lv_th = 5
+var fever_lv_th = 0
 var reward_cash = 100
 var hand_limit_bonus = 0
 	

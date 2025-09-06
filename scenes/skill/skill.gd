@@ -6,32 +6,27 @@ var deactivate_timing
 var count_down_timing
 var count_up = false
 
+var skill_name
+var desc
+
 var count_donw_steps
 var count_down_timer
-var skill_effect_id
 
 var is_halt = false
 var halt_reboot_timing
 var halt_timing
 
-var effect_params = {}
+#var effect_params = {}
 var skill_id
 var condition_id
 var n
 var m
 var x
 var lv = 1
-
+var effect_id
 
 func init():
-	activate_timing = "after_trash"
-	count_down_timing = "after_trash"
-	
-	count_donw_steps = 3
 	count_down_timer = count_donw_steps
-	x = 1
-	
-	skill_effect_id = "give_score_bonus_to_card"
 	
 	if count_donw_steps == 0:
 		$CountDown.visible = false
@@ -39,17 +34,16 @@ func init():
 		$CountDown.visible = true
 		$CountDown.text = str(count_down_timer)
 	$activated.visible = false
+	print(activate_timing)
 	
-
+	#print(activate_timing)
 #func assertion():
 	#if activation_type == "until_deactivate" and not deactivate_timing:
 		#print_debug("WARNING! YOU MUST DEFINE THE DEACTIVATION TIMING FOR UNTILL TYPE SKILL")
 		
-func trigger(timing, trigger_card:ToppingCard, given_n= 0):
+func trigger(timing, trigger_card:ToppingCard):
 	
-	if timing in ("play_after_nth_card"):
-		if given_n < n:
-			return
+	
 	
 	if timing == halt_reboot_timing:
 		skill_halt(false)
@@ -57,6 +51,8 @@ func trigger(timing, trigger_card:ToppingCard, given_n= 0):
 	if timing == halt_timing:
 		skill_halt(true)
 		
+	if timing != count_down_timing and timing != activate_timing:
+		return
 	if not _check_condition(trigger_card):
 		return
 	
@@ -73,15 +69,14 @@ func trigger(timing, trigger_card:ToppingCard, given_n= 0):
 func skill_activate(trigger_card:ToppingCard):
 	if is_halt:
 		return
-		
 	$activated.visible = true
 	await get_tree().create_timer(GameSetting.aBeat/4).timeout
 	$activated.visible = false
-	match skill_effect_id:
+	match effect_id:
 		"give_score_bonus_to_card":
 			trigger_card.add_score_bonus(x*lv)
-		"give_score_mult_to_card":
-			trigger_card.add_score_mult(x*lv/100.0)
+		#"give_score_mult_to_card":
+			#trigger_card.add_score_mult(x*lv/100.0)
 		"give_score_mult_to_ramen":
 			GameState.current_ramen.add_score_mult(x*lv/100.0)
 		"get_cash":
@@ -108,9 +103,12 @@ func get_lv_x():
 	return lv * x
 
 func _check_condition(card:ToppingCard):
+	print("_check_condition")
 	match condition_id:
 		"play_m_or_less":
-			return GameState.play_area().num_topping() <= 3
+			return GameState.play_area().num_topping() <= m
+		"play_m_or_over":
+			return GameState.play_area().num_topping() >= m
 		"is_fever":
 			return GameState.stage.is_fever()
 		"card_rarity_m_or_less":
