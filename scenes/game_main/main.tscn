@@ -110,10 +110,10 @@ offset_right = 769.0
 offset_bottom = 455.0
 
 [node name="FeverIndicator" type="Label" parent="."]
-offset_left = 794.0
-offset_top = 360.0
-offset_right = 879.0
-offset_bottom = 408.0
+offset_left = 741.0
+offset_top = 195.0
+offset_right = 826.0
+offset_bottom = 243.0
 text = "Fever"
 script = ExtResource("13_mbify")
 

@@ -22,6 +22,7 @@ var condition_id
 var n
 var m
 var x
+var a = 0
 var lv = 1
 var effect_id
 
@@ -75,17 +76,19 @@ func skill_activate(trigger_card:ToppingCard):
 	$activated.visible = false
 	match effect_id:
 		"give_score_bonus_to_card":
-			trigger_card.add_score_bonus(x*lv)
+			trigger_card.add_score_bonus(x*lv+a)
 		#"give_score_mult_to_card":
 			#trigger_card.add_score_mult(x*lv/100.0)
 		"give_score_mult_to_ramen":
-			GameState.current_ramen.add_score_mult(self, x*lv/100.0)
+			GameState.current_ramen.add_score_mult(self, (x*lv+a)/100.0)
 		"get_cash":
-			GameState.run.add_cash(x*lv)
+			GameState.run.add_cash(x*lv+a)
 		"draw_card":
 			InteractionController.drawcard(InteractionController.DrawTiming.SKILL)	
 		"add_hand_limit":
-			GameState.stage.add_hand_limit(lv*x)
+			GameState.stage.add_hand_limit(lv*x+a)
+		"give_score_mult_to_card":
+			trigger_card.mult_score_mult(x*lv+a)
 			
 		"unique_give_score_from_trashed_card":
 			var a = ceil(trigger_card.get_score() / 2)
@@ -103,8 +106,8 @@ func skill_halt(v):
 		if GameState.current_ramen:
 			GameState.current_ramen.remove_score_mult(self)
 
-func get_lv_x():
-	return lv * x
+func get_lv_x_a():
+	return lv * x+a
 
 func _check_condition(card:ToppingCard,given_m):
 	print("_check_condition")

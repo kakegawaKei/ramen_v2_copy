@@ -49,9 +49,8 @@ func pop_cusstomer():
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
 	GameState.play_area().put_draggable(customer_card)
+	EventBus.customer_incoming.emit(cd)
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	
-		
 	
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
@@ -63,9 +62,9 @@ func pop_cusstomer():
 
 	GameState.skill_manager().customer_incoming()
 	# fever bonus
-	if GameState.stage.is_fever():
-		await ramen.add_score_mult("fever", GameState.stage.get_fever_bonus())
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	#if GameState.stage.is_fever():
+		#await ramen.add_score_mult("fever", GameState.stage.get_fever_bonus())
+		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	
 func _run_stage_loop() -> void:
 	await start_stage()
@@ -123,6 +122,7 @@ func scoreing(customer:Customer,ramen:Ramen):
 	
 	if is_clear:
 		GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
+		GameState.run.add_cash(customer.data.tip)
 		await GameState.skill_manager().customer_happy()
 	else:
 		await GameState.skill_manager().customer_unhappy()

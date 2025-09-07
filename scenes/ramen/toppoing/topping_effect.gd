@@ -38,7 +38,7 @@ func apply_effect_to_card(card:ToppingCard):
 	
 	match effect_id:
 		"ef_multiply":
-			card.set_score_mult(scale)
+			card.mult_score_mult(scale)
 	
 	duration -= 1
 	

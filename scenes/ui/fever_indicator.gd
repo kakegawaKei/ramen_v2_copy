@@ -8,6 +8,8 @@ func _ready():
 	#EventBus.stage_initialized.connect(_on_stage_initialized)
 	EventBus.stage_start.connect(_on_stage_start)
 
+	EventBus.customer_incoming.connect(_on_customer_incoming)
+
 func _on_stage_score_updated(stage:Stage, key:String, delta):
 	if not key in ["fever_lv", "current_score"]:
 		return
@@ -17,12 +19,15 @@ func _on_stage_score_updated(stage:Stage, key:String, delta):
 func _on_cash_update(delta):
 	_upd()
 	
+func _on_customer_incoming(cd:CustomerData):
+	_upd()
+	
 func _on_stage_start():
 	_upd()
 func _upd():
 	var stage = GameState.stage
 	if stage.is_fever():
-		text = "!!! Fever中! スコア x "+ str(stage.get_fever_bonus())
+		text = "!!! Fever中!"#+ str(stage.get_fever_bonus())
 		
 		text += "\n"
 		
@@ -39,3 +44,17 @@ func _upd():
 	text += "残り客数 " + str(stage.remaining_customer()) + "人"
 	text += "\n"
 	text += "cash: "+ str(GameState.run.cash)
+
+	text += "\n"
+	for i in min(2,GameState.stage.customer_data_queue.size()):
+		text += "\n"
+		
+		if stage.customer_data_queue[i].is_boss:
+			text += "最後の客："		
+		else:
+			text += "次の客："
+			
+		for c in GameState.stage.customer_data_queue[i].colors:
+			text += c + ","
+	
+	

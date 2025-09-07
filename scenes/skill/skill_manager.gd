@@ -5,7 +5,7 @@ var skills = []
 
 func init():
 	var s = Loader.skill_loader.create_skill("s_minimalist")
-	add_skill(s)
+	#add_skill(s)
 	
 func add_skill(s):
 	skills.append(s)

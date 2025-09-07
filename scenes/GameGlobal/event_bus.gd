@@ -73,3 +73,4 @@ signal card_plaied(card)
 signal cash_update(delta)
 
 signal stage_start()
+signal customer_incoming(cd:CustomerData)

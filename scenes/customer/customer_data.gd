@@ -3,6 +3,8 @@ class_name CustomerData
 var colors = []
 var target_score = 0
 var reward_fever_lv = 1
+var is_boss = false
+var tip
 
 func init():
 	var tb = {}
