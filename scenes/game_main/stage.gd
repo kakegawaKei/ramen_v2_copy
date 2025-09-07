@@ -9,14 +9,14 @@ var current_score:
 var num_customer
 var current_customer_idx
 var fever_lv = 0
-var fever_lv_th = 0
+var fever_lv_th = 4
 var reward_cash = 100
 var hand_limit_bonus = 0
 	
 func init(stage_id, stage_level):
 	target_score = 50
 	current_score = 0
-	num_customer = 10
+	num_customer = 7
 	current_customer_idx = 0
 	
 	
@@ -28,6 +28,7 @@ func pop_customer_data() -> CustomerData:
 		cd.init_as_fever()
 	else:
 		cd.init()
+	cd.target_score = current_customer_idx +  2
 	return cd
 
 func is_finished():

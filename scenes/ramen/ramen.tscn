@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bd73vdmojbcja"]
+[gd_scene load_steps=12 format=3 uid="uid://bd73vdmojbcja"]
 
 [ext_resource type="Script" uid="uid://d3yvwxhllm1jv" path="res://scenes/ramen/ramen.gd" id="1_8q6kl"]
 [ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_ag06d"]
@@ -11,10 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://1nvdth4cbx8e" path="res://assets/my_assets/images/topping/nori.png" id="7_os3xr"]
 [ext_resource type="Texture2D" uid="uid://dpbnnewiufuxp" path="res://assets/my_assets/images/topping/ebi.png" id="8_w8gsw"]
 [ext_resource type="Texture2D" uid="uid://2xpawak1b1qo" path="res://assets/my_assets/images/kitchen/donburi_front.png" id="11_2kd4u"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_8q6kl"]
-font_size = 24
-font_color = Color(0, 0, 0, 1)
 
 [node name="Ramen" type="Node2D"]
 script = ExtResource("1_8q6kl")
@@ -78,18 +74,9 @@ position = Vector2(-8, -30)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_88r5c")
 
-[node name="ScoreMult" type="Label" parent="."]
+[node name="Score" type="Label" parent="."]
 offset_left = -4.0
 offset_top = -294.0
 offset_right = 36.0
 offset_bottom = -259.0
 text = "aaaa"
-label_settings = SubResource("LabelSettings_8q6kl")
-
-[node name="BaseScore" type="Label" parent="."]
-offset_left = -88.0
-offset_top = -299.0
-offset_right = -36.0
-offset_bottom = -264.0
-text = "aaaa"
-label_settings = SubResource("LabelSettings_8q6kl")

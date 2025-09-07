@@ -6,7 +6,7 @@ var pack_list:Array[ToppingPack] = []
 
 func add_cash(v):
 	cash += v
-	print(v)
+	EventBus.cash_update.emit(v)
 
 func init():
 	

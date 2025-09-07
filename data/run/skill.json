@@ -19,23 +19,24 @@
 	"min_lv": 1,
 	"max_lv": 3,
 	"desc": "desc_s_mountain",
-	"condition_id": "play_m_or_less",
+	"condition_id": "play_m_or_over",
 	"m": 4,
 	"effect_id": "give_score_mult_to_ramen",
-	"x": 35,
+	"x": 15,
 	"skill_icon": "s_mountain.png"
   },
   "s_minimalist": {
 	"skill_id": "s_minimalist",
 	"skill_name": "s_minimalist",
-	"activate_timing": "calc_ramen_score_mult",
+	"activate_timing": "customer_incoming",
+	"halt_timing": "card_plaied",
 	"min_lv": 1,
 	"max_lv": 3,
 	"desc": "desc_s_minimalist",
-	"condition_id": "play_m_or_less",
-	"m": 3,
+	"halt_condition_id": "play_m_or_over",
+	"halt_m": 3,
 	"effect_id": "give_score_mult_to_ramen",
-	"x": 50,
+	"x": 25,
 	"skill_icon": "s_minimalist.png"
   },
   "s_fever_bonus": {
@@ -77,6 +78,7 @@
   "s_boost_mid_rarity": {
 	"skill_id": "s_boost_mid_rarity",
 	"skill_name": "s_boost_mid_rarity",
+	"activate_timing": "card_plaied",
 	"count_down_timing": "card_plaied",
 	"count_donw_steps": 3,
 	"min_lv": 1,

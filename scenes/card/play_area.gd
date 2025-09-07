@@ -25,7 +25,8 @@ func num_topping():
 	return get_toppings().size()
 	
 func get_toppings()->Array[ToppingCard]:
-	
+	if not ramen:
+		return []
 	return ramen.toppings
 	
 func get_next_color():

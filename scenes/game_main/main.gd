@@ -34,6 +34,7 @@ func start_stage() -> void:
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 
 	GameState.skill_manager().start_stage()
+	EventBus.stage_start.emit()
 	
 func pop_cusstomer():
 	
@@ -48,7 +49,6 @@ func pop_cusstomer():
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
 	GameState.play_area().put_draggable(customer_card)
-	GameState.skill_manager().customer_incoming()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 		
@@ -61,9 +61,10 @@ func pop_cusstomer():
 	await ramen.open()
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 
+	GameState.skill_manager().customer_incoming()
 	# fever bonus
 	if GameState.stage.is_fever():
-		await ramen.add_score_mult( GameState.stage.get_fever_bonus())
+		await ramen.add_score_mult("fever", GameState.stage.get_fever_bonus())
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	
 func _run_stage_loop() -> void:

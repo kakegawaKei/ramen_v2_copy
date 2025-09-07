@@ -25,6 +25,9 @@ var x
 var lv = 1
 var effect_id
 
+var halt_condition_id
+var halt_m
+
 func init():
 	count_down_timer = count_donw_steps
 	
@@ -43,17 +46,15 @@ func init():
 		
 func trigger(timing, trigger_card:ToppingCard):
 	
-	
-	
 	if timing == halt_reboot_timing:
 		skill_halt(false)
 		
-	if timing == halt_timing:
+	if timing == halt_timing and _check_condition(trigger_card, halt_m):
 		skill_halt(true)
 		
 	if timing != count_down_timing and timing != activate_timing:
 		return
-	if not _check_condition(trigger_card):
+	if not _check_condition(trigger_card,m):
 		return
 	
 	if timing == count_down_timing:
@@ -78,7 +79,7 @@ func skill_activate(trigger_card:ToppingCard):
 		#"give_score_mult_to_card":
 			#trigger_card.add_score_mult(x*lv/100.0)
 		"give_score_mult_to_ramen":
-			GameState.current_ramen.add_score_mult(x*lv/100.0)
+			GameState.current_ramen.add_score_mult(self, x*lv/100.0)
 		"get_cash":
 			GameState.run.add_cash(x*lv)
 		"draw_card":
@@ -98,25 +99,28 @@ func skill_activate(trigger_card:ToppingCard):
 func skill_halt(v):
 	is_halt = v
 	count_down_timer = 0
+	if is_halt:
+		if GameState.current_ramen:
+			GameState.current_ramen.remove_score_mult(self)
 
 func get_lv_x():
 	return lv * x
 
-func _check_condition(card:ToppingCard):
+func _check_condition(card:ToppingCard,given_m):
 	print("_check_condition")
 	match condition_id:
 		"play_m_or_less":
-			return GameState.play_area().num_topping() <= m
+			return GameState.play_area().num_topping() <= given_m
 		"play_m_or_over":
-			return GameState.play_area().num_topping() >= m
+			return GameState.play_area().num_topping() >= given_m
 		"is_fever":
 			return GameState.stage.is_fever()
 		"card_rarity_m_or_less":
-			return card.rarity <= m
+			return card.rarity <= given_m
 		"card_rarity_m_or_over":
-			return card.rarity >= m
+			return card.rarity >= given_m
 		"card_rarity_equal_to_m":
-			return card.rarity == m
+			return card.rarity == given_m
 	return true
 
 func count_down():

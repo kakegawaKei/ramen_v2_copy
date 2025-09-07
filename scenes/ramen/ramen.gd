@@ -17,7 +17,13 @@ var topping_limit:
 	get():
 		return min(_topping_limit,GameSetting.num_max_topping)
 
-var score_mult = 1.0
+var score_mults = {}
+var score_mult:
+	get():
+		var m = 1.0
+		for sm in score_mults:
+			m += score_mults[sm]
+		return m
 
 func _ready():
 	call_deferred("initialize")
@@ -35,11 +41,15 @@ func redraw():
 	#$Label.text = text
 	pass
 		
-func add_score_mult(d):
-	score_mult += d
+func add_score_mult(source, d):
+	score_mults[source] = d
 	draw_score()
 	#
-func get_score():
+func remove_score_mult(source):
+	if source in score_mults:
+		score_mults.erase(source)
+	
+func get_score() -> int:
 	return floor(get_base_score() * score_mult)
 	
 func get_base_score():
@@ -109,5 +119,8 @@ func show_score():
 	$NumberIndicator.visible = false
 
 func draw_score():
-	$ScoreMult.text = "x " + str(int(score_mult*100)) + "%"
-	$BaseScore.text = str(get_base_score())
+	var text = ""
+	text = str(get_base_score())
+	text +=  "x " + str(int(score_mult*100)) + "%"
+	text += " = " + str(get_score())
+	$Score.text = text
