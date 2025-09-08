@@ -1,4 +1,4 @@
-extends Area2D
+extends DraggingArea
 class_name PlayArea
 
 var type
@@ -44,7 +44,7 @@ func can_add_topping():
 		#pass
 		#for effect in card.data.topping_effects:
 			
-func put_draggable(new_card:Card, initial_position= global_position):
+func put_draggable(new_card, initial_position= global_position):
 	new_card.lock_for_drag = true
 	#calc_effect()
 	
@@ -85,10 +85,10 @@ func play_card(card:ToppingCard):
 		effect.apply_effect_to_ramen(ramen)
 	
 
-func remove_draggable(card:Card):
+func remove_draggable(card):
 	pass
 	
-func can_put_draggable(card:ToppingCard):
+func can_put_draggable(card):
 	
 	if not check_play_limit():
 		EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)

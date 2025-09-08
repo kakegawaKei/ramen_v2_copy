@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://ck84giaabikl7"]
+
+[ext_resource type="Script" uid="uid://b46ywx4wl6ht5" path="res://scenes/shop/pack_swap_window.gd" id="1_oxv57"]
+[ext_resource type="PackedScene" uid="uid://cv57q1xnq2u5u" path="res://scenes/shop/deck_window.tscn" id="1_tgp6l"]
+[ext_resource type="Script" uid="uid://dhocvcyieef0n" path="res://scenes/shop/drop_area.gd" id="2_c3j7g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxv57"]
+size = Vector2(1627, 915)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgp6l"]
+size = Vector2(486, 274)
+
+[node name="PackSwapWindow" type="Node2D"]
+script = ExtResource("1_oxv57")
+
+[node name="OverlayStopper" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OverlayStopper"]
+visible = false
+position = Vector2(840.5, 483.5)
+shape = SubResource("RectangleShape2D_oxv57")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 29.0
+offset_top = 23.0
+offset_right = 1658.0
+offset_bottom = 937.0
+mouse_filter = 2
+color = Color(0.25, 0.25, 0.25, 0.901961)
+
+[node name="new_pack" type="Node2D" parent="."]
+position = Vector2(81, 45)
+
+[node name="DeckWindow" parent="." instance=ExtResource("1_tgp6l")]
+z_index = 1
+position = Vector2(84, 282)
+
+[node name="DropArea" type="Area2D" parent="."]
+z_index = 1
+position = Vector2(855, 48)
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_c3j7g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DropArea"]
+position = Vector2(233, 127)
+shape = SubResource("RectangleShape2D_tgp6l")

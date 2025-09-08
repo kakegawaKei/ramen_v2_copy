@@ -2,9 +2,21 @@ extends Node2D
 
 
 func _ready():
+	
+	#デバッグコード
+	print("setup")
+	var run = Run.new()
+	GameState.set_run(run)
+	run.init()
+	run.add_cash(10000000)
+	#ここまで
+	
 	GameState.set_state(GameState.State.INTERMISSION)
 	InteractionController.set_state(InteractionController.State.INTERMISSION)
 	init()
+	
+	
+	EventBus.try_to_buy.connect(_on_try_to_buy)
 	
 	
 func init():
@@ -16,9 +28,23 @@ func init_shop():
 	
 	
 	var idx = 1
-	for pack_on_sale in ["p_green_basic", "p_green_basic", "p_green_basic"]:
+	for pack_on_sale in ["p_taste_4", "p_taste_4", "p_taste_4"]:
 		var pack_view = load("res://scenes/ui/pack_view.tscn").instantiate()
 		$shop.find_child("pack"+str(idx)).add_child(pack_view)
 		pack_view.set_pack(Loader.pack_loader.create_topping_pack(pack_on_sale))
 		idx += 1
-	
+		pack_view.mode = PackView.Mode.BUY
+		
+	idx = 1
+	for skill_id in ["s_good_stuff","s_fever_bonus","s_boost_low_rality"]:
+		var s = Loader.skill_loader.create_skill(skill_id)
+		$shop.find_child("skill"+str(idx)).add_child(s)
+		s.mode = Skill.Mode.BUY
+		idx += 1
+		
+		
+
+func _on_try_to_buy(item:SellingItem):
+	if item is PackView:
+		$PackSwapWindow.open()
+		$PackSwapWindow.set_pack(item)

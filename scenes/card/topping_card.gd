@@ -78,16 +78,20 @@ func mult_score_mult(mult):
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.has_method("put_draggable") and area.type:
-		if area.type in [CardPlace.Type.SELECTED, CardPlace.Type.TRASH]:
-			destination = area
-			print_debug("set_destination:",area)
-			pass # Replace with function body.
+			
+		if area.can_put_draggable(self):
+			if area.type in [CardPlace.Type.SELECTED, CardPlace.Type.TRASH]:
+				destination = area
+				print_debug("set_destination:",area)
+				pass # Replace with function body.
+				EventBus.find_draggable_destination.emit(area, self)
 
 
 func _on_area_exited(area: Area2D) -> void:
 	if area == destination:
 		destination = null
 		print_debug("remove_destination:",area)
+		EventBus.remove_draggable_destination.emit(area, self)
 
 func add_score_bonus(bonus):
 	score_bonus += bonus
@@ -98,7 +102,20 @@ func back_to_origin():
 	move_to(origin, GameSetting.aBeat/4)
 
 func leave_current_loccation():
-	get_parent().remove_draggable(self)		
+	get_parent().remove_card(self)		
 
 func rarity():
 	data.rarity
+
+var _saved_layer = collision_layer
+func onoff(flag):
+	visible = flag
+	# 一時的に物理ヒットさせない
+	
+	if flag:
+		collision_layer = _saved_layer
+	else:
+		collision_layer = 0
+	#for effect in effects:
+		#effect.onnoff(flag)
+	

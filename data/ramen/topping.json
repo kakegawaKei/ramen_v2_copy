@@ -1,131 +1,229 @@
 {
-  "t_atuage": {
-	"topping_id": "t_atuage",
-	"parts_name": "t_atuage",
+  "t_sheet": {
+	"topping_id": "t_sheet",
+	"parts_name": "t_sheet",
 	"category": "topping",
+	"color": "newness",
 	"rarity": 1,
 	"score": 1,
-	"color": "taste",
-	"img": "atuage.png"
+	"effect_id": "ef_wild",
+	"img": "nori.png"
+  },
+  "t_banana": {
+	"topping_id": "t_banana",
+	"parts_name": "t_banana",
+	"category": "topping",
+	"color": "newness",
+	"rarity": 2,
+	"score": 1,
+	"effect_id": "ef_additional_play",
+	"scale": 1
+  },
+  "t_kurage": {
+	"topping_id": "t_kurage",
+	"parts_name": "t_kurage",
+	"category": "topping",
+	"color": "newness",
+	"rarity": 2,
+	"score": 2,
+	"effect_id": "ef_wild",
+	"img": "kurage.png"
+  },
+  "t_icecream": {
+	"topping_id": "t_icecream",
+	"parts_name": "t_icecream",
+	"category": "topping",
+	"color": "newness",
+	"rarity": 3,
+	"score": 3,
+	"effect_id": "ef_additional_play",
+	"scale": 1,
+	"img": "ice_cream.png"
+  },
+  "t_ebi": {
+	"topping_id": "t_ebi",
+	"parts_name": "t_ebi",
+	"color": "newness",
+	"rarity": 3,
+	"score": 4,
+	"effect_id": "ef_change_next_coulor",
+	"img": "ebi.png"
+  },
+  "t_ringo": {
+	"topping_id": "t_ringo",
+	"parts_name": "t_ringo",
+	"color": "newness",
+	"rarity": 4,
+	"score": 4,
+	"effect_id": "ef_additional_play",
+	"scale": 2
+  },
+  "t_sushi": {
+	"topping_id": "t_sushi",
+	"parts_name": "t_sushi",
+	"color": "newness",
+	"rarity": 4,
+	"score": 3,
+	"effect_id": "ef_additional_play",
+	"scale": 1,
+	"effect_id_2": "ef_change_next_coulor",
+	"scale_2": 1
+  },
+  "t_kani": {
+	"topping_id": "t_kani",
+	"parts_name": "t_kani",
+	"color": "newness",
+	"rarity": 5,
+	"score": 6,
+	"effect_id": "ef_additional_play",
+	"scale": 2,
+	"effect_id_2": "ef_change_next_coulor",
+	"scale_2": 2
   },
   "t_hourensou": {
 	"topping_id": "t_hourensou",
 	"parts_name": "t_hourensou",
 	"category": "topping",
+	"color": "taste",
+	"rarity": 1,
+	"score": 1,
+	"img": "hourensou.png"
+  },
+  "t_komi": {
+	"topping_id": "t_komi",
+	"parts_name": "t_komi",
+	"category": "topping",
+	"color": "taste",
 	"rarity": 2,
 	"score": 1,
+	"effect_id": "ef_multiply",
+	"scale": 2,
+	"duration": 1
+  },
+  "t_atuage": {
+	"topping_id": "t_atuage",
+	"parts_name": "t_atuage",
 	"color": "taste",
+	"rarity": 2,
+	"score": 1,
 	"effect_id": "ef_wild",
-	"img": "hourensou.png"
+	"img": "atuage.png"
   },
   "t_big_mennma": {
 	"topping_id": "t_big_mennma",
 	"parts_name": "t_big_mennma",
 	"category": "topping",
-	"rarity": 2,
-	"score": 2,
 	"color": "taste",
+	"rarity": 3,
+	"score": 2,
+	"effect_id": "ef_multiply",
+	"scale": 2,
+	"duration": 2,
 	"img": "mennma.png"
+  },
+  "t_ganmo": {
+	"topping_id": "t_ganmo",
+	"parts_name": "t_ganmo",
+	"category": "topping",
+	"color": "taste",
+	"rarity": 3,
+	"score": 4,
+	"effect_id": "ef_wild"
   },
   "t_tomato": {
 	"topping_id": "t_tomato",
 	"parts_name": "t_tomato",
-	"category": "topping",
-	"rarity": 3,
-	"score": 3,
 	"color": "taste",
+	"rarity": 4,
+	"score": 4,
 	"effect_id": "ef_multiply",
 	"scale": 2,
-	"duration": 1,
+	"duration": 2,
 	"img": "tomato.png"
+  },
+  "t_yuba": {
+	"topping_id": "t_yuba",
+	"parts_name": "t_yuba",
+	"color": "taste",
+	"rarity": 4,
+	"score": 5
+  },
+  "t_nasu": {
+	"topping_id": "t_nasu",
+	"parts_name": "t_nasu",
+	"color": "taste",
+	"rarity": 5,
+	"score": 7,
+	"effect_id": "ef_multiply",
+	"scale": 2,
+	"duration": 3
   },
   "t_junkmeat": {
 	"topping_id": "t_junkmeat",
 	"parts_name": "t_junkmeat",
 	"category": "topping",
+	"color": "volume",
 	"rarity": 1,
 	"score": 1,
-	"color": "volume",
 	"img": "junk_buta.png"
   },
   "t_tamago": {
 	"topping_id": "t_tamago",
 	"parts_name": "t_tamago",
 	"category": "topping",
-	"rarity": 2,
-	"score": 1,
 	"color": "volume",
-	"effect_id": "ef_wild",
+	"rarity": 2,
+	"score": 2,
 	"img": "ajitama.png"
   },
   "t_mabo": {
 	"topping_id": "t_mabo",
 	"parts_name": "t_mabo",
 	"category": "topping",
-	"rarity": 2,
-	"score": 2,
 	"color": "volume",
+	"rarity": 2,
+	"score": 1,
+	"effect_id": "ef_wild",
 	"img": "mabo.png"
   },
   "t_buta1": {
 	"topping_id": "t_buta1",
 	"parts_name": "t_buta1",
-	"category": "topping",
+	"color": "volume",
 	"rarity": 3,
 	"score": 5,
+	"img": "buta.png"
+  },
+  "t_hotpepper": {
+	"topping_id": "t_hotpepper",
+	"parts_name": "t_hotpepper",
+	"category": "topping",
 	"color": "volume",
-	"img": "buta.png",
-	"img_type": "kasane"
-  },
-  "t_sheet": {
-	"topping_id": "t_sheet",
-	"parts_name": "t_sheet",
-	"category": "topping",
-	"rarity": 1,
-	"score": 1,
-	"color": "newness",
-	"img": "nori.png",
-	"img_type": "kasane"
-  },
-  "t_kurage": {
-	"topping_id": "t_kurage",
-	"parts_name": "t_kurage",
-	"category": "topping",
-	"rarity": 2,
-	"score": 1,
-	"color": "newness",
-	"effect_id": "ef_wild",
-	"img": "kurage.png"
-  },
-  "t_ebi": {
-	"topping_id": "t_ebi",
-	"parts_name": "t_ebi",
-	"category": "topping",
-	"rarity": 2,
-	"score": 2,
-	"color": "newness",
-	"img": "ebi.png",
-	"img_type": "oki"
-  },
-  "t_icecream": {
-	"topping_id": "t_icecream",
-	"parts_name": "t_icecream",
-	"category": "topping",
 	"rarity": 3,
-	"score": 3,
-	"color": "newness",
-	"effect_id": "ef_additional_play",
-	"scale": 1,
-	"img": "ice_cream.png"
+	"score": 4,
+	"effect_id": "ef_wild"
   },
-  "t_legend_buta": {
-	"topping_id": "t_legend_buta",
-	"parts_name": "t_legend_buta",
-	"category": "topping",
+  "t_gyoza": {
+	"topping_id": "t_gyoza",
+	"parts_name": "t_gyoza",
+	"color": "volume",
+	"rarity": 4,
+	"score": 6
+  },
+  "t_chiken": {
+	"topping_id": "t_chiken",
+	"parts_name": "t_chiken",
+	"color": "volume",
+	"rarity": 4,
+	"score": 5,
+	"effect_id": "ef_wild"
+  },
+  "t_buta2": {
+	"topping_id": "t_buta2",
+	"parts_name": "t_buta2",
+	"color": "volume",
 	"rarity": 5,
-	"score": 6,
-	"effect_id": "ef_wild",
-	"img": "santen.png"
+	"score": 12
   },
   "t_cube": {
 	"topping_id": "t_cube",
@@ -135,5 +233,14 @@
 	"score": 1,
 	"effect_id": "ef_wild",
 	"img": "cube.png"
+  },
+  "t_legend_buta": {
+	"topping_id": "t_legend_buta",
+	"parts_name": "t_legend_buta",
+	"category": "topping",
+	"rarity": 4,
+	"score": 7,
+	"effect_id": "ef_wild",
+	"img": "santen.png"
   }
 }

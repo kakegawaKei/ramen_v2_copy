@@ -1,4 +1,4 @@
-extends Area2D
+extends DraggingArea
 
 var type = CardPlace.Type.TRASH
 

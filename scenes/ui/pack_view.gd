@@ -1,20 +1,37 @@
 extends SellingItem
+class_name PackView
 
 var pack:ToppingPack
 var cp:CardPlace
 
 var cs_size_origin
 var cs_position_origin
+enum Mode {NONE, DROP,BUY}
 
-func set_pack(p):
+var mode:
+	get():
+		return _mode
+	set(m):
+		_mode = m
+		lock_for_drag = (_mode == Mode.NONE)
+		$Price.visible = (_mode == Mode.BUY)
+var _mode = Mode.NONE
+
+static var pack_view = preload("res://scenes/ui/pack_view.tscn")
+
+static func create():
+	return pack_view.instantiate()
+		
+func set_pack(p:ToppingPack):
 	pack = p
 	$Label.text = pack.pack_name
 	for id in pack.get_topping_ids():
 		var card = Loader.topping_loader.create_topping_card(id)
-		cp.put_draggable(card,null,true)
+		cp.add_card(card,null,true)
 		card.lock_for_drag = true
 		
 	$Price.text =  "$"+str(selling_price())
+	cp.onoff(false)
 
 func _ready():
 	super._ready()
@@ -25,6 +42,7 @@ func _ready():
 	cp.visible = false
 	
 	$overlayGuidance/CollisionShape2D.shape = $CollisionShape2D.shape.duplicate()
+	$overlayGuidance/CollisionShape2D.shape.size.x = 5 
 	cs_size_origin = $overlayGuidance/CollisionShape2D.shape.size
 	cs_position_origin = $overlayGuidance/CollisionShape2D.position
 	
@@ -44,7 +62,7 @@ func get_id():
 	return {"topping_pack_id":100}
 func expand(flag):
 	if flag:
-		cp.visible = true
+		cp.onoff(true)
 		
 		var cs = $overlayGuidance/CollisionShape2D as CollisionShape2D
 		
@@ -59,7 +77,7 @@ func expand(flag):
 		cs.position.x += (w2-w1) / 2
 		#cs.position.y += (h2-h1) / 2
 	else:
-		cp.visible = false
+		cp.onoff(false)
 		
 		var cs = $overlayGuidance/CollisionShape2D as CollisionShape2D
 		

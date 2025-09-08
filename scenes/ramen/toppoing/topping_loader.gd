@@ -31,14 +31,18 @@ func create_topping_data(topping_id:String):
 
 	product.rarity = topping_data[topping_id]["rarity"]
 	product.score = topping_data[topping_id]["score"]
-	product.category = topping_data[topping_id]["category"]
+	#product.category = topping_data[topping_id]["category"]
 	
 	product.topping_id = topping_id
 	product.topping_name = topping_data[topping_id]["parts_name"]
-	
-	if not topping_data[topping_id]["img"] in textures:
-		load_texture(topping_data[topping_id]["img"])
-	product.texture = textures[topping_data[topping_id]["img"]] 
+
+	if "img" not in topping_data[topping_id]:
+		#product.texture = textures["nori.png"] 
+		pass
+	else:
+		if not topping_data[topping_id]["img"] in textures:
+			load_texture(topping_data[topping_id]["img"])
+		product.texture = textures[topping_data[topping_id]["img"]] 
 	
 	if "effect_id" in topping_data[topping_id]:
 		var effect_id = topping_data[topping_id]["effect_id"]

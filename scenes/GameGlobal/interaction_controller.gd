@@ -112,14 +112,14 @@ func set_state(s):
 
 func drawcard(timing:DrawTiming):
 	
-	if not GameState.hands().can_put_draggable():
+	if not GameState.hands().can_draw():
 		EventBus.send_system_message.emit("HANDS_IS_FULL", GameSetting.aBeat*4)
 		return
 	#var cards:Array[Card] = []
 	#cards.assign(packbutton.pack.open_pack())
 	
 	var card = GameState.deck.draw()
-	await GameState.hands().put_draggable(card,$/root/Main/kitchen/Deck.global_position)
+	await GameState.hands().add_card(card,$/root/Main/kitchen/Deck.global_position)
 	check_playable_cards()
 	
 	match timing:
@@ -139,6 +139,10 @@ func _notification(what: int) -> void:
 			# アプリがフォーカスを失った場合もドラッグを終了したいなら
 			mouse_inside_window = false
 			release_dragging_card()
+			
+func grabbing():
+	if dragging_card: return true
+	return false
 #
 #func check_overlay_activatable(a:Area2D):
 	#if not overlay_root:

@@ -11,12 +11,12 @@ enum Type  {NONE, HAND, SELECTED, TRASH}
 
 var cards: Array[Card] = []
 
-func put_draggable(new_card:Card, initial_position= global_position, move_instant=false):
+func add_card(new_card:Card, initial_position= global_position, move_instant=false):
 	var align_instant = false
 	if not initial_position:
 		initial_position= global_position
 		align_instant = true
-	var res = _put_draggable(new_card,initial_position)
+	var res = _add_card(new_card,initial_position)
 	_align_cards(align_instant or move_instant)
 	return res 
 	#
@@ -29,7 +29,7 @@ func put_draggable(new_card:Card, initial_position= global_position, move_instan
 		#_put_draggable(c,initial_position)
 	#_align_cards(align_instant)
 	
-func _put_draggable(card:Card, initial_position):
+func _add_card(card:Card, initial_position):
 	if cards.size() >= card_limit:
 		push_error(self,"Hits card limitation ",card_limit)
 		return false
@@ -41,7 +41,7 @@ func _put_draggable(card:Card, initial_position):
 	return true
 	#card.get_parent().remove_child(card)        # aからbを外す
 	
-func remove_draggable(card:Card):
+func remove_card(card:Card):
 	cards.erase(card)
 	remove_child(card)  
 	_align_cards(false)
@@ -85,7 +85,7 @@ func get_start_pos():
 #func can_add_pack(pack):
 	#return pack.num_card + cards.size() <= card_limit
 	
-func can_put_draggable():
+func can_draw():
 	return 1 + cards.size() <= card_limit
 		
 func get_cards(type:Card.Type) -> Array[Card]:
@@ -118,3 +118,15 @@ func random_choice()->Card:
 	for c in cards:
 		map[c] = 1
 	return Util.random_choice(map,GameState.rng)
+
+var _saved_layer = collision_layer
+func onoff(flag):
+	visible = flag
+	# 一時的に物理ヒットさせない
+	
+	if flag:
+		collision_layer = _saved_layer
+	else:
+		collision_layer = 0
+	for card in cards:
+		card.onoff(flag)

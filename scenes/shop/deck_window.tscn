@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://cv57q1xnq2u5u"]
+
+[ext_resource type="Script" uid="uid://olpy517402cj" path="res://scenes/shop/deck_window.gd" id="1_5815w"]
+
+[node name="DeckWindow" type="Node2D"]
+script = ExtResource("1_5815w")
+
+[node name="start" type="Node2D" parent="."]
+position = Vector2(89, 76)
+
+[node name="end" type="Node2D" parent="."]
+position = Vector2(795, 510)

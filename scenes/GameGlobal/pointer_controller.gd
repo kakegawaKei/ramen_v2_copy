@@ -1,6 +1,6 @@
 # InteractionController.gd
 extends Node2D
-const CLICKABLE_MASK := 1 << 7
+const CLICKABLE_MASK := 1 << 7 # 8-1
 var hovered_items = []
 var _hover_cooldown_ms := 100
 var _last_hover_ms := -1
@@ -15,6 +15,8 @@ func _unhandled_input(e: InputEvent) -> void:
 			if top.has_method("on_clicked"):
 				top.call("on_clicked", e)
 	elif e is InputEventMouseMotion:
+		if InteractionController.grabbing():
+			return
 		var now := Time.get_ticks_msec()
 		if now - _last_hover_ms >= _hover_cooldown_ms:
 			_last_hover_ms = now

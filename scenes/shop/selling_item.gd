@@ -13,15 +13,18 @@ func _ready():
 	
 	
 func _on_area_entered(area: Area2D) -> void:
-	if area.has_method("buy_item"):
-		destination = area
-		print_debug("set_destination:",area)
+	if area.has_method("can_put_draggable"):
+		if area.can_put_draggable(self):
+			destination = area
+			print_debug("set_destination:",area)			
+			EventBus.find_draggable_destination.emit(area, self)
 
 
 func _on_area_exited(area: Area2D) -> void:
 	if area == destination:
 		destination = null
 		print_debug("remove_destination:",area)
+		EventBus.remove_draggable_destination.emit(area, self)
 
 func selling_price():
 	return 0

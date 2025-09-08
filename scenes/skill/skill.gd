@@ -1,4 +1,4 @@
-extends Node2D
+extends SellingItem
 class_name Skill
 
 var activate_timing
@@ -29,21 +29,34 @@ var effect_id
 var halt_condition_id
 var halt_m
 
-func init():
+enum Mode {BUY, ACTION}
+var _mode
+var mode:
+	set(m):
+		_mode = m
+		match _mode:
+			Mode.ACTION:
+				if count_donw_steps == 0:
+					$CountDown.visible = false
+				else:
+					$CountDown.visible = true
+					$CountDown.text = str(count_down_timer)
+				$activated.visible = false
+				lock_for_drag = true
+			Mode.BUY:
+				$CountDown.visible = false
+				lock_for_drag = false
+	get():
+		return _mode
+		
+func _ready():
+	init()
+	super._ready()
+	
+func init(m = Mode.ACTION):
 	count_down_timer = count_donw_steps
 	
-	if count_donw_steps == 0:
-		$CountDown.visible = false
-	else:
-		$CountDown.visible = true
-		$CountDown.text = str(count_down_timer)
-	$activated.visible = false
-	print(activate_timing)
-	
-	#print(activate_timing)
-#func assertion():
-	#if activation_type == "until_deactivate" and not deactivate_timing:
-		#print_debug("WARNING! YOU MUST DEFINE THE DEACTIVATION TIMING FOR UNTILL TYPE SKILL")
+	mode = m
 		
 func trigger(timing, trigger_card:ToppingCard):
 	
@@ -64,8 +77,8 @@ func trigger(timing, trigger_card:ToppingCard):
 	if timing == activate_timing:
 		if count_down_timer == 0 or count_donw_steps == 0:
 			skill_activate(trigger_card)
-			$CountDown.text = str(count_down_timer)
 			count_down_timer = count_donw_steps
+			$CountDown.text = str(count_down_timer)
 	
 
 func skill_activate(trigger_card:ToppingCard):
@@ -130,7 +143,7 @@ func count_down():
 	if is_halt:
 		return
 		
-	if not count_up:
+	if count_up:
 		count_down_timer += 1
 	else:
 		count_down_timer -= 1

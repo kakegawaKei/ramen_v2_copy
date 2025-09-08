@@ -74,3 +74,8 @@ signal cash_update(delta)
 
 signal stage_start()
 signal customer_incoming(cd:CustomerData)
+
+signal try_to_buy(si:SellingItem)
+
+signal find_draggable_destination(area, draggable)
+signal remove_draggable_destination(area, draggable)
