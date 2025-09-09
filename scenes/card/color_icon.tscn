@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://lll8f4xcao2q"]
+
+[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="1_evxrw"]
+
+[node name="ColorIcon" type="Node2D"]
+
+[node name="newness" type="Sprite2D" parent="."]
+texture = ExtResource("1_evxrw")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 256)
+
+[node name="taste" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_evxrw")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 256)
+
+[node name="volume" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_evxrw")
+region_enabled = true
+region_rect = Rect2(512, 0, 256, 256)
+
+[node name="all" type="Node2D" parent="."]
+visible = false
+
+[node name="newness" type="Sprite2D" parent="all"]
+position = Vector2(-10, -11)
+texture = ExtResource("1_evxrw")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 256)
+
+[node name="taste" type="Sprite2D" parent="all"]
+position = Vector2(29, 6)
+texture = ExtResource("1_evxrw")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 256)
+
+[node name="volume" type="Sprite2D" parent="all"]
+position = Vector2(5, 36)
+texture = ExtResource("1_evxrw")
+region_enabled = true
+region_rect = Rect2(512, 0, 256, 256)

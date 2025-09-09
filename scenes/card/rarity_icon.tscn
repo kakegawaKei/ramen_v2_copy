@@ -1,0 +1,34 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3oya0cqsls34"]
+
+[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="1_ksjog"]
+
+[node name="RarityIcon" type="Node2D"]
+
+[node name="1" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_ksjog")
+region_enabled = true
+region_rect = Rect2(128, 512, 128, 128)
+
+[node name="2" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_ksjog")
+region_enabled = true
+region_rect = Rect2(128, 640, 128, 128)
+
+[node name="3" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_ksjog")
+region_enabled = true
+region_rect = Rect2(256, 512, 128, 128)
+
+[node name="4" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_ksjog")
+region_enabled = true
+region_rect = Rect2(256, 640, 128, 128)
+
+[node name="5" type="Sprite2D" parent="."]
+texture = ExtResource("1_ksjog")
+region_enabled = true
+region_rect = Rect2(384, 512, 128, 128)
