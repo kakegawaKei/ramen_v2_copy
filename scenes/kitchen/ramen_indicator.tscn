@@ -26,8 +26,10 @@ position = Vector2(-91, -90)
 scale = Vector2(0.45, 0.45)
 
 [node name="efs" type="Node2D" parent="."]
-position = Vector2(-92, -8)
+position = Vector2(-114, -33)
 
 [node name="ToppingLimit" type="Label" parent="."]
-offset_right = 40.0
-offset_bottom = 48.0
+offset_left = -120.0
+offset_top = 5.0
+offset_right = -80.0
+offset_bottom = 53.0

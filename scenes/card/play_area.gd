@@ -83,6 +83,7 @@ func play_card(card:ToppingCard):
 	for effect in card.data.topping_effects:
 		stocked_effects.append(effect)
 		effect.apply_effect_to_ramen(ramen)
+	EventBus.kitchen__update_ramen.emit(GameState.current_ramen)
 	
 
 func remove_draggable(card):
@@ -116,6 +117,7 @@ func check_play_limit():
 func cleanup():	
 	customer_card.queue_free()
 	customer_card = null
+	stocked_effects = []
 
 
 	
@@ -138,3 +140,5 @@ func is_playable(card:ToppingCard):
 	
 	return eq
 	
+func num_playable_topping():
+	return ramen.topping_limit - get_toppings().size()

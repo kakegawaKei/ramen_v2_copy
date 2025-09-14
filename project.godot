@@ -41,6 +41,7 @@ theme/custom_font="uid://bgb5fymb4dtku"
 [internationalization]
 
 locale/translation_remaps={}
+locale/translations=PackedStringArray("res://translation/translation.ja.translation")
 
 [layer_names]
 

@@ -13,4 +13,5 @@ script = ExtResource("2_113eh")
 [node name="customer_card_position" type="Node2D" parent="."]
 
 [node name="RamenIndicator" parent="." instance=ExtResource("2_e1f3k")]
+z_index = 5
 position = Vector2(-423, -161)

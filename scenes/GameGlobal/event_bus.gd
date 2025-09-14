@@ -74,6 +74,7 @@ signal cash_update(delta)
 
 signal stage_start()
 signal customer_incoming(cd:CustomerData)
+signal customer_exit(cd:CustomerData)
 
 signal try_to_buy(si:SellingItem)
 

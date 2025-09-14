@@ -1,4 +1,5 @@
 extends Area2D
+class_name EffectIcon
 
 @export var ashi: bool:
 	set(b):

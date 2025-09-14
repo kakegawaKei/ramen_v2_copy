@@ -14,7 +14,7 @@ func _ready():
 	tr("test")
 	var locale = TranslationServer.get_locale()
 	print_debug(locale)
-	var file = FileAccess.open("res://locale/translation.csv", FileAccess.READ)
+	var file = FileAccess.open("res://translation/translation.csv", FileAccess.READ)
 	var line = file.get_csv_line()
 	
 	while line.size() >= 2: # 横方向の項目数が足りない場合は終了

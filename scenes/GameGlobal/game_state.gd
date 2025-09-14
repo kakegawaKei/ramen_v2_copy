@@ -27,6 +27,7 @@ func new_customer(cd:Customer):
 	
 
 func cleanup_customer():
+	EventBus.customer_incoming.emit(current_customer.data)
 	current_customer.free()
 	current_customer = null
 	
