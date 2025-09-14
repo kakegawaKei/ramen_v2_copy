@@ -1,10 +1,9 @@
-[gd_scene load_steps=18 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=16 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="PackedScene" uid="uid://txix3stk3asb" path="res://scenes/Utils/fps_indicator.tscn" id="3_7vl8c"]
 [ext_resource type="Texture2D" uid="uid://pgx3x2a7b2ch" path="res://assets/my_assets/images/main.png" id="4_3gaqk"]
 [ext_resource type="Script" uid="uid://ch5lhrx4dvxi6" path="res://scenes/kitchen/kitchen.gd" id="4_ap21y"]
-[ext_resource type="Script" uid="uid://blwlcr8rq103b" path="res://scenes/kitchen/ramen_indicator.gd" id="5_ap21y"]
 [ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/card/CardPlace.tscn" id="5_bm8ic"]
 [ext_resource type="PackedScene" uid="uid://njimv2kroylq" path="res://scenes/kitchen/card_trash_area.tscn" id="7_aqb56"]
 [ext_resource type="Script" uid="uid://dvs7w6i17l22r" path="res://scenes/game_main/cooking_start_button.gd" id="8_nfo7t"]
@@ -14,15 +13,11 @@
 [ext_resource type="Script" uid="uid://4wh8b72qdtq1" path="res://scenes/skill/skill_manager.gd" id="13_hxul6"]
 [ext_resource type="Script" uid="uid://c618wddaem6r3" path="res://scenes/ui/fever_indicator.gd" id="13_mbify"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_3gaqk"]
-font_size = 24
-font_color = Color(0.054902, 0.0666667, 0.121569, 1)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
 size = Vector2(315, 241)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
-size = Vector2(1547.13, 311.625)
+size = Vector2(1633, 311.625)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nfo7t"]
 size = Vector2(106, 111.5)
@@ -32,6 +27,7 @@ script = ExtResource("1_n7h7b")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_3gaqk")
 
 [node name="FpsIndicator" parent="." instance=ExtResource("3_7vl8c")]
@@ -41,46 +37,26 @@ offset_bottom = 23.0
 [node name="kitchen" type="Node2D" parent="."]
 script = ExtResource("4_ap21y")
 
-[node name="RamenIndicator" type="Label" parent="kitchen"]
-visible = false
-offset_left = 108.0
-offset_top = 231.0
-offset_right = 362.0
-offset_bottom = 413.0
-text = "調理予定のラーメン
-Color/ BaeScore/ Mult
-Newness/0/0
-Volume/0/0
-Tasste/0/0"
-label_settings = SubResource("LabelSettings_3gaqk")
-script = ExtResource("5_ap21y")
-
 [node name="CardTrashArea" parent="kitchen" instance=ExtResource("7_aqb56")]
 position = Vector2(1737, 847)
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
-position = Vector2(763, 240)
+position = Vector2(900, 583)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/PlayArea"]
-position = Vector2(153, 114)
 shape = SubResource("RectangleShape2D_mbify")
-
-[node name="ramen_position" type="Node2D" parent="kitchen/PlayArea"]
-position = Vector2(151, 115)
-
-[node name="customer_card_position" type="Node2D" parent="kitchen/PlayArea"]
-position = Vector2(-396, 16)
 
 [node name="CardPlace" parent="kitchen" instance=ExtResource("5_bm8ic")]
 z_index = 10
 position = Vector2(114, 739)
 n_rows = 1
-n_columns = 10
-card_limit = 10
+n_columns = 9
+card_limit = 9
 type = 1
+curve = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/CardPlace"]
-position = Vector2(785.438, 143.813)
+position = Vector2(754, 205)
 shape = SubResource("RectangleShape2D_bm8ic")
 
 [node name="Deck" type="Node2D" parent="kitchen"]

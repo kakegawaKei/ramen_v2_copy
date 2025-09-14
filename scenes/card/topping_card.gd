@@ -7,6 +7,7 @@ var score_mult = 1
 var destination
 var origin
 var score_bonus = 0
+var ar_on = false
 
 func _ready():	
 	type = Type.TOPPING
@@ -14,6 +15,17 @@ func _ready():
 	area_exited.connect(_on_area_exited)
 	lock_for_drag = false
 	
+	$window1.visible = false
+	$window2.visible = false
+	$window3.visible = false
+	$Name.visible = false
+	$Score.visible = false
+	$ef1.visible = false
+	$ef2.visible = false
+	$RarityIcon.visible = false
+	$ColorIcon.visible = false
+	
+	#rotation = PI * randf_range(-0.05,0.05)
 #
 func on_clicked(event: InputEvent) -> void:
 	if is_moving or lock_for_drag:
@@ -37,6 +49,27 @@ func set_data(_data: ToppingData):
 	for c in data.colors:
 		if c != "white":
 			find_child(c).visible = true
+	$ColorIcon.colors = data.colors
+	$RarityIcon.rarity = data.rarity
+
+	for i in [1,2,3]:	
+		var window = find_child("window"+str(i))		
+		for n in window.find_children("*"):
+			n.visible = false
+		if data.colors.size() == 0:
+			window.find_child("normal").visible = true
+		else:
+			window.find_child(data.colors[0]).visible = true
+			
+		
+	var idx = 1
+	for effect in data.topping_effects:
+		find_child("ef"+str(idx)).effect = effect
+		#find_child("ef"+str(idx)).visible = true 
+		idx += 1
+		if idx > 2:
+			break
+	
 	draw()
 func draw():
 	$Score.text = str(data.score)
@@ -45,21 +78,20 @@ func draw():
 		$Score.text += " +" +str(score_bonus)
 		
 	$Name.text = data.topping_name
-	
-	$Effect.text = ""
-	
-	$Rality.text = ""
-	for i in data.rarity:
-		$Rality.text += "☆"
-	
-	for effect in data.topping_effects:
-		match effect.effect_id:
-			"ef_multiply":
-				$Effect.text += "x" + str(effect.scale)
-			"ef_additional_play":
-				$Effect.text += "+1 card"
-			"ef_wild":
-				$Effect.text += "Wild"
+	#
+	#$Effect.text = ""
+	#
+	#$Rality.text = ""
+	#for i in data.rarity:
+		#$Rality.text += "☆"
+	#
+	var color
+	if data.colors.size() == 0:
+		color = GameSetting.colors["normal"]	
+	else:
+		color = GameSetting.colors[data.colors[0]]
+	$Score.add_theme_color_override("font_color",color)
+	$Name.add_theme_color_override("font_color", color)
 			
 func consume():
 	$img.visible=false
@@ -119,3 +151,32 @@ func onoff(flag):
 	#for effect in effects:
 		#effect.onnoff(flag)
 	
+func setup_ar():
+	ar_on = true
+	
+	await get_tree().create_timer(GameSetting.aBeat/2).timeout
+	
+	$window3.visible = true
+	$Name.visible = true
+	$RarityIcon.visible = true
+	
+	await get_tree().create_timer(GameSetting.aBeat/2).timeout
+	$window1.visible = true
+	$ColorIcon.visible = true
+	
+	
+	await get_tree().create_timer(GameSetting.aBeat/2).timeout
+	$window2.visible = true
+	$Score.visible = true
+	
+	for i in data.topping_effects.size():
+			
+		await get_tree().create_timer(GameSetting.aBeat/2).timeout
+		find_child("ef"+str(i+1)).visible = true
+	
+
+func move_to(v, duration = -1):
+	
+	await super.move_to(v,duration)
+	if not ar_on:
+		setup_ar()

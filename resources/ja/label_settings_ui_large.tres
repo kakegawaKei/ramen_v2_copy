@@ -1,4 +1,9 @@
-[gd_resource type="LabelSettings" format=3 uid="uid://dk3xhgkb2vhxn"]
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dk3xhgkb2vhxn"]
+
+[ext_resource type="FontFile" uid="uid://bgb5fymb4dtku" path="res://fonts/Mplus1-Regular.otf" id="1_mlfqv"]
 
 [resource]
+font = ExtResource("1_mlfqv")
 font_size = 32
+shadow_size = 2
+shadow_color = Color(1, 1, 1, 0.8)

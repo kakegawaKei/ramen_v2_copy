@@ -1,0 +1,148 @@
+[gd_scene load_steps=11 format=3 uid="uid://bu4vi00fypu2a"]
+
+[ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/card/topping_card.gd" id="1_aiexn"]
+[ext_resource type="Texture2D" uid="uid://dsqaygjmpetsh" path="res://assets/my_assets/images/kitchen/topping_card_base.png" id="2_0idu8"]
+[ext_resource type="Texture2D" uid="uid://c3bebhjxxyc4i" path="res://assets/my_assets/images/kitchen/topping_card_open.png" id="3_2gtq7"]
+[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="4_ojogo"]
+[ext_resource type="PackedScene" uid="uid://d3oya0cqsls34" path="res://scenes/card/rarity_icon.tscn" id="5_8v8x8"]
+[ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="6_flhuk"]
+[ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="7_b0cfg"]
+[ext_resource type="PackedScene" uid="uid://f0isstuu1sc6" path="res://scenes/card/effect_icon.tscn" id="8_6bisu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdnv"]
+size = Vector2(146.5, 216)
+
+[sub_resource type="LabelSettings" id="LabelSettings_i0bs4"]
+font_size = 32
+
+[node name="topping_card" type="Area2D"]
+collision_layer = 129
+collision_mask = 2
+priority = 1
+script = ExtResource("1_aiexn")
+metadata/_custom_type_script = "uid://dg1oy3lvbfw0w"
+
+[node name="img" type="Sprite2D" parent="."]
+position = Vector2(110, 64.6154)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_0idu8")
+
+[node name="img_open" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(157, 152)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("3_2gtq7")
+
+[node name="window1" type="Node2D" parent="."]
+position = Vector2(-7, 25)
+scale = Vector2(0.4, 0.4)
+
+[node name="newness" type="Sprite2D" parent="window1"]
+visible = false
+position = Vector2(-99.5, 68)
+texture = ExtResource("4_ojogo")
+region_enabled = true
+region_rect = Rect2(0, 256, 256, 256)
+
+[node name="taste" type="Sprite2D" parent="window1"]
+visible = false
+position = Vector2(-99.5, 68)
+texture = ExtResource("4_ojogo")
+region_enabled = true
+region_rect = Rect2(256, 256, 256, 256)
+
+[node name="volume" type="Sprite2D" parent="window1"]
+visible = false
+position = Vector2(-99.5, 68)
+texture = ExtResource("4_ojogo")
+region_enabled = true
+region_rect = Rect2(512, 256, 256, 256)
+
+[node name="normal" type="Sprite2D" parent="window1"]
+position = Vector2(-100, 70)
+texture = ExtResource("4_ojogo")
+region_enabled = true
+region_rect = Rect2(768, 256, 256, 256)
+
+[node name="window2" type="Node2D" parent="."]
+position = Vector2(27, -88)
+scale = Vector2(0.4, 0.4)
+
+[node name="newness" type="Sprite2D" parent="window2"]
+visible = false
+texture = ExtResource("4_ojogo")
+region_enabled = true
+region_rect = Rect2(0, 768, 512, 128)
+
+[node name="taste" type="Sprite2D" parent="window2"]
+visible = false
+texture = ExtResource("4_ojogo")
+region_enabled = true
+region_rect = Rect2(512, 768, 512, 128)
+
+[node name="volume" type="Sprite2D" parent="window2"]
+visible = false
+texture = ExtResource("4_ojogo")
+region_enabled = true
+region_rect = Rect2(0, 896, 512, 128)
+
+[node name="normal" type="Sprite2D" parent="window2"]
+texture = ExtResource("4_ojogo")
+region_enabled = true
+region_rect = Rect2(512, 896, 512, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-5, -5)
+shape = SubResource("RectangleShape2D_5bdnv")
+
+[node name="Name" type="Label" parent="."]
+offset_left = -23.0
+offset_top = -104.0
+offset_right = 41.0
+offset_bottom = -56.0
+scale = Vector2(0.55, 0.578)
+text = "焼豚"
+
+[node name="RarityIcon" parent="." instance=ExtResource("5_8v8x8")]
+position = Vector2(42, -88)
+scale = Vector2(0.2, 0.2)
+
+[node name="Score" type="Label" parent="."]
+offset_left = -62.0
+offset_top = 26.0
+offset_right = -21.0
+offset_bottom = 74.0
+scale = Vector2(1.3, 1.3)
+text = "1"
+label_settings = SubResource("LabelSettings_i0bs4")
+
+[node name="NumberIndicator" parent="." instance=ExtResource("6_flhuk")]
+visible = false
+offset_left = 40.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 10.0
+scale = Vector2(0.439999, 0.439999)
+
+[node name="ColorIcon" parent="." instance=ExtResource("7_b0cfg")]
+position = Vector2(-46, -22)
+scale = Vector2(0.4, 0.4)
+
+[node name="ef1" parent="." instance=ExtResource("8_6bisu")]
+visible = false
+position = Vector2(-64, 128)
+scale = Vector2(0.4, 0.4)
+
+[node name="ef2" parent="." instance=ExtResource("8_6bisu")]
+visible = false
+position = Vector2(-11, 128)
+scale = Vector2(0.4, 0.4)
+
+[node name="Selectable" type="ColorRect" parent="."]
+offset_left = -70.0
+offset_top = -107.0
+offset_right = 73.0
+offset_bottom = 101.0
+mouse_filter = 2
+color = Color(0.55, 0, 0.1925, 0.239216)

@@ -48,7 +48,13 @@ func create_topping_data(topping_id:String):
 		var effect_id = topping_data[topping_id]["effect_id"]
 		var scale = _fetch(topping_data[topping_id],"scale",0)
 		var duration = _fetch(topping_data[topping_id],"duration",0)
-		product.topping_effects.append(ToppingEffect.create(effect_id, scale,duration))
+		product.add_topping_effect(ToppingEffect.create(effect_id, scale,duration))
+		
+	if "effect_id_2" in topping_data[topping_id]:
+		var effect_id = topping_data[topping_id]["effect_id_2"]
+		var scale = _fetch(topping_data[topping_id],"scale_2",0)
+		var duration = _fetch(topping_data[topping_id],"duration_2",0)
+		product.add_topping_effect(ToppingEffect.create(effect_id, scale,duration))
 	return product
 	
 	

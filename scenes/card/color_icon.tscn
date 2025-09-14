@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://lll8f4xcao2q"]
+[gd_scene load_steps=3 format=3 uid="uid://lll8f4xcao2q"]
 
 [ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="1_evxrw"]
+[ext_resource type="Script" uid="uid://cpeh133ttl5ue" path="res://scenes/card/color_icon.gd" id="1_jlyad"]
 
 [node name="ColorIcon" type="Node2D"]
+script = ExtResource("1_jlyad")
 
 [node name="newness" type="Sprite2D" parent="."]
 texture = ExtResource("1_evxrw")

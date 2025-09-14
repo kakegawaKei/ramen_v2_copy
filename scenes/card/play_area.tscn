@@ -1,8 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://0blw0tihiwug"]
+[gd_scene load_steps=3 format=3 uid="uid://0blw0tihiwug"]
 
 [ext_resource type="Script" uid="uid://ciwq5t3hrm4ir" path="res://scenes/card/play_area.gd" id="2_113eh"]
+[ext_resource type="PackedScene" uid="uid://d3yp7shh38h3" path="res://scenes/kitchen/ramen_indicator.tscn" id="2_e1f3k"]
 
 [node name="PlayArea" type="Area2D"]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("2_113eh")
+
+[node name="ramen_position" type="Node2D" parent="."]
+
+[node name="customer_card_position" type="Node2D" parent="."]
+
+[node name="RamenIndicator" parent="." instance=ExtResource("2_e1f3k")]
+position = Vector2(-423, -161)

@@ -38,6 +38,10 @@ window/stretch/mode="viewport"
 theme/custom="uid://bqsklbvdd1aa4"
 theme/custom_font="uid://bgb5fymb4dtku"
 
+[internationalization]
+
+locale/translation_remaps={}
+
 [layer_names]
 
 2d_physics/layer_1="topping_card"

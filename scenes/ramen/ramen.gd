@@ -28,26 +28,22 @@ var score_mult:
 func _ready():
 	call_deferred("initialize")
 	
-	draw_score()
+	#draw_score()
 	
 func initialize():
-	redraw()
 	EventBus.kitchen__update_ramen.emit(self)
 	
 	
-func redraw():
-	#
-	#var text = "score = " + str(get_score())
-	#$Label.text = text
-	pass
 		
 func add_score_mult(source, d):
 	score_mults[source] = d
-	draw_score()
+	#draw_score()
+	EventBus.kitchen__update_ramen.emit(self)
 	#
 func remove_score_mult(source):
 	if source in score_mults:
 		score_mults.erase(source)
+	EventBus.kitchen__update_ramen.emit(self)
 	
 func get_score() -> int:
 	return floor(get_base_score() * score_mult)
@@ -69,10 +65,11 @@ func apply_topping(topping:ToppingCard):
 	
 	_add_topping_sprite(topping)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	draw_score()
+	#draw_score()
 	
 func add_topping_limit(d):
 	_topping_limit += d
+	EventBus.kitchen__update_ramen.emit(self)
 	
 	
 func _add_topping_sprite(topping:ToppingCard):
@@ -117,10 +114,10 @@ func show_score():
 	$NumberIndicator.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	$NumberIndicator.visible = false
-
-func draw_score():
-	var text = ""
-	text = str(get_base_score())
-	text +=  "x " + str(int(score_mult*100)) + "%"
-	text += " = " + str(get_score())
-	$Score.text = text
+#
+#func draw_score():
+	#var text = ""
+	#text = str(get_base_score())
+	#text +=  "x " + str(int(score_mult*100)) + "%"
+	#text += " = " + str(get_score())
+	#$indicator/Score.text = text

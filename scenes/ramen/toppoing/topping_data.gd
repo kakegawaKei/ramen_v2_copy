@@ -17,3 +17,7 @@ var category: String
 var rarity
 
 var topping_effects:Array[ToppingEffect] = []
+
+func add_topping_effect(ef):
+	topping_effects.append(ef)
+	ef.colors = colors

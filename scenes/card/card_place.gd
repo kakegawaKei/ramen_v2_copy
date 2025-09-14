@@ -8,6 +8,7 @@ enum Type  {NONE, HAND, SELECTED, TRASH}
 @export var card_limit = 24
 @export var type:= Type.NONE
 @export var fixed_span:= false
+@export var curve:= false
 
 var cards: Array[Card] = []
 
@@ -63,11 +64,20 @@ func _align_cards(align_instant):
 		
 		var x = idx_x * w
 		var y = idx_y * h
-	
+		var p = Vector2(GameSetting.card_width / 2, GameSetting.card_height/2)
+		
+		if curve:
+			var r_max = PI*0.05
+			var r = 2*r_max * idx / n_columns - r_max
+			card.rotation = r
+			
+			var yy = h/5
+			#p.y -=  2*yy * idx / n_columns - yy
+			p.y += $CollisionShape2D.shape.size.x * abs(sin(r/4))
 		if align_instant:
-			card.move_to(get_start_pos() + Vector2(x,y),0)
+			card.move_to(get_start_pos() + Vector2(x,y) + p,0)
 		else:
-			card.move_to(get_start_pos() + Vector2(x,y))
+			card.move_to(get_start_pos() + Vector2(x,y) + p)
 
 		
 func get_n_columns():

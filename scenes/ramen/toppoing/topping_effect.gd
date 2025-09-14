@@ -3,6 +3,7 @@ class_name ToppingEffect
 var effect_id:String
 var scale:int
 var duration
+var colors = []
 
 static var effect_list = ["ef_multiply", "ef_additional_play", "ef_wild"]
 
@@ -31,6 +32,8 @@ func apply_effect_to_ramen(ramen:Ramen):
 	match effect_id:
 		"ef_additional_play":
 			ramen.add_topping_limit(scale)
+		"ef_change_next_coulor":
+			pass #未実装
 	
 	
 func apply_effect_to_card(card:ToppingCard):
