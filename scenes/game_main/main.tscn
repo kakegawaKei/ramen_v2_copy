@@ -41,7 +41,7 @@ script = ExtResource("4_ap21y")
 position = Vector2(1737, 847)
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
-position = Vector2(900, 583)
+position = Vector2(1053, 591)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/PlayArea"]
 shape = SubResource("RectangleShape2D_mbify")
@@ -86,7 +86,7 @@ position = Vector2(1460, 85)
 position = Vector2(288, 195)
 
 [node name="toppingCardConsumePosition" type="Node2D" parent="."]
-position = Vector2(323, 520)
+position = Vector2(938, 461)
 
 [node name="SYstemMessageWindow" parent="." instance=ExtResource("11_td470")]
 offset_left = 769.0

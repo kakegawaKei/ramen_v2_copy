@@ -32,8 +32,8 @@ func apply_effect_to_ramen(ramen:Ramen):
 	match effect_id:
 		"ef_additional_play":
 			ramen.add_topping_limit(scale)
-		"ef_change_next_coulor":
-			pass #未実装
+		_:
+			return
 	
 	
 func apply_effect_to_card(card:ToppingCard):
@@ -42,9 +42,31 @@ func apply_effect_to_card(card:ToppingCard):
 	match effect_id:
 		"ef_multiply":
 			card.mult_score_mult(scale)
+		_:
+			return
 	
 	duration -= 1
 	
+func apply_effect_to_hand():
+	print("apply_effect_to_hand", duration)
+	if duration <= 0: 
+		match effect_id:
+			"ef_change_next_color":
+				for card in GameState.hands().cards:
+					card = card as ToppingCard
+					card.override_colors = []
+					print("resetresetresetresetresetresetresetresetresetresetreset")
+		return
+	
+	match effect_id:
+		"ef_change_next_color":
+			for card in GameState.hands().cards:
+				card = card as ToppingCard
+				card.override_colors = colors
+		_:
+			return
+	
+	duration -= 1
 	
 	
 func ef_additional_play(play_area:PlayArea, effect_source:ToppingCard):

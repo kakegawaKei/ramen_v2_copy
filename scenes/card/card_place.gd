@@ -18,7 +18,7 @@ func add_card(new_card:Card, initial_position= global_position, move_instant=fal
 		initial_position= global_position
 		align_instant = true
 	var res = _add_card(new_card,initial_position)
-	_align_cards(align_instant or move_instant)
+	await _align_cards(align_instant or move_instant)
 	return res 
 	#
 #func put_draggables(new_cards: Array[Card], initial_position= global_position):

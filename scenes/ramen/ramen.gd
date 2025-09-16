@@ -65,6 +65,8 @@ func apply_topping(topping:ToppingCard):
 	
 	_add_topping_sprite(topping)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	topping.onoff(false)
+	topping.z_index -= 1000
 	#draw_score()
 	
 func add_topping_limit(d):

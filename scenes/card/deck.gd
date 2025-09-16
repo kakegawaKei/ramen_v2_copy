@@ -14,6 +14,9 @@ func shuffle():
 		var y = GameState.rng.randi_range(0,deck_card_list.size()-1)
 		_swap(x,y)
 		
+	if GameSetting.cheat_fixed_initial_hand_card.size() > 0:
+		deck_card_list = GameSetting.cheat_fixed_initial_hand_card + deck_card_list
+		
 func _swap(x,y):
 	var tmp = deck_card_list[x]
 	deck_card_list[x] = deck_card_list[y]

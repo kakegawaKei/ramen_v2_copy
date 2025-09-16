@@ -80,3 +80,5 @@ signal try_to_buy(si:SellingItem)
 
 signal find_draggable_destination(area, draggable)
 signal remove_draggable_destination(area, draggable)
+
+signal card_move_finished(card)

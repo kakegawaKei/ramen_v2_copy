@@ -8,7 +8,7 @@ class_name EffectIcon
 var _dur = 0
 var width:
 	get():
-		return (160 + 45 * _dur) * transform.get_scale().x
+		return (180 + 45 * _dur) * transform.get_scale().x
 		
 		
 var effect:ToppingEffect:
@@ -23,7 +23,7 @@ var effect:ToppingEffect:
 					$add1.visible = true
 				if ef.scale == 2:
 					$add2.visible = true
-			"ef_change_next_coulor":
+			"ef_change_next_color":
 				$ColorIcon.visible = true
 				$ColorIcon.colors = ef.colors
 				draw_dur(ef.duration)

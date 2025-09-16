@@ -1,42 +1,39 @@
-[gd_scene load_steps=4 format=3 uid="uid://clu0j2x13oye3"]
+[gd_scene load_steps=5 format=3 uid="uid://clu0j2x13oye3"]
 
-[ext_resource type="PackedScene" uid="uid://d11y1tywx8a3c" path="res://scenes/card/card.tscn" id="1_5dqhh"]
+[ext_resource type="Texture2D" uid="uid://tvit3hui2s3" path="res://assets/my_assets/images/kitchen/ramen_indicator.png" id="2_3o4jt"]
 [ext_resource type="Script" uid="uid://b1u5to0fp1spr" path="res://scenes/card/customer_card.gd" id="2_gao31"]
-[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="3_gao31"]
+[ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="4_3o4jt"]
 
-[node name="CustomerCard" instance=ExtResource("1_5dqhh")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06ud1"]
+size = Vector2(290.25, 115)
+
+[node name="CustomerCard" type="Area2D"]
+collision_layer = 128
+collision_mask = 0
 script = ExtResource("2_gao31")
 
-[node name="Name" parent="." index="2"]
-visible = false
+[node name="RamenIndicator" type="Sprite2D" parent="."]
+position = Vector2(220, 63)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_3o4jt")
+region_enabled = true
+region_rect = Rect2(0, 0, 1024, 319)
 
-[node name="Label" type="Label" parent="." index="3"]
-offset_left = 18.0
-offset_top = 75.0
-offset_right = 58.0
-offset_bottom = 98.0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(141.875, 65.5)
+shape = SubResource("RectangleShape2D_06ud1")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 100.0
+offset_top = 3.0
+offset_right = 142.0
+offset_bottom = 51.0
+scale = Vector2(2.30683, 2.30683)
+theme_override_colors/font_color = Color(0.917647, 0.623529, 0.235294, 1)
 text = "10"
 
-[node name="newness" type="Sprite2D" parent="." index="4"]
+[node name="ColorIcon" parent="." instance=ExtResource("4_3o4jt")]
 visible = false
-position = Vector2(23.25, 40)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("3_gao31")
-region_enabled = true
-region_rect = Rect2(0, 0, 249, 249)
-
-[node name="taste" type="Sprite2D" parent="." index="5"]
-visible = false
-position = Vector2(23.25, 40)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("3_gao31")
-region_enabled = true
-region_rect = Rect2(289, 0, 182, 249)
-
-[node name="volume" type="Sprite2D" parent="." index="6"]
-visible = false
-position = Vector2(22.25, 42)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("3_gao31")
-region_enabled = true
-region_rect = Rect2(511, 101, 250, 148)
+position = Vector2(55, 51)
+scale = Vector2(0.5, 0.5)

@@ -14,9 +14,14 @@ var num_initial_hand = 7
 
 var num_max_topping = 6
 
+var effect_duration = aBeat
+
 var colors = {
 	"newness":Color(60/256.0, 202/256.0, 216/256.0),
 	"taste":Color(179/256.0, 216/256.0, 60/256.0),
 	"volume":Color(245/256.0, 85/256.0, 62/256.0),
-	"normal":Color(255/256.0, 168/256.0, 58/256.0)
+	"normal":Color(255/256.0, 168/256.0, 58/256.0),
+	"boosted":Color(231/256.0, 92/256.0, 231/256.0),
 }
+
+var cheat_fixed_initial_hand_card = ["t_ebi"]

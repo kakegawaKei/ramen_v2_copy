@@ -1,8 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://bb7oj6s262pny"]
+[gd_scene load_steps=11 format=3 uid="uid://bb7oj6s262pny"]
 
 [ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/card/topping_card.gd" id="1_5bdnv"]
 [ext_resource type="Texture2D" uid="uid://dsqaygjmpetsh" path="res://assets/my_assets/images/kitchen/topping_card_base.png" id="2_a8jj8"]
 [ext_resource type="Texture2D" uid="uid://c3bebhjxxyc4i" path="res://assets/my_assets/images/kitchen/topping_card_open.png" id="3_m7m2g"]
+[ext_resource type="Texture2D" uid="uid://cfmtl40w4cnid" path="res://assets/my_assets/images/kitchen/topping_card_open2.png" id="4_twhb8"]
+[ext_resource type="Texture2D" uid="uid://4ilw75yoswlq" path="res://assets/my_assets/images/kitchen/hand.png" id="5_8jmou"]
 [ext_resource type="PackedScene" uid="uid://d3oya0cqsls34" path="res://scenes/card/rarity_icon.tscn" id="6_m7m2g"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="7_5jai5"]
 [ext_resource type="PackedScene" uid="uid://f0isstuu1sc6" path="res://scenes/card/effect_icon.tscn" id="8_5jai5"]
@@ -28,11 +30,37 @@ position = Vector2(110, 64.6154)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("2_a8jj8")
 
-[node name="img_open" type="Sprite2D" parent="."]
+[node name="img_open1" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(157, 152)
-scale = Vector2(0.35, 0.35)
+position = Vector2(40, 16)
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("3_m7m2g")
+
+[node name="img_open2" type="Node2D" parent="."]
+visible = false
+
+[node name="img_open2" type="Sprite2D" parent="img_open2"]
+position = Vector2(40, 16)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_twhb8")
+
+[node name="hand" type="Sprite2D" parent="img_open2"]
+position = Vector2(177, -82)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("5_8jmou")
+
+[node name="img_open3" type="Node2D" parent="."]
+visible = false
+
+[node name="img_open2" type="Sprite2D" parent="img_open3"]
+position = Vector2(-236, 16)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_twhb8")
+
+[node name="hand" type="Sprite2D" parent="img_open3"]
+position = Vector2(246, 74)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("5_8jmou")
 
 [node name="window3" type="Node2D" parent="."]
 position = Vector2(41, -132)

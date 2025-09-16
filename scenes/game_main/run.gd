@@ -10,7 +10,7 @@ func add_cash(v):
 
 func init():
 	
-	for id in ["p_newness_2","p_taste_2","p_volume_2","p_balance_rare","p_balance_common"]:
+	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_rare","p_balance_common"]:
 		pack_list.append(Loader.pack_loader.create_topping_pack(id))
 
 func make_deck_card_list() -> Array[String]:

@@ -14,22 +14,58 @@ texture = ExtResource("2_6vbuh")
 region_enabled = true
 region_rect = Rect2(0, 313, 1024, 711)
 
-[node name="Score" type="Label" parent="."]
-offset_left = -120.0
-offset_top = 52.0
-offset_right = -46.0
-offset_bottom = 100.0
-text = "aaaa"
-
 [node name="ColorIcon" parent="." instance=ExtResource("3_gwdar")]
 position = Vector2(-91, -90)
 scale = Vector2(0.45, 0.45)
 
 [node name="efs" type="Node2D" parent="."]
-position = Vector2(-114, -33)
+position = Vector2(-99, -18)
+scale = Vector2(0.4, 0.4)
 
 [node name="ToppingLimit" type="Label" parent="."]
-offset_left = -120.0
-offset_top = 5.0
-offset_right = -80.0
-offset_bottom = 53.0
+visible = false
+offset_left = -127.0
+offset_top = -42.0
+offset_right = -87.0
+offset_bottom = 6.0
+
+[node name="Score" type="Node2D" parent="."]
+position = Vector2(-118, 5)
+
+[node name="s" type="Label" parent="Score"]
+offset_left = 77.0
+offset_top = -121.0
+offset_right = 151.0
+offset_bottom = -73.0
+scale = Vector2(2.8, 2.8)
+text = "1"
+
+[node name="eq" type="Label" parent="Score"]
+offset_left = -5.0
+offset_top = 46.0
+offset_right = 69.0
+offset_bottom = 94.0
+text = "="
+
+[node name="x" type="Label" parent="Score"]
+offset_left = 121.0
+offset_top = 46.0
+offset_right = 195.0
+offset_bottom = 94.0
+text = "x"
+
+[node name="b" type="Label" parent="Score"]
+offset_left = 40.0
+offset_top = 46.0
+offset_right = 114.0
+offset_bottom = 94.0
+text = "100"
+horizontal_alignment = 2
+
+[node name="m" type="Label" parent="Score"]
+offset_left = 146.0
+offset_top = 46.0
+offset_right = 220.0
+offset_bottom = 94.0
+text = "100"
+horizontal_alignment = 2

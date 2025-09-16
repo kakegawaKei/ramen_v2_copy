@@ -6,6 +6,8 @@ var colors:
 		
 		for c in GameSetting.topping_colors:
 			find_child(c).visible = false
+		$all.visible = false
+		
 	
 		_colors = cs
 		print(cs, cs.size())

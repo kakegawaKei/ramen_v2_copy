@@ -66,7 +66,7 @@ region_rect = Rect2(512, 640, 64, 128)
 
 [node name="dur2" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(106, 6)
+position = Vector2(139.6, 0.200001)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_i7s0s")
 region_enabled = true
@@ -74,7 +74,7 @@ region_rect = Rect2(512, 640, 64, 128)
 
 [node name="dur3" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(129, 6)
+position = Vector2(162.6, 0.200001)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_i7s0s")
 region_enabled = true

@@ -6,9 +6,33 @@ var data:ToppingData
 var score_mult = 1
 var destination
 var origin
-var score_bonus = 0
+var _score_bonus = 0
+var score_bonus:
+	set(v):
+		_score_bonus = v
+		draw()
+	get():
+		return _score_bonus
 var ar_on = false
 
+var _override_colors = []
+var override_colors:
+	set(v):
+		print(v)
+		_override_colors = v
+		if _override_colors.size() > 0:
+			$ColorIcon.colors = _override_colors
+		else:
+			$ColorIcon.colors = data.colors
+	get():
+		return _override_colors
+
+var colors:
+	get():
+		if _override_colors.size() > 0:
+			return _override_colors
+		else:
+			return data.colors
 func _ready():	
 	type = Type.TOPPING
 	area_entered.connect(_on_area_entered)
@@ -70,36 +94,35 @@ func set_data(_data: ToppingData):
 		if idx > 2:
 			break
 	
-	draw()
-func draw():
-	$Score.text = str(data.score)
-	
-	if score_bonus > 0:
-		$Score.text += " +" +str(score_bonus)
-		
 	$Name.text = data.topping_name
-	#
-	#$Effect.text = ""
-	#
-	#$Rality.text = ""
-	#for i in data.rarity:
-		#$Rality.text += "☆"
-	#
+	
 	var color
 	if data.colors.size() == 0:
 		color = GameSetting.colors["normal"]	
 	else:
 		color = GameSetting.colors[data.colors[0]]
-	$Score.add_theme_color_override("font_color",color)
 	$Name.add_theme_color_override("font_color", color)
+	$Score.add_theme_color_override("font_color",color)
+	draw()
+	
+func draw():
+	$Score.text = str(data.score+score_bonus)
+	if score_bonus != 0:
+		$Score.add_theme_color_override("font_color", GameSetting.colors["boosted"])
+	
 			
 func consume():
+	off_ar()
 	$img.visible=false
-	$img_open.visible=true
+	$img_open1.visible=true
 	
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	visible = false
+	$img_open1.visible=false
+	$img_open2.visible=true
 	await get_tree().create_timer(GameSetting.aBeat).timeout
+	$img_open2.visible=false
+	$img_open3.visible=true
+	return
 	
 func get_score():
 	return (data.score + score_bonus) * score_mult
@@ -126,8 +149,10 @@ func _on_area_exited(area: Area2D) -> void:
 		EventBus.remove_draggable_destination.emit(area, self)
 
 func add_score_bonus(bonus):
-	score_bonus += bonus
-	draw()
+	var a = score_bonus+bonus
+	var t = create_tween()
+	t.tween_property(self, "score_bonus",a, GameSetting.effect_duration)
+	#score_bonus = a
 
 
 func back_to_origin():
@@ -141,6 +166,7 @@ func rarity():
 
 var _saved_layer = collision_layer
 func onoff(flag):
+	#print_debug(flag)
 	visible = flag
 	# 一時的に物理ヒットさせない
 	
@@ -153,30 +179,49 @@ func onoff(flag):
 	
 func setup_ar():
 	ar_on = true
+	var x = 1024
 	
-	await get_tree().create_timer(GameSetting.aBeat/2).timeout
+	await get_tree().create_timer(GameSetting.aBeat/x).timeout
 	
 	$window3.visible = true
 	$Name.visible = true
 	$RarityIcon.visible = true
 	
-	await get_tree().create_timer(GameSetting.aBeat/2).timeout
+	await get_tree().create_timer(GameSetting.aBeat/x).timeout
 	$window1.visible = true
 	$ColorIcon.visible = true
 	
 	
-	await get_tree().create_timer(GameSetting.aBeat/2).timeout
+	await get_tree().create_timer(GameSetting.aBeat/x).timeout
 	$window2.visible = true
 	$Score.visible = true
 	
 	for i in data.topping_effects.size():
 			
-		await get_tree().create_timer(GameSetting.aBeat/2).timeout
+		await get_tree().create_timer(GameSetting.aBeat/x).timeout
 		find_child("ef"+str(i+1)).visible = true
+	
+	return
+	
+func off_ar():
+	$window3.visible = false
+	$Name.visible = false
+	$RarityIcon.visible = false
+	$window1.visible = false
+	$ColorIcon.visible = false
+	
+	$window2.visible = false
+	$Score.visible = false
+	for i in data.topping_effects.size():
+		find_child("ef"+str(i+1)).visible = false
+	return
 	
 
 func move_to(v, duration = -1):
 	
 	await super.move_to(v,duration)
 	if not ar_on:
-		setup_ar()
+		await setup_ar()
+
+	EventBus.card_move_finished.emit(self)
+	return

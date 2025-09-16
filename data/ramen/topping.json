@@ -26,7 +26,6 @@
 	"color": "newness",
 	"rarity": 2,
 	"score": 2,
-	"effect_id": "ef_wild",
 	"img": "kurage.png"
   },
   "t_icecream": {
@@ -46,7 +45,8 @@
 	"color": "newness",
 	"rarity": 3,
 	"score": 4,
-	"effect_id": "ef_change_next_coulor",
+	"effect_id": "ef_change_next_color",
+	"duration": 1,
 	"img": "ebi.png"
   },
   "t_ringo": {
@@ -55,8 +55,7 @@
 	"color": "newness",
 	"rarity": 4,
 	"score": 4,
-	"effect_id": "ef_additional_play",
-	"scale": 2
+	"effect_id": "ef_wild"
   },
   "t_sushi": {
 	"topping_id": "t_sushi",
@@ -66,7 +65,7 @@
 	"score": 3,
 	"effect_id": "ef_additional_play",
 	"scale": 1,
-	"effect_id_2": "ef_change_next_coulor",
+	"effect_id_2": "ef_change_next_color",
 	"scale_2": 1
   },
   "t_kani": {
@@ -77,7 +76,7 @@
 	"score": 6,
 	"effect_id": "ef_additional_play",
 	"scale": 2,
-	"effect_id_2": "ef_change_next_coulor",
+	"effect_id_2": "ef_change_next_color",
 	"scale_2": 2
   },
   "t_hourensou": {

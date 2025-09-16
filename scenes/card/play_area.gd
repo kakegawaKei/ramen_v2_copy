@@ -35,7 +35,7 @@ func get_next_color():
 			return []
 		else:
 			return customer_card.data.colors
-	return ramen.toppings[ramen.toppings.size()-1].data.colors
+	return ramen.toppings[ramen.toppings.size()-1].colors
 	
 func can_add_topping():
 	GameState.run.get_num_play()
@@ -52,15 +52,18 @@ func put_draggable(new_card, initial_position= global_position):
 	if new_card is ToppingCard:
 		add_child(new_card)
 		new_card.global_position = $/root/Main/toppingCardConsumePosition.global_position
+		new_card.z_index += 100
 		
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		new_card.consume()
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		await new_card.consume()
+		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		
-		remove_child(new_card)
 		
-		play_card(new_card)
+		await play_card(new_card)
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		#new_card.onoff(false)
+		#new_card.visible = false
 		await GameState.skill_manager().play_card(new_card, num_topping())
 	
 	elif new_card is CustomerCard:
@@ -75,6 +78,7 @@ func put_draggable(new_card, initial_position= global_position):
 	
 func play_card(card:ToppingCard):	
 	
+	remove_child(card)
 	GameState.current_ramen.apply_topping(card)
 	
 	for e in stocked_effects:
@@ -83,6 +87,9 @@ func play_card(card:ToppingCard):
 	for effect in card.data.topping_effects:
 		stocked_effects.append(effect)
 		effect.apply_effect_to_ramen(ramen)
+		
+	for e in stocked_effects:
+		e.apply_effect_to_hand()
 	EventBus.kitchen__update_ramen.emit(GameState.current_ramen)
 	
 
@@ -117,6 +124,10 @@ func check_play_limit():
 func cleanup():	
 	customer_card.queue_free()
 	customer_card = null
+	
+	for e in stocked_effects:
+		e.duration = -100
+		e.apply_effect_to_hand()
 	stocked_effects = []
 
 
@@ -127,10 +138,10 @@ func is_playable(card:ToppingCard):
 	var last_colors = get_next_color()
 	
 	var eq
-	if card.data.colors.size() == 0:
+	if card.colors.size() == 0:
 		eq = false
 	else:
-		eq =  card.data.colors[0] in last_colors
+		eq =  card.colors[0] in last_colors
 	for ef in card.data.topping_effects: 
 		eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids
 	if last_colors.size() == 0:

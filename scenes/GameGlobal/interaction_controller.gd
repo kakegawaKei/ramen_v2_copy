@@ -119,7 +119,8 @@ func drawcard(timing:DrawTiming):
 	#cards.assign(packbutton.pack.open_pack())
 	
 	var card = GameState.deck.draw()
-	await GameState.hands().add_card(card,$/root/Main/kitchen/Deck.global_position)
+	GameState.hands().add_card(card,$/root/Main/kitchen/Deck.global_position)
+	await EventBus.card_move_finished
 	check_playable_cards()
 	
 	match timing:
