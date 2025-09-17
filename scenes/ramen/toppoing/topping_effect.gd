@@ -4,8 +4,9 @@ var effect_id:String
 var scale:int
 var duration
 var colors = []
+var icon
 
-static var effect_list = ["ef_multiply", "ef_additional_play", "ef_wild"]
+static var effect_list = ["ef_multiply", "ef_additional_play", "ef_wild", "ef_stopper"]
 
 static func create(effect_id:String, effect_scale:int, duration:int) -> ToppingEffect:
 	var res = ToppingEffect.new()
@@ -31,6 +32,7 @@ static func create(effect_id:String, effect_scale:int, duration:int) -> ToppingE
 func apply_effect_to_ramen(ramen:Ramen):
 	match effect_id:
 		"ef_additional_play":
+			await anime_activate()
 			ramen.add_topping_limit(scale)
 		_:
 			return
@@ -41,7 +43,10 @@ func apply_effect_to_card(card:ToppingCard):
 	
 	match effect_id:
 		"ef_multiply":
+			await anime_activate()
 			card.mult_score_mult(scale)
+			await card.get_tree().create_timer(GameSetting.effect_duration/4).timeout
+			await card.get_tree().create_timer(GameSetting.aBeat*1).timeout
 		_:
 			return
 	
@@ -55,7 +60,6 @@ func apply_effect_to_hand():
 				for card in GameState.hands().cards:
 					card = card as ToppingCard
 					card.override_colors = []
-					print("resetresetresetresetresetresetresetresetresetresetreset")
 		return
 	
 	match effect_id:
@@ -63,6 +67,7 @@ func apply_effect_to_hand():
 			for card in GameState.hands().cards:
 				card = card as ToppingCard
 				card.override_colors = colors
+				await anime_activate()
 		_:
 			return
 	
@@ -71,3 +76,8 @@ func apply_effect_to_hand():
 	
 func ef_additional_play(play_area:PlayArea, effect_source:ToppingCard):
 	play_area.num_additional_play = 1
+	
+func anime_activate():
+	if icon:
+		await icon.anime_activate()
+	return

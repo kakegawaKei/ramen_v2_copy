@@ -79,3 +79,9 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_i7s0s")
 region_enabled = true
 region_rect = Rect2(512, 640, 64, 128)
+
+[node name="stop" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_i7s0s")
+region_enabled = true
+region_rect = Rect2(396, 529, 122, 105)

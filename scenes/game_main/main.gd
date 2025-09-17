@@ -99,7 +99,7 @@ func _run_stage_loop() -> void:
 
 func scoreing(customer:Customer,ramen:Ramen):
 	
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	#await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	#for card in GameState.play_area().get_toppings():
 		#await card.move_to($/root/Main/toppingCardConsumePosition.global_position)
 		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
@@ -110,10 +110,10 @@ func scoreing(customer:Customer,ramen:Ramen):
 	
 	await GameState.skill_manager().calc_ramen_score_mult()
 
-	await ramen.flash()
+	#await ramen.flash()
 	await ramen.show_score()
 	
-	await get_tree().create_timer(GameSetting.aBeat*5).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	GameState.stage.add_score(ramen.get_score())
 	var is_clear = ramen.get_score() >= customer.data.target_score
 	

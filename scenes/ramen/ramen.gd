@@ -27,6 +27,7 @@ var score_mult:
 
 func _ready():
 	call_deferred("initialize")
+	$AddedScore.add_theme_color_override("font_color", GameSetting.colors["normal"])
 	
 	#draw_score()
 	
@@ -64,7 +65,17 @@ func apply_topping(topping:ToppingCard):
 	toppings.append(topping)
 	
 	_add_topping_sprite(topping)
-	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
+	
+	$AddedScore.visible = true
+	$AddedScore.text = str(topping.get_score())
+	var tween = create_tween()
+	tween.tween_property($AddedScore, "position",Vector2(0,-50),GameSetting.aBeat/4*3).as_relative()
+	#await get_tree().create_timer(GameSetting.aBeat/2).timeout
+	
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	$AddedScore.visible = false
+	$AddedScore.position -= Vector2(0,-50)
 	topping.onoff(false)
 	topping.z_index -= 1000
 	#draw_score()
@@ -107,15 +118,15 @@ func flash():
 func open():
 	$huta.visible=false
 	$huta2.visible=true
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat/4).timeout
 	$huta2.visible=false
 
 func show_score():
-	
-	$NumberIndicator.set_number(get_score())
-	$NumberIndicator.visible = true
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
-	$NumberIndicator.visible = false
+	pass
+	#$NumberIndicator.set_number(get_score())
+	#$NumberIndicator.visible = true
+	#await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	#$NumberIndicator.visible = false
 #
 #func draw_score():
 	#var text = ""

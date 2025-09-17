@@ -1,14 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://bd73vdmojbcja"]
+[gd_scene load_steps=9 format=3 uid="uid://bd73vdmojbcja"]
 
 [ext_resource type="Script" uid="uid://d3yvwxhllm1jv" path="res://scenes/ramen/ramen.gd" id="1_8q6kl"]
 [ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_ag06d"]
 [ext_resource type="Texture2D" uid="uid://d2f4pfx2xpnf4" path="res://assets/my_assets/images/kitchen/donburi_base.png" id="2_nm87d"]
 [ext_resource type="Texture2D" uid="uid://cdl1per2qbp3x" path="res://assets/my_assets/images/ramen/flash.png" id="3_0g3pw"]
-[ext_resource type="Texture2D" uid="uid://0me88nwuxexi" path="res://assets/my_assets/images/topping/ice_cream.png" id="3_2kd4u"]
 [ext_resource type="Texture2D" uid="uid://bmkweq5278b3r" path="res://assets/my_assets/images/kitchen/donburi_huta.png" id="5_0ct64"]
-[ext_resource type="Texture2D" uid="uid://bd5p1p7riu87h" path="res://assets/my_assets/images/topping/junk_buta.png" id="6_2kd4u"]
 [ext_resource type="Texture2D" uid="uid://84brqml37frq" path="res://assets/my_assets/images/kitchen/donburi_huta_semi.png" id="6_88r5c"]
-[ext_resource type="Texture2D" uid="uid://1nvdth4cbx8e" path="res://assets/my_assets/images/topping/nori.png" id="7_os3xr"]
 [ext_resource type="Texture2D" uid="uid://dpbnnewiufuxp" path="res://assets/my_assets/images/topping/ebi.png" id="8_w8gsw"]
 [ext_resource type="Texture2D" uid="uid://2xpawak1b1qo" path="res://assets/my_assets/images/kitchen/donburi_front.png" id="11_2kd4u"]
 
@@ -21,28 +18,20 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_nm87d")
 
 [node name="toppingSprite1" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(59, -115)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("3_2kd4u")
+position = Vector2(-87, -95)
+scale = Vector2(0.5, 0.5)
 
 [node name="toppingSprite2" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(-66, -95)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("6_2kd4u")
+position = Vector2(64, -95)
+scale = Vector2(0.5, 0.5)
 
 [node name="toppingSprite3" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(-91, -12)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("7_os3xr")
+position = Vector2(-88, -2)
+scale = Vector2(0.5, 0.5)
 
 [node name="toppingSprite4" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(-103, 13)
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("8_w8gsw")
+position = Vector2(65, -3)
+scale = Vector2(0.5, 0.5)
 
 [node name="flash" type="Sprite2D" parent="."]
 visible = false
@@ -85,3 +74,19 @@ visible = false
 position = Vector2(-103, 13)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("8_w8gsw")
+
+[node name="AddedScore" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = -264.0
+offset_right = 60.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 96
+text = "100"

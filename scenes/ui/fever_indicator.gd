@@ -41,10 +41,11 @@ func _upd():
 		text = "Feverまであと "+ str(stage.fever_lv_th - stage.fever_lv) +"評判ポイント"
 		
 	text += "\n"
-	text += "残り客数 " + str(stage.remaining_customer()) + "人"
+	text += "残り客数 " + str(stage.remaining_customer()+1) + "人"
 	text += "\n"
 	text += "cash: "+ str(GameState.run.cash)
-
+	text += "\n"
+	text += "返品コスト:" + str(GameState.stage.get_draw_cost())
 	text += "\n"
 	for i in min(2,GameState.stage.customer_data_queue.size()):
 		text += "\n"

@@ -4,9 +4,10 @@ class_name SkillManager
 var skills = []
 
 func init():
-	var s = Loader.skill_loader.create_skill("s_good_stuff")
-	s.lv = 3
-	add_skill(s)
+	#var s = Loader.skill_loader.create_skill("s_good_stuff")
+	#s.lv = 3
+	#add_skill(s)
+	pass
 	
 func add_skill(s):
 	skills.append(s)

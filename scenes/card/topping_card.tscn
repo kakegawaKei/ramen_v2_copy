@@ -32,12 +32,15 @@ texture = ExtResource("2_a8jj8")
 
 [node name="img_open1" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(40, 16)
+position = Vector2(35, 35)
+rotation = 0.314159
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("3_m7m2g")
 
 [node name="img_open2" type="Node2D" parent="."]
 visible = false
+position = Vector2(-2, 5)
+rotation = 0.314159
 
 [node name="img_open2" type="Sprite2D" parent="img_open2"]
 position = Vector2(40, 16)

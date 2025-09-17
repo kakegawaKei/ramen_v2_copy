@@ -18,12 +18,14 @@ var customer_data_queue:Array[CustomerData] = []
 
 var first_customer_req_score = 3
 var req_score_step_delta = 1
-var req_score_step_span = 3
+var req_score_step_span = 2
 var tip = 50
 
 var boss_color = "random"
 var boss_score = 8
 var boss_tip = 500
+
+var trash_cost = 1
 
 func init(stage_id, stage_level):
 	target_score = 50
@@ -104,13 +106,14 @@ func get_reward_cash():
 	return reward_cash
 
 func get_draw_cost() -> int:
-	return 1
+	return trash_cost
 	
 func can_pay_trash_cost():
 	return GameState.run.cash >= get_draw_cost()
 
 func pay_draw_cost():
 	GameState.run.add_cash(get_draw_cost() * -1)
+	trash_cost *=2
 	
 func remaining_customer():
 	return customer_data_queue.size()

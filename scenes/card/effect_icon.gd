@@ -15,6 +15,7 @@ var effect:ToppingEffect:
 	set(ef):
 		$x2.visible = false
 		ef = ef as ToppingEffect
+		ef.icon = self
 		match ef.effect_id:
 			"ef_wild":
 				$wild.visible = true
@@ -30,7 +31,8 @@ var effect:ToppingEffect:
 			"ef_multiply":
 				$x2.visible = true
 				draw_dur(ef.duration)
-				
+			"ef_stopper":
+				$stop.visible = true
 				
 
 func draw_dur(dur):
@@ -38,3 +40,14 @@ func draw_dur(dur):
 		if dur >= i:
 			find_child("dur"+str(i)).visible = true
 	_dur = dur
+
+func anime_activate():
+	var s = scale
+	var t = create_tween()
+	z_index += 1
+	await t.tween_property(self, "scale",s*1.2, GameSetting.effect_duration/4).finished
+	
+	z_index -=1
+	scale = s
+	#await get_tree().create_timer(GameSetting.effect_duration/2).timeout
+	return

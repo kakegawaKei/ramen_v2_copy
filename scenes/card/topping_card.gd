@@ -106,20 +106,25 @@ func set_data(_data: ToppingData):
 	draw()
 	
 func draw():
-	$Score.text = str(data.score+score_bonus)
-	if score_bonus != 0:
+	$Score.text = str(get_score())
+	if score_bonus != 0 or score_mult != 1:
 		$Score.add_theme_color_override("font_color", GameSetting.colors["boosted"])
 	
 			
-func consume():
-	off_ar()
+func ready_to_opening():
 	$img.visible=false
 	$img_open1.visible=true
+	#$img.visible=false
+	#$img_open1.visible=false
+	#$img_open2.visible=true
+	rotation = -PI * 18/180
 	
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+func consume():
+	
 	$img_open1.visible=false
 	$img_open2.visible=true
 	await get_tree().create_timer(GameSetting.aBeat).timeout
+	off_ar()
 	$img_open2.visible=false
 	$img_open3.visible=true
 	return
@@ -129,6 +134,7 @@ func get_score():
 
 func mult_score_mult(mult):
 	score_mult *= mult
+	draw()
 
 
 func _on_area_entered(area: Area2D) -> void:

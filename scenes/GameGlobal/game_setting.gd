@@ -5,7 +5,6 @@ const aBeat = 60.0/128.0
 
 var wilid_card_effect_ids = ["ef_wild"]
 
-var cheat_all_cards_are_wild = true
 
 var card_width = 160
 var card_height = 280
@@ -24,4 +23,5 @@ var colors = {
 	"boosted":Color(231/256.0, 92/256.0, 231/256.0),
 }
 
-var cheat_fixed_initial_hand_card = ["t_ebi"]
+var cheat_all_cards_are_wild = false
+var cheat_fixed_initial_hand_card = []# ["t_big_mennma"]#["t_buta1","t_buta1","t_mabo"]
