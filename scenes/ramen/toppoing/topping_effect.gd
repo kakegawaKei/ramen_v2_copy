@@ -53,7 +53,7 @@ func apply_effect_to_card(card:ToppingCard):
 	duration -= 1
 	
 func apply_effect_to_hand():
-	print("apply_effect_to_hand", duration)
+	print_debug("apply_effect_to_hand", duration)
 	if duration <= 0: 
 		match effect_id:
 			"ef_change_next_color":

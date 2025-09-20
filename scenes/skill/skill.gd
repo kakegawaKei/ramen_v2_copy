@@ -101,11 +101,11 @@ func trigger(timing, trigger_card:ToppingCard):
 		return
 	
 	if timing == count_down_timing:
-		count_down()
+		await count_down()
 		
 	if timing == activate_timing:
 		if count_down_timer == 0 or count_donw_steps == 0:
-			skill_activate(trigger_card)
+			await skill_activate(trigger_card)
 			if not count_up:
 				count_down_timer = count_donw_steps
 			update_count_down_indicator()
@@ -134,11 +134,11 @@ func skill_activate(trigger_card:ToppingCard):
 			trigger_card.mult_score_mult(x*lv+a)
 			
 		"unique_give_score_from_trashed_card":
-			var a = ceil(trigger_card.get_score() / 2)
-			var random_card = GameState.hands().random_choice().add_score_bonus(a)
+			var v = ceil(trigger_card.get_score())
+			var random_card = GameState.hands().random_choice().add_score_bonus(v)
 			
 		"unique_no_trash_card_score_boosting":
-			trigger_card.add_score_bonus(count_down_timer * lv*x)
+			trigger_card.add_score_bonus(counter)
 			
 			
 
@@ -158,7 +158,7 @@ func get_lv_x_a(one_lv_up = false):
 		return (lv+1)*x+a
 
 func _check_condition(card:ToppingCard,given_m):
-	print("_check_condition")
+	print_debug("_check_condition")
 	match condition_id:
 		"play_m_or_less":
 			return GameState.play_area().num_topping() <= given_m

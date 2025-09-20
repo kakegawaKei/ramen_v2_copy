@@ -95,7 +95,7 @@ func is_locked():
 	return false
 
 func _on_interactable_notice_action(item :Interactable,action_list):
-	print("_on_interactable_notice_action ",item)
+	print_debug("_on_interactable_notice_action ",item)
 	if held_item and held_item != item:
 		return
 	var text = ""
@@ -108,7 +108,7 @@ func _on_interactable_notice_action(item :Interactable,action_list):
 func _on_interactable_denotice_action(item :Interactable,actin_list):
 	if held_item and held_item != item:
 		return
-	print("_on_interactable_notice_action ",item)
+	print_debug("_on_interactable_notice_action ",item)
 	remove_action_notice()
 	
 func remove_action_notice():

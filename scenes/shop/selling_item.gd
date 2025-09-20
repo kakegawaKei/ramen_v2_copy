@@ -3,7 +3,7 @@ class_name SellingItem
 
 var destination
 var origin
-var score_bonus = 0
+#var score_bonus = 0
 var lock_for_drag = false
 
 func _ready():	

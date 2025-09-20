@@ -43,6 +43,6 @@ func set_mode(m):
 	_apply_mode()
 
 func _apply_mode():
-	print(_pack_list)
+	#print(_pack_list)
 	for pack in _pack_list:
 		pack.mode = mode

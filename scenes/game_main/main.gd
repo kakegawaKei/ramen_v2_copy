@@ -25,13 +25,13 @@ func start_stage() -> void:
 	GameState.set_deck(deck) 
 	GameState.skill_manager().init()
 	
-	await refill_hands()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+	
 
 	GameState.skill_manager().start_stage()
 	EventBus.stage_start.emit()
 	
+	await refill_hands()
 func pop_cusstomer():
 	
 	
@@ -69,6 +69,8 @@ func _run_stage_loop() -> void:
 	while not GameState.stage.is_finished():
 		save_point = StageSavePoint.new()
 		save_point.make()
+		print_debug("make_save_point")
+		await refill_hands()
 
 		await pop_cusstomer()
 		InteractionController.set_state(InteractionController.State.PLAYING)
@@ -147,7 +149,7 @@ func exit_custmer():
 	GameState.cleanup_customer()
 	GameState.cleanup_ramen()
 	
-	refill_hands()
+	#refill_hands()
 	
 func refill_hands():
 	var a = GameState.stage.get_num_initial_hand() - GameState.hands().cards.size()

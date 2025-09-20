@@ -15,6 +15,7 @@ func can_put_draggable(item:SellingItem):
 		item = item as PackView
 		if item.selling_price() > GameState.run.cash:
 			print_debug("lack of money")
+			return
 		return item.mode == PackView.Mode.BUY
 				
 	if item is Skill:

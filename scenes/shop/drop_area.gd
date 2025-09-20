@@ -19,7 +19,7 @@ func remove_draggable(item:SellingItem):
 func can_put_draggable(item:SellingItem):
 	if item is PackView:
 		item = item as PackView
-		print(item.mode == PackView.Mode.DROP)
+		#print(item.mode == PackView.Mode.DROP)
 		return item.mode == PackView.Mode.DROP
 				
 	if item.selling_price() > GameState.run.cash:

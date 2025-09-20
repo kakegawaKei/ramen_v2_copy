@@ -1,7 +1,7 @@
 class_name Run
 
 
-var cash = 100
+var cash = 30
 var pack_list:Array[ToppingPack] = []
 var skill_id_list = {}
 var stage_idx = 1
@@ -76,7 +76,9 @@ func pick_pack_for_shop(n):
 		
 	var ans = []
 	for i in n:
-		ans.append(Util.random_choice(list,GameState.rng).pack_id)
+		var choosen = Util.random_choice(list,GameState.rng)
+		ans.append(choosen.pack_id)
+		list.erase(choosen)
 	return ans
 
 func pick_skill_for_shop(n):

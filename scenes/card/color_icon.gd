@@ -10,9 +10,7 @@ var colors:
 		
 	
 		_colors = cs
-		print(cs, cs.size())
 		if cs.size()==1:
-			print(cs[0])
 			find_child(cs[0]).visible = true
 		elif cs.size()>1:
 			$all.visible = true

@@ -7,19 +7,21 @@ var destination
 var origin
 
 var score_mult = 1
-var _score_bonus = 0
-var score_bonus:
-	set(v):
-		_score_bonus = v
-		draw()
+
+var _showing_score_bonus = 0
+var showing_score_bonus:
 	get():
-		return _score_bonus
+		return _showing_score_bonus
+	set(v):
+		_showing_score_bonus = v
+		draw()
+		
+var score_bonus = 0
 var ar_on = false
 
 var _override_colors = []
 var override_colors:
 	set(v):
-		print(v)
 		_override_colors = v
 		if _override_colors.size() > 0:
 			$ColorIcon.colors = _override_colors
@@ -107,8 +109,8 @@ func set_data(_data: ToppingData):
 	draw()
 	
 func draw():
-	$Score.text = str(get_score())
-	if score_bonus != 0 or score_mult != 1:
+	$Score.text = str(get_showing_score())
+	if showing_score_bonus != 0 or score_mult != 1:
 		$Score.add_theme_color_override("font_color", GameSetting.colors["boosted"])
 	
 			
@@ -132,7 +134,9 @@ func consume():
 	
 func get_score():
 	return (data.score + score_bonus) * score_mult
-
+func get_showing_score():
+	return (data.score + showing_score_bonus) * score_mult
+	
 func mult_score_mult(mult):
 	score_mult *= mult
 	draw()
@@ -160,9 +164,12 @@ func _on_area_exited(area: Area2D) -> void:
 		EventBus.remove_draggable_destination.emit(area, self)
 
 func add_score_bonus(bonus):
-	var a = score_bonus+bonus
+	if bonus == 0:
+		return
+	score_bonus += bonus
 	var t = create_tween()
-	t.tween_property(self, "score_bonus",a, GameSetting.effect_duration)
+	t.tween_property(self, "showing_score_bonus",score_bonus, GameSetting.effect_duration)
+	#print_debug("add_score_bonus ", bonus,score_bonus)
 	#score_bonus = a
 
 
@@ -241,5 +248,8 @@ func my_copy():
 	var d = Loader.topping_loader.create_topping_card(data.topping_id)
 	d.score_mult = score_mult
 	d.score_bonus = score_bonus
+	d.showing_score_bonus = score_bonus
+	#print("saved bonus is ", score_bonus, d.score_bonus)
 	d.override_colors = _override_colors
+	d.draw()
 	return d
