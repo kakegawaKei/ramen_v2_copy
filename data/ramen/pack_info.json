@@ -1,0 +1,101 @@
+{
+  "p_balance_common": {
+	"pack_id": "p_balance_common"
+  },
+  "p_newness_1": {
+	"pack_id": "p_newness_1",
+	"price": 60,
+	"appear_stage_idx_1": 0,
+	"weight_1": 10,
+	"appear_stage_idx_2": 5,
+	"weight_2": -3
+  },
+  "p_newness_2": {
+	"pack_id": "p_newness_2",
+	"price": 90,
+	"appear_stage_idx_1": 0,
+	"weight_1": 10,
+	"appear_stage_idx_2": 5,
+	"weight_2": -3
+  },
+  "p_newness_3": {
+	"pack_id": "p_newness_3",
+	"price": 180,
+	"appear_stage_idx_1": 0,
+	"weight_1": 3,
+	"appear_stage_idx_2": 3,
+	"weight_2": 7
+  },
+  "p_newness_4": {
+	"pack_id": "p_newness_4",
+	"price": 360,
+	"appear_stage_idx_1": 3,
+	"weight_1": 3,
+	"appear_stage_idx_2": 6,
+	"weight_2": 7
+  },
+  "p_taste_1": {
+	"pack_id": "p_taste_1",
+	"price": 60,
+	"appear_stage_idx_1": 0,
+	"weight_1": 10,
+	"appear_stage_idx_2": 5,
+	"weight_2": -3
+  },
+  "p_taste_2": {
+	"pack_id": "p_taste_2",
+	"price": 90,
+	"appear_stage_idx_1": 0,
+	"weight_1": 10,
+	"appear_stage_idx_2": 5,
+	"weight_2": -3
+  },
+  "p_taste_3": {
+	"pack_id": "p_taste_3",
+	"price": 180,
+	"appear_stage_idx_1": 0,
+	"weight_1": 3,
+	"appear_stage_idx_2": 3,
+	"weight_2": 7
+  },
+  "p_taste_4": {
+	"pack_id": "p_taste_4",
+	"price": 360,
+	"appear_stage_idx_1": 3,
+	"weight_1": 3,
+	"appear_stage_idx_2": 6,
+	"weight_2": 7
+  },
+  "p_volume_1": {
+	"pack_id": "p_volume_1",
+	"price": 60,
+	"appear_stage_idx_1": 0,
+	"weight_1": 10,
+	"appear_stage_idx_2": 5,
+	"weight_2": -3
+  },
+  "p_volume_2": {
+	"pack_id": "p_volume_2",
+	"price": 90,
+	"appear_stage_idx_1": 0,
+	"weight_1": 10,
+	"appear_stage_idx_2": 5,
+	"weight_2": -3
+  },
+  "p_volume_3": {
+	"pack_id": "p_volume_3",
+	"price": 180,
+	"appear_stage_idx_1": 0,
+	"weight_1": 3,
+	"appear_stage_idx_2": 3,
+	"weight_2": 7
+  },
+  "p_volume_4": {
+	"pack_id": "p_volume_4",
+	"price": 360,
+	"appear_stage_idx_1": 3,
+	"weight_1": 3,
+	"appear_stage_idx_2": 6,
+	"weight_2": 7
+  }
+}

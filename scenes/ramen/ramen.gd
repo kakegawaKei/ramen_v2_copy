@@ -15,12 +15,20 @@ var toppings:Array[ToppingCard] = []
 var _topping_limit = 3
 var topping_limit:
 	get():
+		if GameSetting.cheat_play_card_limit_is_max:
+			return GameSetting.num_max_topping
 		return min(_topping_limit,GameSetting.num_max_topping)
 
 var score_mults = {}
 var score_mult:
 	get():
-		var m = 1.0
+		var m = 100
+		for sm in score_mults:
+			m += score_mults[sm]
+		return m/100.0
+var score_mult_showing:
+	get():
+		var m = 100
 		for sm in score_mults:
 			m += score_mults[sm]
 		return m
@@ -36,8 +44,11 @@ func initialize():
 	
 	
 		
-func add_score_mult(source, d):
-	score_mults[source] = d
+func add_score_mult(source, d,duplable=false):
+	if not duplable or source not in score_mults: 	
+		score_mults[source] = d
+	else:
+		score_mults[source] += d
 	#draw_score()
 	EventBus.kitchen__update_ramen.emit(self)
 	#
@@ -83,7 +94,7 @@ func apply_topping(topping:ToppingCard):
 func add_topping_limit(d):
 	_topping_limit += d
 	EventBus.kitchen__update_ramen.emit(self)
-	
+	print_debug("_topping_limit ",_topping_limit)
 	
 func _add_topping_sprite(topping:ToppingCard):
 	var idx = toppings.size()

@@ -26,19 +26,20 @@ func _on_stage_start():
 	_upd()
 func _upd():
 	var stage = GameState.stage
+	text = "stage_no = " + str(GameState.run.stage_idx) + "\n"
 	if stage.is_fever():
-		text = "!!! Fever中!"#+ str(stage.get_fever_bonus())
+		text += "!!! Fever中!"#+ str(stage.get_fever_bonus())
 		
 		text += "\n"
-		
-		var a = stage.target_score - stage.current_score
-		if a > 0:
-			text += "目標スコアまであと " + str(a)
-		else:
-			text += "目標達成！！" 
+		#
+		#var a = stage.target_score - stage.current_score
+		#if a > 0:
+			#text += "目標スコアまであと " + str(a)
+		#else:
+			#text += "目標達成！！" 
 	
 	else:
-		text = "Feverまであと "+ str(stage.fever_lv_th - stage.fever_lv) +"評判ポイント"
+		text += "Feverまであと "+ str(stage.fever_lv_th - stage.fever_lv) +"評判ポイント"
 		
 	text += "\n"
 	text += "残り客数 " + str(stage.remaining_customer()+1) + "人"

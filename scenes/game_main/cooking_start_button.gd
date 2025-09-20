@@ -1,6 +1,7 @@
 extends Area2D
+@export var go_to_scoreing:=true
 
 func _input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
-			EventBus.interaction__cooking_start_button_clicked.emit(self)
+			EventBus.finish_card_play.emit(go_to_scoreing)
 			print_debug("clicked")

@@ -80,6 +80,8 @@ func _update_hover(global_pos: Vector2) -> void:
 	#
 	var new_array = []
 	for hoverd_item in hovered_items:
+		if not hoverd_item:
+			continue
 		if hoverd_item.is_ancestor_of(top):
 			#print("oya")
 			new_array.append(hoverd_item)

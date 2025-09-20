@@ -16,6 +16,9 @@ var state = State.ON_STAGE
 func _ready() -> void:
 	init_rnd(100)
 	
+	var run = Run.new()
+	set_run(run)
+	run.init()
 	
 func init_rnd(seed):
 	rng = RandomNumberGenerator.new()
@@ -55,7 +58,7 @@ func skill_manager()->SkillManager:
 		State.ON_STAGE:
 			return $/root/Main/SkillManager
 		State.INTERMISSION:
-			return $/root/Intermission/Status/SkillManager
+			return $/root/Intermission/Status/SkillUpdateList
 	return null
 
 func set_state(s:State):
@@ -63,9 +66,10 @@ func set_state(s:State):
 		return
 	var map = {
 		State.ON_STAGE:"res://scenes/game_main/main.tscn",
-		State.INTERMISSION:"res://scenes/intermission/intermission.tscn"
+		State.INTERMISSION:"res://scenes/inermission/intermission.tscn"
 	}
 		
 	state = s
 	if state in map:
+		print_debug(map[state])
 		get_tree().change_scene_to_file(map[state])

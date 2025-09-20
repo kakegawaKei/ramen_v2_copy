@@ -8,13 +8,17 @@ func _ready():
 func init():
 	$DeckWindow.set_mode(PackView.Mode.DROP)
 func set_pack(_pack:PackView):
-	var npv = PackView.create() as PackView
-	add_child(npv)
-	npv.position = $new_pack.position
-	npv.set_pack(_pack.pack)
-	npv.mode = PackView.Mode.NONE
+	if _pack:
+		var npv = PackView.create() as PackView
+		add_child(npv)
+		npv.position = $new_pack.position
+		npv.set_pack(_pack.pack)
+		npv.mode = PackView.Mode.NONE
 
-	pack = _pack
+		pack = _pack
+		$DropArea.visible = true
+	else:
+		$DropArea.visible = false
 
 func close():
 	position.y += 1080

@@ -1,14 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://ck84giaabikl7"]
+[gd_scene load_steps=8 format=3 uid="uid://ck84giaabikl7"]
 
 [ext_resource type="Script" uid="uid://b46ywx4wl6ht5" path="res://scenes/shop/pack_swap_window.gd" id="1_oxv57"]
 [ext_resource type="PackedScene" uid="uid://cv57q1xnq2u5u" path="res://scenes/shop/deck_window.tscn" id="1_tgp6l"]
 [ext_resource type="Script" uid="uid://dhocvcyieef0n" path="res://scenes/shop/drop_area.gd" id="2_c3j7g"]
+[ext_resource type="Script" uid="uid://44bgsnpaoyxa" path="res://scenes/shop/close_button.gd" id="4_0lw18"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oxv57"]
 size = Vector2(1627, 915)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tgp6l"]
 size = Vector2(486, 274)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lw18"]
+size = Vector2(268, 150)
 
 [node name="PackSwapWindow" type="Node2D"]
 script = ExtResource("1_oxv57")
@@ -47,3 +51,13 @@ script = ExtResource("2_c3j7g")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DropArea"]
 position = Vector2(233, 127)
 shape = SubResource("RectangleShape2D_tgp6l")
+
+[node name="close_button" type="Area2D" parent="."]
+position = Vector2(1192, 754)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("4_0lw18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="close_button"]
+position = Vector2(124, 65)
+shape = SubResource("RectangleShape2D_0lw18")

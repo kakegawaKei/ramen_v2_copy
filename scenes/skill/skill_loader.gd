@@ -37,6 +37,7 @@ func create_skill(skill_id:String):
 	product.halt_condition_id = _fetch(data,"halt_condition_id")
 	product.halt_m = _fetch(data,"halt_m")
 	product.a = _fetch(data,"a",0)
+	product.max_lv = _fetch(data,"max_lv",1)
 	
 	product.lv = 1
 	#product.skill_icon = _fetch(skill_icon,"x")

@@ -41,7 +41,7 @@ func draw_score(ramen:Ramen):
 	
 	var t = create_tween()
 	t.parallel().tween_property(self, "base_score",ramen.get_base_score(), GameSetting.aBeat)
-	t.parallel().tween_property(self, "mult",int(ramen.score_mult*100), GameSetting.aBeat)
+	t.parallel().tween_property(self, "mult",int(ramen.score_mult_showing), GameSetting.aBeat)
 	t.parallel().tween_property(self, "score",ramen.get_score(), GameSetting.aBeat)
 	$ColorIcon.colors = GameState.play_area().get_next_color()
 	

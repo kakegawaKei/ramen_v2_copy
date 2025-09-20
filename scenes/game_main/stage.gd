@@ -1,16 +1,17 @@
 class_name Stage
 
 
-var target_score
-var current_score:
-	get():
-		return current_score
+#var target_score
+#var current_score:
+	#get():
+		#return current_score
 	
 var num_customer
-var current_customer_idx
+var current_customer_idx:
+	get():
+		return num_customer -  customer_data_queue.size() - 1
 var fever_lv = 0
-var fever_lv_th = 4
-var reward_cash = 100
+var fever_lv_th = 3
 
 var color_weight = {}	
 var hand_limit_bonus = 0
@@ -18,7 +19,7 @@ var customer_data_queue:Array[CustomerData] = []
 
 var first_customer_req_score = 5
 var req_score_step_delta = 1
-var req_score_step_span = 2
+var req_score_step_span = 1
 var tip = 10
 
 var boss_color = "random"
@@ -28,13 +29,31 @@ var boss_tip = 100
 var trash_cost = 3
 
 func init(stage_id, stage_level):
-	target_score = 50
-	current_score = 0
-	num_customer = 7
-	current_customer_idx = 0
+	#target_score = 50
+	#current_score = 0
+	num_customer = 5
+	#current_customer_idx = 0
 	
 	
 	color_weight = {"newness":2, "volume":2, "taste":2}
+	
+	var mult = 1.5
+	first_customer_req_score = ceili(5*pow(mult,stage_level-1))
+	req_score_step_delta = ceili(1*pow(mult,stage_level-1))
+	boss_score = ceili(10*pow(mult,stage_level-1))
+	if stage_level % 3 == 0:
+		boss_score  = ceili(boss_score * 1.3)
+	first_customer_req_score = ceili(3*pow(mult,stage_level-1))
+	tip = (9 + stage_level) * 2
+	boss_tip = 90  + 10 * stage_level
+	#
+	#boss_score = 1
+	#num_customer = 1
+	#first_customer_req_score = 1
+	if stage_level == 1 and GameSetting.cheat_skip_first_stage:
+		boss_tip = (num_customer -1) * tip + boss_tip
+		boss_score = 1
+		num_customer = 1
 	
 	create_customer_data_queue()
 	
@@ -77,11 +96,11 @@ func pop_customer_data() -> CustomerData:
 	return cd
 
 func is_finished():
-	return num_customer <= current_customer_idx
+	return customer_data_queue.size() == 0
 
-func add_score(delta:int):
-	current_score += delta
-	EventBus.stage_score_updated.emit(self, "current_score", delta)
+#func add_score(delta:int):
+	##current_score += delta
+	#EventBus.stage_score_updated.emit(self, "current_score", delta)
 
 func add_fever_lv(delta:int):
 	var prev_fv = is_fever() 
@@ -94,17 +113,24 @@ func add_fever_lv(delta:int):
 
 func is_fever():
 	#return true
+	if GameSetting.cheat_always_fever:
+		return true
 	return fever_lv >= fever_lv_th
 #
 #func get_fever_bonus():
 	#return 0.5
 
 func is_cleared():
-	return current_score >= target_score
+	for c in customer_results:
+		if c.is_boss:
+			return customer_results[c]
+			
+	return false
 
-func get_reward_cash():
-	return reward_cash
-
+var customer_results = {}
+func remember_result(cd:CustomerData,is_cleared):
+	customer_results[cd] = is_cleared
+	
 func get_draw_cost() -> int:
 	return trash_cost
 	
@@ -112,13 +138,14 @@ func can_pay_trash_cost():
 	return GameState.run.cash >= get_draw_cost()
 
 func pay_draw_cost():
-	GameState.run.add_cash(get_draw_cost() * -1)
+	var fee = get_draw_cost()
 	trash_cost += 1
+	GameState.run.add_cash(fee * -1)
 	
 func remaining_customer():
 	return customer_data_queue.size()
 
-func add_hand_limit_bonus(d):
+func add_hand_limit(d):
 	hand_limit_bonus = d
 	
 func get_num_initial_hand():

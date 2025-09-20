@@ -6,6 +6,9 @@ var _pack_list:Array[PackView] = []
 var mode = PackView.Mode.NONE
 
 func set_deck(pack_list):
+	for p in _pack_list:
+		remove_child(p)
+	_pack_list = []
 	
 	var n_columns = ceili(pack_list.size()/n_rows)
 	var width = ($start.position.x - $end.position.y)/n_columns

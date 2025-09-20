@@ -3,9 +3,10 @@ extends Card
 
 
 var data:ToppingData
-var score_mult = 1
 var destination
 var origin
+
+var score_mult = 1
 var _score_bonus = 0
 var score_bonus:
 	set(v):
@@ -172,7 +173,7 @@ func leave_current_loccation():
 	get_parent().remove_card(self)		
 
 func rarity():
-	data.rarity
+	return data.rarity
 
 var _saved_layer = collision_layer
 func onoff(flag):
@@ -235,3 +236,10 @@ func move_to(v, duration = -1):
 
 	EventBus.card_move_finished.emit(self)
 	return
+#
+func my_copy():
+	var d = Loader.topping_loader.create_topping_card(data.topping_id)
+	d.score_mult = score_mult
+	d.score_bonus = score_bonus
+	d.override_colors = _override_colors
+	return d

@@ -3,24 +3,20 @@ extends Node2D
 #
 #@onready var board := $"../PuzzleBoard"
 #@onready var ui := $"../UI"
+var save_point
 
 func _ready() -> void:
 	# 1) ステージ開始処理
 	# ループ開始（_ready 内で await は避け、deferred 呼び出し）
-	start_run()
 	call_deferred("_run_stage_loop")
 
-func start_run():
-	var run = Run.new()
-	GameState.set_run(run)
-	run.init()
 	
 	
 func start_stage() -> void:
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	# ステージ初期化処理
 	var stage = Stage.new()
-	stage.init("stage_id", "stage_lv")
+	stage.init("stage_id", GameState.run.stage_idx)
 	GameState.set_stage(stage)
 	EventBus.stage_initialized.emit()
 	
@@ -68,31 +64,46 @@ func pop_cusstomer():
 	
 func _run_stage_loop() -> void:
 	await start_stage()
+	
+	
 	while not GameState.stage.is_finished():
+		save_point = StageSavePoint.new()
+		save_point.make()
 
 		await pop_cusstomer()
 		InteractionController.set_state(InteractionController.State.PLAYING)
 		#調理開始を待つ
-		await EventBus.state__start_cooking
+		var go_to_scoreing = await EventBus.finish_card_play
 		InteractionController.set_state(InteractionController.State.IDLE)
 		#調理演出の終了を待つ
 		
 		# 3) 評価
 		#var score := 
-		await scoreing(GameState.current_customer, GameState.current_ramen)
-		#ui.show_evaluation(score)
+		if go_to_scoreing:
+			await scoreing(GameState.current_customer, GameState.current_ramen)
+			#ui.show_evaluation(score)
 
-		# 5) ステージ終了処理
+			# 5) ステージ終了処理
+		else:
+			#巻き戻し
+			save_point.back_to_point()
+				
 		exit_custmer()
-		
 	end_stage()
+	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	
 	if not GameState.stage.is_cleared():
 		print_debug("Game Over")
+		EventBus.send_system_message.emit("GAME OVER",1000)
 		return
 		
 	#ステージクリア時の処理
-	print_debug("Stage cleared")
-	GameState.run.add_cash(GameState.stage.get_reward_cash())
+	GameState.run.inc_stage()
+	if GameState.run.run_cleared():
+		EventBus.send_system_message.emit("GAME CLEARED",1000)
+	else:	
+		print_debug("Stage cleared")
+		GameState.set_state(GameState.State.INTERMISSION)
 	
 		
 		
@@ -114,7 +125,7 @@ func scoreing(customer:Customer,ramen:Ramen):
 	await ramen.show_score()
 	
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	GameState.stage.add_score(ramen.get_score())
+	#GameState.stage.add_score(ramen.get_score())
 	var is_clear = ramen.get_score() >= customer.data.target_score
 	
 		
@@ -126,9 +137,10 @@ func scoreing(customer:Customer,ramen:Ramen):
 		await GameState.skill_manager().customer_happy()
 	else:
 		await GameState.skill_manager().customer_unhappy()
-
-func check_clear(score: Dictionary) -> bool:
-	return score.ok
+	GameState.stage.remember_result(customer.data,is_clear)
+#
+#func check_clear(score: Dictionary) -> bool:
+	#return score.ok
 
 func exit_custmer():
 	GameState.play_area().cleanup()

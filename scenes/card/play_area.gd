@@ -57,7 +57,6 @@ func put_draggable(new_card, initial_position= global_position):
 		await new_card.ready_to_opening()
 		
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		await GameState.skill_manager().play_card(new_card, num_topping())
 		for e in stocked_effects:
 			await e.apply_effect_to_card(new_card)
 		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
@@ -75,23 +74,28 @@ func put_draggable(new_card, initial_position= global_position):
 		customer_card.global_position = $customer_card_position.global_position
 		
 		
-	new_card.visible = true
 	EventBus.card_plaied.emit(new_card)
 	
 	
 func play_card(card:ToppingCard):	
 	
 	remove_child(card)
+	await GameState.skill_manager().just_before_card_play(card)
 	GameState.current_ramen.apply_topping(card)
 	
 	
 	for effect in card.data.topping_effects:
-		stocked_effects.append(effect)
+		if effect.duration > 0:
+			stocked_effects.append(effect)
 		effect.apply_effect_to_ramen(ramen)
 		
 	for e in stocked_effects:
 		e.apply_effect_to_hand()
+	await GameState.skill_manager().play_card(card, num_topping())
+		
 	EventBus.kitchen__update_ramen.emit(GameState.current_ramen)
+	
+	
 	
 
 func remove_draggable(card):

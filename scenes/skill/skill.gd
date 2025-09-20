@@ -4,15 +4,17 @@ class_name Skill
 var activate_timing
 var deactivate_timing
 var count_down_timing
+var counter = 0
 var count_up = false
 
 var skill_name
-var desc
+var desc = "empty"
 
-var _cds
+var _cds = 0
+var _cds__x = 0
 var count_donw_steps:
 	get():
-		return int(_cds)
+		return _calc_cds()
 	set(v):
 		if v is int or v is float:
 			_cds = v
@@ -21,14 +23,24 @@ var count_donw_steps:
 			if v.match("calc=*-lv"):
 				var x = v.split("=")[1]
 				x = x.split("-")[0]
-				_cds = int(x)
-				
+				_cds__x = int(x)
+			elif v == "COUNT_UP":
+				count_up = true
+				_cds = 0
 			else:
 				push_error("invalid_count_donw_steps ",v)
 				_cds = 0
+func _calc_cds(one_lv_inc=false):
+	if _cds__x == 0:
+		return int(_cds)
+	else:
+		var x = int(one_lv_inc)
+		return _cds__x-lv-x
+	
+	
 var count_down_timer
-
 var is_halt = false
+
 var halt_reboot_timing
 var halt_timing
 
@@ -41,6 +53,7 @@ var x:int = 1
 var a:int = 0
 var lv:int = 1
 var effect_id
+var max_lv:int = 1
 
 var halt_condition_id
 var halt_m
@@ -52,11 +65,11 @@ var mode:
 		_mode = m
 		match _mode:
 			Mode.ACTION:
-				if count_donw_steps == 0:
+				if count_donw_steps == 0 and not count_up:
 					$CountDown.visible = false
 				else:
 					$CountDown.visible = true
-					$CountDown.text = str(count_down_timer)
+					update_count_down_indicator()
 				$activated.visible = false
 				lock_for_drag = true
 			Mode.BUY:
@@ -70,8 +83,8 @@ func _ready():
 	super._ready()
 	
 func init(m = Mode.ACTION):
-	count_down_timer = count_donw_steps
-	
+	if not count_down_timer:
+		count_down_timer = count_donw_steps
 	mode = m
 		
 func trigger(timing, trigger_card:ToppingCard):
@@ -93,8 +106,9 @@ func trigger(timing, trigger_card:ToppingCard):
 	if timing == activate_timing:
 		if count_down_timer == 0 or count_donw_steps == 0:
 			skill_activate(trigger_card)
-			count_down_timer = count_donw_steps
-			$CountDown.text = str(count_down_timer)
+			if not count_up:
+				count_down_timer = count_donw_steps
+			update_count_down_indicator()
 	
 
 func skill_activate(trigger_card:ToppingCard):
@@ -109,7 +123,7 @@ func skill_activate(trigger_card:ToppingCard):
 		#"give_score_mult_to_card":
 			#trigger_card.add_score_mult(x*lv/100.0)
 		"give_score_mult_to_ramen":
-			GameState.current_ramen.add_score_mult(self, (x*lv+a)/100.0)
+			GameState.current_ramen.add_score_mult(self, x*lv+a,true)
 		"get_cash":
 			GameState.run.add_cash(x*lv+a)
 		"draw_card":
@@ -129,14 +143,19 @@ func skill_activate(trigger_card:ToppingCard):
 			
 
 func skill_halt(v):
+	print_debug(skill_id, " halt ", v)
 	is_halt = v
-	count_down_timer = 0
 	if is_halt:
 		if GameState.current_ramen:
 			GameState.current_ramen.remove_score_mult(self)
+		counter = 0
+		update_count_down_indicator()
 
-func get_lv_x_a():
-	return lv * x+a
+func get_lv_x_a(one_lv_up = false):
+	if not one_lv_up:
+		return lv * x+a
+	else:
+		return (lv+1)*x+a
 
 func _check_condition(card:ToppingCard,given_m):
 	print("_check_condition")
@@ -144,15 +163,16 @@ func _check_condition(card:ToppingCard,given_m):
 		"play_m_or_less":
 			return GameState.play_area().num_topping() <= given_m
 		"play_m_or_over":
+			print_debug(GameState.play_area().num_topping())
 			return GameState.play_area().num_topping() >= given_m
 		"is_fever":
 			return GameState.stage.is_fever()
 		"card_rarity_m_or_less":
-			return card.rarity <= given_m
+			return card.rarity() <= given_m
 		"card_rarity_m_or_over":
-			return card.rarity >= given_m
+			return card.rarity() >= given_m
 		"card_rarity_equal_to_m":
-			return card.rarity == given_m
+			return card.rarity() == given_m
 	return true
 
 func count_down():
@@ -160,22 +180,43 @@ func count_down():
 		return
 		
 	if count_up:
-		count_down_timer += 1
+		counter += get_lv_x_a()
+		print_debug(skill_id," count up ",counter)
 	else:
 		count_down_timer -= 1
+		print_debug(skill_id," count down ",count_down_timer)
 		
-	
-	$CountDown.text = str(count_down_timer)
-	
+	update_count_down_indicator()
+		
 func overlay_show():
-	var desc_f =  tr(desc) as String
-	desc_f = desc_f.replace("{lv*x+a}", str(get_lv_x_a()))
-	desc_f = desc_f.replace("{m}", str(m))
-	desc_f = desc_f.replace("{count_donw_steps}", str(count_donw_steps))
-	desc_f = desc_f.replace("{counter}", str(count_down_timer))
-	desc_f = desc_f.replace("{count_donw_steps}", str(count_donw_steps))
-	desc_f = desc_f.replace("{m}", str(m))
 	
-	$overlay.text = desc_f
+	$overlay.text = get_desc()
 func overlay_hide():
 	$overlay.text = ""
+	
+func get_desc(one_lv_up = false):
+	var desc_f =  tr(desc) as String
+	desc_f = desc_f.replace("{lv*x+a}", str(get_lv_x_a(one_lv_up)))
+	desc_f = desc_f.replace("{m}", str(m))
+	desc_f = desc_f.replace("{counter}", str(counter))
+	desc_f = desc_f.replace("{count_donw_steps}", str(_calc_cds(one_lv_up)))
+	desc_f = desc_f.replace("{x}",str(x))
+	return desc_f
+	
+func selling_price():
+	return 70
+
+func my_copy():
+	var d = Loader.skill_loader.create_skill(skill_id)
+	d.lv = lv
+	d.count_down_timer = count_down_timer
+	d.counter = counter
+	d.is_halt = is_halt
+	
+	return d
+
+func update_count_down_indicator():
+	if not count_up:
+		$CountDown.text = str(count_down_timer)
+	else:
+		$CountDown.text = str(counter)

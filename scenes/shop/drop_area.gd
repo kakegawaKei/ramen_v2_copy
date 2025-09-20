@@ -2,7 +2,11 @@ extends DraggingArea
 
 
 func put_draggable(item:SellingItem, initial_position= global_position):
+	if not get_parent().pack:
+		return
+		
 	GameState.run.replace_pack(get_parent().pack.pack, item.pack)
+	GameState.run.add_cash(-get_parent().pack.selling_price())
 	
 	get_parent().pack.queue_free()
 	get_parent().close()

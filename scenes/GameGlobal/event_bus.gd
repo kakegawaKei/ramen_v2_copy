@@ -53,6 +53,7 @@ signal interactable_denotice_action(interectable:Interactable, actin_list)
 #signal interactable_clicked(interectable:Interactable, actin_list)
 
 signal draggable_clicked(card: Node, info)
+signal button_clicked(card: Node, info)
 signal interaction__packbutton_clicked(pack: Node, info)
 #signal mode_changed(mode: Mode)              # 例：除去ボタン→REMOVE
 #signal turn_changed(is_player_turn: bool)    # ターン管理から通知
@@ -60,7 +61,7 @@ signal interaction__packbutton_clicked(pack: Node, info)
 signal kitchen__update_ramen(ramen:Ramen)
 signal interaction__cooking_start_button_clicked(button)
 
-signal state__start_cooking()
+signal finish_card_play(go_to_scoreing:bool)
 
 signal stage_score_updated(stage:Stage, key:String, delta)
 signal stage_initialized()
@@ -76,7 +77,7 @@ signal stage_start()
 signal customer_incoming(cd:CustomerData)
 signal customer_exit(cd:CustomerData)
 
-signal try_to_buy(si:SellingItem)
+signal try_to_buy(selling_item)
 
 signal find_draggable_destination(area, draggable)
 signal remove_draggable_destination(area, draggable)
@@ -84,3 +85,4 @@ signal remove_draggable_destination(area, draggable)
 signal card_move_finished(card)
 signal skill_added(skill_id)
 signal skill_removed(skill_id)
+signal skill_updated(skill_id)

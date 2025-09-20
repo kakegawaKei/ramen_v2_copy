@@ -20,8 +20,9 @@ func draw():
 	if not stage:
 		return
 		
-	var scores = ["current_score",
-				"target_score", 
+	var scores = [
+		#"current_score",
+		#		"target_score", 
 				"current_customer_idx", 
 				"num_customer", 
 				"fever_lv",

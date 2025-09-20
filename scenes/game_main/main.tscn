@@ -78,6 +78,23 @@ offset_bottom = 158.0
 scale = Vector2(2.4375, 2.2)
 mouse_filter = 2
 
+[node name="CookingStartButton2" type="Area2D" parent="."]
+position = Vector2(1509, 541)
+script = ExtResource("8_nfo7t")
+go_to_scoreing = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CookingStartButton2"]
+position = Vector2(0, 165)
+shape = SubResource("RectangleShape2D_nfo7t")
+
+[node name="ColorRect" type="ColorRect" parent="CookingStartButton2"]
+offset_left = -47.0
+offset_top = 118.0
+offset_right = -7.0
+offset_bottom = 158.0
+scale = Vector2(2.4375, 2.2)
+mouse_filter = 2
+
 [node name="ScoreIndicator" parent="." instance=ExtResource("9_1oqiu")]
 visible = false
 position = Vector2(1460, 85)

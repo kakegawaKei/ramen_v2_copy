@@ -1,12 +1,21 @@
-[gd_scene load_steps=6 format=3 uid="uid://ciy42s7kryvvi"]
+[gd_scene load_steps=11 format=3 uid="uid://ciy42s7kryvvi"]
 
 [ext_resource type="Script" uid="uid://7nd4gsdhmsrp" path="res://scenes/inermission/intermission.gd" id="1_yqgbp"]
 [ext_resource type="Script" uid="uid://tqxy4dkomvol" path="res://scenes/inermission/buy_area.gd" id="2_y4wdt"]
 [ext_resource type="PackedScene" uid="uid://ck84giaabikl7" path="res://scenes/shop/pack_swap_window.tscn" id="3_do3d2"]
-[ext_resource type="PackedScene" uid="uid://b7tpvobrldymj" path="res://scenes/skill/skill_manager.tscn" id="4_7rdw0"]
+[ext_resource type="Script" uid="uid://c8i3v8qsqebgh" path="res://scenes/skill/skill_update_list.gd" id="4_7rdw0"]
+[ext_resource type="Script" uid="uid://dte1nlhdxmnry" path="res://scenes/inermission/cashIndicator.gd" id="5_as64t"]
+[ext_resource type="Script" uid="uid://dq5e7qgbn0ypm" path="res://scenes/inermission/area_2d.gd" id="6_b2g51"]
+[ext_resource type="Script" uid="uid://c7pfhrjy8imx3" path="res://scenes/inermission/oopen_deck_view.gd" id="7_prrp2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqgbp"]
 size = Vector2(712, 146)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_as64t"]
+size = Vector2(491, 968)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2g51"]
+size = Vector2(226.75, 136)
 
 [node name="Intermission" type="Node2D"]
 script = ExtResource("1_yqgbp")
@@ -47,5 +56,34 @@ z_index = 10
 position = Vector2(0, 1080)
 
 [node name="Status" type="Node2D" parent="."]
+position = Vector2(88, 793)
 
-[node name="SkillManager" parent="Status" instance=ExtResource("4_7rdw0")]
+[node name="SkillUpdateList" type="Node2D" parent="Status"]
+script = ExtResource("4_7rdw0")
+
+[node name="Label" type="Label" parent="Status"]
+offset_left = 831.0
+offset_top = -2.0
+offset_right = 871.0
+offset_bottom = 46.0
+script = ExtResource("5_as64t")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(1389, 33)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("6_b2g51")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(235.5, 474)
+shape = SubResource("RectangleShape2D_as64t")
+
+[node name="Area2D2" type="Area2D" parent="."]
+position = Vector2(910, 801)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("7_prrp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(136, 74)
+shape = SubResource("RectangleShape2D_b2g51")

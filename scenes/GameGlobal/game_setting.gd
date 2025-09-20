@@ -22,6 +22,18 @@ var colors = {
 	"normal":Color(255/256.0, 168/256.0, 58/256.0),
 	"boosted":Color(231/256.0, 92/256.0, 231/256.0),
 }
+#
+#var cheat_all_cards_are_wild = true
+#var cheat_fixed_initial_hand_card = []# ["t_big_mennma"]#["t_buta1","t_buta1","t_mabo"]
+#var cheat_play_card_limit_is_max = true
+#var cheat_initial_skill = ["s_trash_and_bonus"]
+#var cheat_skip_first_stage = false
+#var cheat_always_fever = true
+
 
 var cheat_all_cards_are_wild = false
 var cheat_fixed_initial_hand_card = []# ["t_big_mennma"]#["t_buta1","t_buta1","t_mabo"]
+var cheat_play_card_limit_is_max = false
+var cheat_initial_skill = []
+var cheat_skip_first_stage = false
+var cheat_always_fever = false

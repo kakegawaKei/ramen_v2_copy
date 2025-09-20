@@ -56,7 +56,7 @@ func overlay_hide():
 	expand(false)
 
 func selling_price():
-	return 100
+	return pack.price
 
 func get_id():
 	return {"topping_pack_id":100}

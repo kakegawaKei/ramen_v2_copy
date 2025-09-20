@@ -2,11 +2,11 @@ class_name ToppingEffect
 
 var effect_id:String
 var scale:int
-var duration
+var duration = 0
 var colors = []
 var icon
 
-static var effect_list = ["ef_multiply", "ef_additional_play", "ef_wild", "ef_stopper"]
+static var effect_list = ["ef_multiply", "ef_additional_play", "ef_wild", "ef_stopper", "ef_change_next_color"]
 
 static func create(effect_id:String, effect_scale:int, duration:int) -> ToppingEffect:
 	var res = ToppingEffect.new()

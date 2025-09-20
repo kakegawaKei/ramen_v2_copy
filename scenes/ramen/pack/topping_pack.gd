@@ -4,6 +4,7 @@ extends Node
 #var num_card = 3
 var pack_table #:Dictionary[String,int]
 var pack_name
+var pack_desc
 var pack_id
 #func open_pack()->Array[ToppingCard]:
 	#var res:Array[ToppingCard] = []
@@ -14,9 +15,18 @@ var pack_id
 		#
 	#return res
 
+var price	
+var appear_weight_by_stage_idx = {}
 func get_topping_ids() -> Array:
 	var res = []
 	for topping_id in pack_table:
 		for n in pack_table[topping_id]:
 			res.append(topping_id)
 	return res
+
+func get_weight(stage_idx):
+	var w = 0
+	for idx in appear_weight_by_stage_idx:
+		if idx <=  stage_idx:
+			w += appear_weight_by_stage_idx[idx]
+	return w

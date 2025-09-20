@@ -3,8 +3,8 @@ class_name Run
 
 var cash = 100
 var pack_list:Array[ToppingPack] = []
-var skill_id_list = {"s_good_stuff":1}
-
+var skill_id_list = {}
+var stage_idx = 1
 
 func add_cash(v):
 	cash += v
@@ -14,6 +14,9 @@ func init():
 	
 	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_common","p_balance_common"]:
 		pack_list.append(Loader.pack_loader.create_topping_pack(id))
+	if GameSetting.cheat_initial_skill.size() > 0:
+		for si in GameSetting.cheat_initial_skill:
+			skill_id_list[si] = 1
 
 func make_deck_card_list() -> Array[String]:
 	var res:Array[String] = []
@@ -47,9 +50,53 @@ func skill_addable(skill_id):
 	if skill_id_list.size() >=  6:
 		return false
 	return true
+
 	
 	
 
 func remove_skill(skill_id):
 	skill_id_list.erase(skill_id)
 	EventBus.skill_removed.emit(skill_id)
+
+func update_skill(skill_id):
+	skill_id_list[skill_id] +=  1
+	print_debug("skill_updated ", skill_id)
+	EventBus.skill_updated.emit(skill_id)
+	
+func get_skill_update_fee(skill_id):
+	return skill_id_list[skill_id] * 70 + 70
+
+func pick_pack_for_shop(n):
+	var packs = Loader.pack_loader.get_pack_catalogue()
+	var list = {}
+	for pack in packs:
+		var w = pack.get_weight(stage_idx)
+		if w > 0:
+			list[pack] = w
+		
+	var ans = []
+	for i in n:
+		ans.append(Util.random_choice(list,GameState.rng).pack_id)
+	return ans
+
+func pick_skill_for_shop(n):
+	var list = {}
+	for skill_id in Loader.skill_loader.data_table:
+		if skill_id in skill_id_list:
+			continue
+		list[skill_id] = 1
+		
+	var ans = []
+	for i in n:
+		if list.size() == 0:
+			break
+		var choosen = Util.random_choice(list,GameState.rng)
+		ans.append(choosen)
+		list.erase(choosen)
+	return ans
+
+func inc_stage():
+	stage_idx += 1
+	
+func run_cleared():
+	return stage_idx == 10
