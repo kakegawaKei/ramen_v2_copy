@@ -22,7 +22,7 @@ func _ready():
 func init():
 	
 	init_shop()
-
+	GameState.skill_manager().init()
 
 func init_shop():
 	
@@ -42,9 +42,12 @@ func init_shop():
 		s.mode = Skill.Mode.BUY
 		idx += 1
 		
+	
 		
 
 func _on_try_to_buy(item:SellingItem):
 	if item is PackView:
 		$PackSwapWindow.open()
 		$PackSwapWindow.set_pack(item)
+	if item is Skill:
+		GameState.run.add_skill(item.skill_id)

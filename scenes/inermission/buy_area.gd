@@ -21,6 +21,9 @@ func can_put_draggable(item:SellingItem):
 		if item.selling_price() > GameState.run.cash:
 			print_debug("lack of money")
 			return false
+		if not GameState.run.skill_addable(item.skill_id):
+			print_debug("cant buy")
+			return false
 		return item.mode == Skill.Mode.BUY
 
 func buy_item():

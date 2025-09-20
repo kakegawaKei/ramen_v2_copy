@@ -82,3 +82,5 @@ signal find_draggable_destination(area, draggable)
 signal remove_draggable_destination(area, draggable)
 
 signal card_move_finished(card)
+signal skill_added(skill_id)
+signal skill_removed(skill_id)

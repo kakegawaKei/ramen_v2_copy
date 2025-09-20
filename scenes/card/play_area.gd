@@ -97,13 +97,15 @@ func play_card(card:ToppingCard):
 func remove_draggable(card):
 	pass
 	
-func can_put_draggable(card):
+func can_put_draggable(card, warning = true):
 	
 	if not check_play_limit():
-		EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
+		if warning:
+			EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
 		return false
 	if not is_playable(card):
-		EventBus.send_system_message.emit("THE_CARD_IS_UNPLAYABLE",3)
+		if warning:
+			EventBus.send_system_message.emit("THE_CARD_IS_UNPLAYABLE",3)
 		return false
 	return true
 	#

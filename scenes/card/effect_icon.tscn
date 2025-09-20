@@ -85,3 +85,7 @@ visible = false
 texture = ExtResource("1_i7s0s")
 region_enabled = true
 region_rect = Rect2(396, 529, 122, 105)
+
+[node name="overlay" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 48.0

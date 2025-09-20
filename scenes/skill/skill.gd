@@ -9,7 +9,23 @@ var count_up = false
 var skill_name
 var desc
 
-var count_donw_steps
+var _cds
+var count_donw_steps:
+	get():
+		return int(_cds)
+	set(v):
+		if v is int or v is float:
+			_cds = v
+		else:
+			v = v as String
+			if v.match("calc=*-lv"):
+				var x = v.split("=")[1]
+				x = x.split("-")[0]
+				_cds = int(x)
+				
+			else:
+				push_error("invalid_count_donw_steps ",v)
+				_cds = 0
 var count_down_timer
 
 var is_halt = false
@@ -19,11 +35,11 @@ var halt_timing
 #var effect_params = {}
 var skill_id
 var condition_id
-var n
-var m
-var x
-var a = 0
-var lv = 1
+var n:int
+var m:int
+var x:int = 1
+var a:int = 0
+var lv:int = 1
 var effect_id
 
 var halt_condition_id
@@ -151,3 +167,15 @@ func count_down():
 	
 	$CountDown.text = str(count_down_timer)
 	
+func overlay_show():
+	var desc_f =  tr(desc) as String
+	desc_f = desc_f.replace("{lv*x+a}", str(get_lv_x_a()))
+	desc_f = desc_f.replace("{m}", str(m))
+	desc_f = desc_f.replace("{count_donw_steps}", str(count_donw_steps))
+	desc_f = desc_f.replace("{counter}", str(count_down_timer))
+	desc_f = desc_f.replace("{count_donw_steps}", str(count_donw_steps))
+	desc_f = desc_f.replace("{m}", str(m))
+	
+	$overlay.text = desc_f
+func overlay_hide():
+	$overlay.text = ""

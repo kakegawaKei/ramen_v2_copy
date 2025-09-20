@@ -16,16 +16,16 @@ var color_weight = {}
 var hand_limit_bonus = 0
 var customer_data_queue:Array[CustomerData] = []
 
-var first_customer_req_score = 3
+var first_customer_req_score = 5
 var req_score_step_delta = 1
 var req_score_step_span = 2
-var tip = 50
+var tip = 10
 
 var boss_color = "random"
-var boss_score = 8
-var boss_tip = 500
+var boss_score = 12
+var boss_tip = 100
 
-var trash_cost = 1
+var trash_cost = 3
 
 func init(stage_id, stage_level):
 	target_score = 50
@@ -113,7 +113,7 @@ func can_pay_trash_cost():
 
 func pay_draw_cost():
 	GameState.run.add_cash(get_draw_cost() * -1)
-	trash_cost *=2
+	trash_cost += 1
 	
 func remaining_customer():
 	return customer_data_queue.size()

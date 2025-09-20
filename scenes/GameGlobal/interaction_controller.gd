@@ -50,9 +50,11 @@ func release_dragging_card():
 	if dragging_card:
 		if not dragging_card.destination:					
 			dragging_card.back_to_origin()
-		elif dragging_card.destination:					
-			put_draggable_on(dragging_card, dragging_card.destination)
-		dragging_card = null
+			dragging_card = null
+		elif dragging_card.destination:			
+			var c = dragging_card
+			dragging_card = null		
+			put_draggable_on(c, c.destination)
 		
 func hold_dragging_card(card):
 	dragging_card = card
@@ -174,3 +176,6 @@ func grabbing():
 			##if next_overlay.has_method("_on_mouse_enterd"):
 				##next_overlay._on_mouse_entered()
 	##
+
+func holding(x):
+	return dragging_card  == x

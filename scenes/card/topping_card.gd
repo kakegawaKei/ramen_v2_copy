@@ -138,6 +138,8 @@ func mult_score_mult(mult):
 
 
 func _on_area_entered(area: Area2D) -> void:
+	if not InteractionController.holding(self):
+		return
 	if area.has_method("put_draggable") and area.type:
 			
 		if area.can_put_draggable(self):
@@ -149,6 +151,8 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func _on_area_exited(area: Area2D) -> void:
+	if not InteractionController.holding(self):
+		return
 	if area == destination:
 		destination = null
 		print_debug("remove_destination:",area)

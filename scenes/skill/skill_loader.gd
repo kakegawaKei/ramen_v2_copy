@@ -31,9 +31,9 @@ func create_skill(skill_id:String):
 	product.desc = _fetch(data,"desc")
 	
 	product.condition_id = _fetch(data,"condition_id")
-	product.m = _fetch(data,"m")
+	product.m = _fetch(data,"m",0)
 	product.effect_id = _fetch(data,"effect_id")
-	product.x = _fetch(data,"x")
+	product.x = _fetch(data,"x",1)
 	product.halt_condition_id = _fetch(data,"halt_condition_id")
 	product.halt_m = _fetch(data,"halt_m")
 	product.a = _fetch(data,"a",0)

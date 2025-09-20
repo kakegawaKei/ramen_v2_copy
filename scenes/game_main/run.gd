@@ -3,6 +3,8 @@ class_name Run
 
 var cash = 100
 var pack_list:Array[ToppingPack] = []
+var skill_id_list = {"s_good_stuff":1}
+
 
 func add_cash(v):
 	cash += v
@@ -10,7 +12,7 @@ func add_cash(v):
 
 func init():
 	
-	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_rare","p_balance_common"]:
+	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_common","p_balance_common"]:
 		pack_list.append(Loader.pack_loader.create_topping_pack(id))
 
 func make_deck_card_list() -> Array[String]:
@@ -34,3 +36,20 @@ func replace_pack(new_pack, old_pack):
 		return
 	pack_list.pop_at(idx)
 	pack_list.append(new_pack)
+
+func add_skill(skill_id,initial_lv = 1):
+	skill_id_list[skill_id] = initial_lv
+	EventBus.skill_added.emit(skill_id)
+	
+func skill_addable(skill_id):
+	if skill_id in skill_id_list:
+		return false
+	if skill_id_list.size() >=  6:
+		return false
+	return true
+	
+	
+
+func remove_skill(skill_id):
+	skill_id_list.erase(skill_id)
+	EventBus.skill_removed.emit(skill_id)

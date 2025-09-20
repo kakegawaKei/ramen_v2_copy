@@ -19,18 +19,22 @@ texture = ExtResource("2_nm87d")
 
 [node name="toppingSprite1" type="Sprite2D" parent="."]
 position = Vector2(-87, -95)
+rotation = -0.0872665
 scale = Vector2(0.5, 0.5)
 
 [node name="toppingSprite2" type="Sprite2D" parent="."]
 position = Vector2(64, -95)
+rotation = 0.0872665
 scale = Vector2(0.5, 0.5)
 
 [node name="toppingSprite3" type="Sprite2D" parent="."]
 position = Vector2(-88, -2)
+rotation = -0.0872665
 scale = Vector2(0.5, 0.5)
 
 [node name="toppingSprite4" type="Sprite2D" parent="."]
 position = Vector2(65, -3)
+rotation = 0.0872665
 scale = Vector2(0.5, 0.5)
 
 [node name="flash" type="Sprite2D" parent="."]

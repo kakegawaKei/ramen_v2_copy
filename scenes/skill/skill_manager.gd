@@ -3,11 +3,27 @@ class_name SkillManager
 
 var skills = []
 
+func _ready():
+	EventBus.skill_added.connect(_on_skill_added)
+	EventBus.skill_removed.connect(_on_skill_removed)
+	
+func _on_skill_added(skill_id):
+	for skill in skills:
+		remove_child(skill)
+	skills = []
+	init()
+func _on_skill_removed(skill_id):
+	for skill in skills:
+		remove_child(skill)
+	skills = []
+	init()
+	
 func init():
-	#var s = Loader.skill_loader.create_skill("s_good_stuff")
-	#s.lv = 3
-	#add_skill(s)
-	pass
+	for si  in GameState.run.skill_id_list:
+		var s = Loader.skill_loader.create_skill(si)
+		s.lv = GameState.run.skill_id_list[si]
+		add_skill(s)
+		
 	
 func add_skill(s):
 	skills.append(s)

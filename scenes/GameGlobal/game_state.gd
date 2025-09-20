@@ -51,7 +51,12 @@ func hands()->CardPlace:
 	return $/root/Main/kitchen/CardPlace
 
 func skill_manager()->SkillManager:
-	return $/root/Main/SkillManager
+	match state:
+		State.ON_STAGE:
+			return $/root/Main/SkillManager
+		State.INTERMISSION:
+			return $/root/Intermission/Status/SkillManager
+	return null
 
 func set_state(s:State):
 	if state == s:
