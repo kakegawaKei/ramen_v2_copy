@@ -11,7 +11,7 @@ var current_customer_idx:
 	get():
 		return num_customer -  customer_data_queue.size() - 1
 var fever_lv = 0
-var fever_lv_th = 3
+var fever_lv_th = 1
 
 var color_weight = {}	
 var hand_limit_bonus = 0
@@ -108,9 +108,12 @@ func add_fever_lv(delta:int):
 	EventBus.stage_score_updated.emit(self, "fever_lv", delta)
 	
 	if is_fever() and not prev_fv:	
-		for cd in customer_data_queue:
-			cd.colors = GameSetting.topping_colors.duplicate()
-
+		start_fever()
+func start_fever():
+	for cd in customer_data_queue:
+		cd.colors = GameSetting.topping_colors.duplicate()
+	EventBus.start_fever.emit()
+	
 func is_fever():
 	#return true
 	if GameSetting.cheat_always_fever:

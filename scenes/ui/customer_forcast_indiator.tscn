@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccaunljru0d87"]
+
+[ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="1_3b8ym"]
+[ext_resource type="Script" uid="uid://boxplfcrv08q3" path="res://scenes/ui/customer_forcast_indiator.gd" id="1_x6mxd"]
+[ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="2_x6mxd"]
+
+[node name="customer_forcast_indiator" type="Node2D"]
+script = ExtResource("1_x6mxd")
+
+[node name="ColorIcon" parent="." instance=ExtResource("1_3b8ym")]
+position = Vector2(43, 53)
+scale = Vector2(0.7, 0.7)
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(44, 150)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_x6mxd")
+region_enabled = true
+region_rect = Rect2(1773, 1317, 159, 111)
+
+[node name="crown" type="Sprite2D" parent="."]
+position = Vector2(44, -55)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_x6mxd")
+region_enabled = true
+region_rect = Rect2(1576, 1291, 137, 110)
+
+[node name="nazo" type="Sprite2D" parent="."]
+position = Vector2(40, 52)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_x6mxd")
+region_enabled = true
+region_rect = Rect2(2038, 1719, 166, 181)

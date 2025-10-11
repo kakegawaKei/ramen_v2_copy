@@ -1,9 +1,10 @@
-[gd_scene load_steps=21 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=23 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_23prw"]
 [ext_resource type="PackedScene" uid="uid://txix3stk3asb" path="res://scenes/Utils/fps_indicator.tscn" id="3_7vl8c"]
 [ext_resource type="Texture2D" uid="uid://cjxbyjid4ipvv" path="res://assets/my_assets/images/kitchen/bg/main_noren.png" id="3_e2joy"]
+[ext_resource type="PackedScene" uid="uid://bsiphea66abw8" path="res://scenes/bg/walker/walker_manager.tscn" id="3_hekmw"]
 [ext_resource type="Script" uid="uid://ch5lhrx4dvxi6" path="res://scenes/kitchen/kitchen.gd" id="4_ap21y"]
 [ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/card/CardPlace.tscn" id="5_bm8ic"]
 [ext_resource type="Texture2D" uid="uid://bgkpgke003bdu" path="res://assets/my_assets/images/kitchen/bg/main_table.png" id="5_fsjup"]
@@ -17,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dnjloqcwyykf6" path="res://scenes/ui/s_ystem_message_window.tscn" id="11_td470"]
 [ext_resource type="Script" uid="uid://4wh8b72qdtq1" path="res://scenes/skill/skill_manager.gd" id="13_hxul6"]
 [ext_resource type="Script" uid="uid://c618wddaem6r3" path="res://scenes/ui/fever_indicator.gd" id="13_mbify"]
+[ext_resource type="PackedScene" uid="uid://bns7ibsrenv5a" path="res://scenes/ui/stage_indicator.tscn" id="19_qa5wj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
 size = Vector2(315, 241)
@@ -31,10 +33,14 @@ size = Vector2(106, 111.5)
 script = ExtResource("1_n7h7b")
 
 [node name="bg_back" type="Sprite2D" parent="."]
-z_index = -1
+z_index = -10
 position = Vector2(960, 540)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_23prw")
+
+[node name="walker_manager" parent="." instance=ExtResource("3_hekmw")]
+z_index = -9
+position = Vector2(3, -272)
 
 [node name="bg_noren" type="Sprite2D" parent="."]
 z_index = -1
@@ -153,3 +159,6 @@ script = ExtResource("13_mbify")
 position = Vector2(535, 7)
 script = ExtResource("13_hxul6")
 metadata/_custom_type_script = "uid://4wh8b72qdtq1"
+
+[node name="stage_indicator" parent="." instance=ExtResource("19_qa5wj")]
+position = Vector2(1265, 259)

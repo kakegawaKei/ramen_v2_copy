@@ -1,13 +1,20 @@
 extends Node2D
 
+var _dl = true
+var dir_left:
+	set(x):
+		if _dl != x:
+			scale *= Vector2(-1,1)
+		_dl = x
+	get():
+		return _dl
 
-func _ready():
-	call_deferred("loop")
-	scale *= Vector2(-1,1)
-	
+var is_walking = false
+
 func loop():
 	var idx = 0
 
+	is_walking = true
 	for i in range(10):
 		await get_tree().create_timer(GameSetting.aBeat*2).timeout
 		#if (idx % 2) == 0:
@@ -15,8 +22,10 @@ func loop():
 		get_child(idx).visible = false
 		#d = -550
 		idx = (idx + 1) % 4
-		var d = 350 
+		
+		var d = -350
+		if not dir_left:
+			d *= -1
 		get_child(idx).visible = true
 		global_position += Vector2(d,0)
-	
-	queue_free()
+	is_walking = false

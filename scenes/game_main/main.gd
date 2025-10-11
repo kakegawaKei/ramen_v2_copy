@@ -31,6 +31,10 @@ func start_stage() -> void:
 	GameState.skill_manager().start_stage()
 	EventBus.stage_start.emit()
 	
+	
+	EventBus.stage_ui_setup.emit()
+	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	
 	await refill_hands()
 func pop_cusstomer():
 	

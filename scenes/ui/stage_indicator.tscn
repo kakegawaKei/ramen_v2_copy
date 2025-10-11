@@ -1,0 +1,156 @@
+[gd_scene load_steps=3 format=3 uid="uid://bns7ibsrenv5a"]
+
+[ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="1_3n5fu"]
+[ext_resource type="Script" uid="uid://bb0nbe136g1cg" path="res://scenes/ui/stage_indicator.gd" id="1_ps4ed"]
+
+[node name="stage_indicator" type="Node2D"]
+script = ExtResource("1_ps4ed")
+
+[node name="cash" type="Sprite2D" parent="."]
+position = Vector2(227, 73)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1114, 44, 904, 288)
+
+[node name="b" type="BoxContainer" parent="cash"]
+custom_minimum_size = Vector2(500, 70)
+offset_left = -90.0
+offset_top = -18.0
+offset_right = 410.0
+offset_bottom = 99.0
+alignment = 2
+
+[node name="Label" type="Label" parent="cash/b"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "JP$"
+
+[node name="val" type="Label" parent="cash/b"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "0"
+horizontal_alignment = 2
+
+[node name="forcast" type="Sprite2D" parent="."]
+position = Vector2(227, 245)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1114, 386, 895, 390)
+
+[node name="start" type="Node2D" parent="forcast"]
+position = Vector2(-358, 2)
+
+[node name="review" type="Node2D" parent="."]
+position = Vector2(0, 338)
+
+[node name="Sprite2D3" type="Sprite2D" parent="review"]
+position = Vector2(227, 91.75)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1122, 854, 890, 368)
+
+[node name="omakase" type="Sprite2D" parent="review"]
+position = Vector2(257, 90)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1563, 1675, 394, 383)
+
+[node name="neko1" type="Sprite2D" parent="review"]
+visible = false
+position = Vector2(391.75, 56.75)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(2157, 1164, 285, 154)
+
+[node name="neko2" type="Sprite2D" parent="review"]
+visible = false
+position = Vector2(389, 51)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(2143, 1373, 299, 207)
+
+[node name="hart1" type="Node2D" parent="review"]
+position = Vector2(99, 129)
+scale = Vector2(0.4, 0.4)
+
+[node name="on" type="Sprite2D" parent="review/hart1"]
+visible = false
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1591, 2079, 210, 214)
+
+[node name="off" type="Sprite2D" parent="review/hart1"]
+position = Vector2(0, -2)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1812, 2076, 200, 217)
+
+[node name="hart2" type="Node2D" parent="review"]
+position = Vector2(172, 129)
+scale = Vector2(0.4, 0.4)
+
+[node name="on" type="Sprite2D" parent="review/hart2"]
+visible = false
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1591, 2079, 210, 214)
+
+[node name="off" type="Sprite2D" parent="review/hart2"]
+position = Vector2(0, -2)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1812, 2076, 200, 217)
+
+[node name="hart3" type="Node2D" parent="review"]
+position = Vector2(242, 129)
+scale = Vector2(0.4, 0.4)
+
+[node name="on" type="Sprite2D" parent="review/hart3"]
+visible = false
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1591, 2079, 210, 214)
+
+[node name="off" type="Sprite2D" parent="review/hart3"]
+position = Vector2(0, -2)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1812, 2076, 200, 217)
+
+[node name="hart4" type="Node2D" parent="review"]
+position = Vector2(322, 129)
+scale = Vector2(0.4, 0.4)
+
+[node name="on" type="Sprite2D" parent="review/hart4"]
+visible = false
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1591, 2079, 210, 214)
+
+[node name="off" type="Sprite2D" parent="review/hart4"]
+position = Vector2(0, -2)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1812, 2076, 200, 217)
+
+[node name="hart5" type="Node2D" parent="review"]
+position = Vector2(399, 129)
+scale = Vector2(0.4, 0.4)
+
+[node name="on" type="Sprite2D" parent="review/hart5"]
+visible = false
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1591, 2079, 210, 214)
+
+[node name="off" type="Sprite2D" parent="review/hart5"]
+position = Vector2(0, -2)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1812, 2076, 200, 217)

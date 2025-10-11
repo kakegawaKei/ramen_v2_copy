@@ -65,6 +65,7 @@ signal finish_card_play(go_to_scoreing:bool)
 
 signal stage_score_updated(stage:Stage, key:String, delta)
 signal stage_initialized()
+signal stage_ui_setup()
 
 signal interaction__delete_button_clicked()
 
@@ -86,3 +87,5 @@ signal card_move_finished(card)
 signal skill_added(skill_id)
 signal skill_removed(skill_id)
 signal skill_updated(skill_id)
+
+signal start_fever()

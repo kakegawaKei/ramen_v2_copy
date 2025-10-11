@@ -7,15 +7,18 @@
 script = ExtResource("1_8noaa")
 
 [node name="eval" type="Node2D" parent="."]
+visible = false
 position = Vector2(0, -17)
 
 [node name="smile" type="Sprite2D" parent="eval"]
+visible = false
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_duem0")
 region_enabled = true
 region_rect = Rect2(0, 256, 256, 256)
 
 [node name="sad" type="Sprite2D" parent="eval"]
+visible = false
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_duem0")
 region_enabled = true
