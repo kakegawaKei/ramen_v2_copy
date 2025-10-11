@@ -23,23 +23,8 @@ texture = ExtResource("1_evxrw")
 region_enabled = true
 region_rect = Rect2(512, 0, 256, 256)
 
-[node name="all" type="Node2D" parent="."]
+[node name="all" type="Sprite2D" parent="."]
 visible = false
-
-[node name="newness" type="Sprite2D" parent="all"]
-position = Vector2(-10, -11)
 texture = ExtResource("1_evxrw")
 region_enabled = true
-region_rect = Rect2(0, 0, 256, 256)
-
-[node name="taste" type="Sprite2D" parent="all"]
-position = Vector2(29, 6)
-texture = ExtResource("1_evxrw")
-region_enabled = true
-region_rect = Rect2(256, 0, 256, 256)
-
-[node name="volume" type="Sprite2D" parent="all"]
-position = Vector2(5, 36)
-texture = ExtResource("1_evxrw")
-region_enabled = true
-region_rect = Rect2(512, 0, 256, 256)
+region_rect = Rect2(768, 0, 256, 256)

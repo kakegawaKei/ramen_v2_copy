@@ -1,9 +1,8 @@
 extends Area2D
 class_name EffectIcon
 
-@export var ashi: bool:
-	set(b):
-		$ashi.visible = b
+var ashi: bool # 不使用
+
 
 var _dur = 0
 var width:
@@ -40,6 +39,7 @@ func draw_dur(dur):
 		if dur >= i:
 			find_child("dur"+str(i)).visible = true
 	_dur = dur
+	$waku2.visible = false
 
 func anime_activate():
 	var s = scale

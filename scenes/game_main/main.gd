@@ -48,12 +48,17 @@ func pop_cusstomer():
 	EventBus.customer_incoming.emit(cd)
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	
+func pop_ramen():
+	var machine = $"/root/Main/boiler"
+	await machine.cook_ramen()
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await machine.remove_ramen()
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
 	GameState.play_area().set_ramen(ramen)
 	await get_tree().create_timer(GameSetting.aBeat).timeout
+	ramen.find_child("hand").visible = false
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
-	await ramen.open()
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 
 	GameState.skill_manager().customer_incoming()
@@ -73,15 +78,29 @@ func _run_stage_loop() -> void:
 		await refill_hands()
 
 		await pop_cusstomer()
+		await pop_ramen()
 		InteractionController.set_state(InteractionController.State.PLAYING)
 		#調理開始を待つ
 		var go_to_scoreing = await EventBus.finish_card_play
 		InteractionController.set_state(InteractionController.State.IDLE)
-		#調理演出の終了を待つ
+		
+		if go_to_scoreing:
+			#調理演出の終了を待つ
+			$/root/Main/negi_machine.visible = false
+			await GameState.current_ramen.finishing()
+			#await get_tree().create_timer(GameSetting.aBeat).timeout
+			$/root/Main/negi_machine.visible = true
+			await get_tree().create_timer(GameSetting.aBeat*1).timeout
+			GameState.current_ramen.find_child("hand").visible = true	
+			await get_tree().create_timer(GameSetting.aBeat*1).timeout
+			GameState.current_ramen.visible = false
+			#await get_tree().create_timer(GameSetting.aBeat*2).timeout
+			GameState.current_customer.show_ramen()
+			await get_tree().create_timer(GameSetting.aBeat*2).timeout
+			await GameState.current_customer.eat()
 		
 		# 3) 評価
 		#var score := 
-		if go_to_scoreing:
 			await scoreing(GameState.current_customer, GameState.current_ramen)
 			#ui.show_evaluation(score)
 

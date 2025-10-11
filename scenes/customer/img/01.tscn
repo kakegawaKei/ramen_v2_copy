@@ -1,0 +1,106 @@
+[gd_scene load_steps=2 format=3 uid="uid://b216loiugvh62"]
+
+[ext_resource type="Texture2D" uid="uid://cg7001vsfqv3x" path="res://assets/my_assets/images/chara/01.png" id="1_fl7e5"]
+
+[node name="chara" type="Node2D"]
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(135, -595)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(264, 91, 850, 1738)
+
+[node name="a" type="Node2D" parent="."]
+position = Vector2(135, -595)
+
+[node name="1" type="Sprite2D" parent="a"]
+visible = false
+position = Vector2(-174, -709)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(3424, 798, 534, 388)
+
+[node name="2" type="Sprite2D" parent="a"]
+visible = false
+position = Vector2(-166, -693)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(2674, 1266, 526, 386)
+
+[node name="3" type="Sprite2D" parent="a"]
+position = Vector2(-158, -698)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(3430, 1251, 536, 407)
+
+[node name="b" type="Node2D" parent="."]
+position = Vector2(135, -595)
+
+[node name="1" type="Sprite2D" parent="b"]
+visible = false
+position = Vector2(-209, -544)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(2714, 455, 353, 226)
+
+[node name="2" type="Sprite2D" parent="b"]
+position = Vector2(-171, -483)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(2683, 920, 484, 210)
+
+[node name="3" type="Sprite2D" parent="b"]
+visible = false
+position = Vector2(-179, -408)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(3359, 401, 550, 339)
+
+[node name="Larm" type="Node2D" parent="."]
+position = Vector2(135, -595)
+
+[node name="1" type="Sprite2D" parent="Larm"]
+position = Vector2(-77, 345)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(1396, 422, 1142, 1236)
+
+[node name="2" type="Sprite2D" parent="Larm"]
+visible = false
+position = Vector2(-26, 287)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(344, 1908, 1092, 1090)
+
+[node name="Rarm" type="Node2D" parent="."]
+position = Vector2(135, -595)
+
+[node name="2" type="Sprite2D" parent="Rarm"]
+visible = false
+position = Vector2(-466, 211)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(2652, 1988, 675, 885)
+
+[node name="3" type="Sprite2D" parent="Rarm"]
+visible = false
+position = Vector2(-466, 46)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(1642, 1988, 680, 554)
+
+[node name="ramen_tmp" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(362, 72)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(314, 2604, 701, 421)
+
+[node name="mouth" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-70, -902)
+texture = ExtResource("1_fl7e5")
+region_enabled = true
+region_rect = Rect2(1866, 106, 148, 75)

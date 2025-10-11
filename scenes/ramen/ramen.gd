@@ -127,10 +127,7 @@ func flash():
 	## 演出をここに
 
 func open():
-	$huta.visible=false
-	$huta2.visible=true
-	await get_tree().create_timer(GameSetting.aBeat/4).timeout
-	$huta2.visible=false
+	pass
 
 func show_score():
 	pass
@@ -145,3 +142,27 @@ func show_score():
 	#text +=  "x " + str(int(score_mult*100)) + "%"
 	#text += " = " + str(get_score())
 	#$indicator/Score.text = text
+
+func finishing():
+	$"negi_machine/1".visible = true
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
+	
+	for i in [1,2,3]:
+		$"negi_machine/1".visible = true
+		$"negi_machine/2".visible = false
+		if i == 3:
+			break
+		await get_tree().create_timer(GameSetting.aBeat).timeout
+		$"negi_machine/1".visible = false
+		$"negi_machine/2".visible = true
+		if i == 1:
+			$"negi/1".visible = true
+		if i == 2:
+			$"negi/1".visible = false
+			$"negi/2".visible = true
+		await get_tree().create_timer(GameSetting.aBeat).timeout
+		
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	$"negi_machine/1".visible = false
+	$"negi_machine/2".visible = false
+	

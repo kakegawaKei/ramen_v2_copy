@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://bsiphea66abw8"]
+
+[ext_resource type="PackedScene" uid="uid://cw6btmkxs2ro3" path="res://scenes/bg/walker/walker.tscn" id="1_n3vie"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="sp1" type="Node2D" parent="."]
+position = Vector2(-283, 500)
+
+[node name="sp2" type="Node2D" parent="."]
+position = Vector2(2207, 500)
+
+[node name="walker" parent="." instance=ExtResource("1_n3vie")]
+position = Vector2(2429, 503)
+
+[node name="walker2" parent="." instance=ExtResource("1_n3vie")]
+position = Vector2(2429, 503)
+
+[node name="walker3" parent="." instance=ExtResource("1_n3vie")]
+position = Vector2(2429, 503)

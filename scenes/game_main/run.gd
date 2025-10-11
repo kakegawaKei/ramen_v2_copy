@@ -15,8 +15,8 @@ func init():
 	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_common","p_balance_common"]:
 		pack_list.append(Loader.pack_loader.create_topping_pack(id))
 	if GameSetting.cheat_initial_skill.size() > 0:
-		for si in GameSetting.cheat_initial_skill:
-			skill_id_list[si] = 1
+		skill_id_list= GameSetting.cheat_initial_skill
+			
 
 func make_deck_card_list() -> Array[String]:
 	var res:Array[String] = []
@@ -31,8 +31,8 @@ func get_num_play():
 func replace_pack(new_pack, old_pack):
 	var idx = 0
 	for p in  pack_list:
-		p.pack_id == old_pack.pack_id
-		break
+		if p.pack_id == old_pack.pack_id:
+			break
 		idx += 1
 	if idx >= pack_list.size():
 		push_error("no such pack in deck,", old_pack.pack_id)
@@ -47,7 +47,7 @@ func add_skill(skill_id,initial_lv = 1):
 func skill_addable(skill_id):
 	if skill_id in skill_id_list:
 		return false
-	if skill_id_list.size() >=  6:
+	if skill_id_list.size() >=  get_max_skill_num():
 		return false
 	return true
 
@@ -65,6 +65,9 @@ func update_skill(skill_id):
 	
 func get_skill_update_fee(skill_id):
 	return skill_id_list[skill_id] * 70 + 70
+	
+func get_max_skill_num():
+	return 6
 
 func pick_pack_for_shop(n):
 	var packs = Loader.pack_loader.get_pack_catalogue()

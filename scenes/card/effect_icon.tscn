@@ -16,17 +16,18 @@ script = ExtResource("1_7ncu3")
 position = Vector2(2.5, -1)
 shape = SubResource("RectangleShape2D_tcaig")
 
-[node name="base" type="Sprite2D" parent="."]
-position = Vector2(35, -2)
+[node name="waku1" type="Sprite2D" parent="."]
+position = Vector2(-59, -2)
 texture = ExtResource("1_i7s0s")
 region_enabled = true
-region_rect = Rect2(768, 768, 256, 186)
+region_rect = Rect2(768, 640, 64, 128)
 
-[node name="ashi" type="Sprite2D" parent="."]
-position = Vector2(35, 102)
+[node name="waku2" type="Sprite2D" parent="."]
+position = Vector2(64, -2)
+scale = Vector2(-1, 1)
 texture = ExtResource("1_i7s0s")
 region_enabled = true
-region_rect = Rect2(768, 949, 256, 76)
+region_rect = Rect2(768, 640, 64, 128)
 
 [node name="x2" type="Sprite2D" parent="."]
 texture = ExtResource("1_i7s0s")
@@ -58,7 +59,7 @@ scale = Vector2(0.5, 0.5)
 
 [node name="dur1" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(112, 4.76837e-07)
+position = Vector2(70.6, 2.2)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_i7s0s")
 region_enabled = true
@@ -66,7 +67,7 @@ region_rect = Rect2(512, 640, 64, 128)
 
 [node name="dur2" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(139.6, 0.200001)
+position = Vector2(93.2, 3.4)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_i7s0s")
 region_enabled = true
@@ -74,7 +75,7 @@ region_rect = Rect2(512, 640, 64, 128)
 
 [node name="dur3" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(162.6, 0.200001)
+position = Vector2(116.2, 3.4)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_i7s0s")
 region_enabled = true
@@ -84,7 +85,7 @@ region_rect = Rect2(512, 640, 64, 128)
 visible = false
 texture = ExtResource("1_i7s0s")
 region_enabled = true
-region_rect = Rect2(396, 529, 122, 105)
+region_rect = Rect2(640, 640, 128, 128)
 
 [node name="overlay" type="Label" parent="."]
 offset_right = 40.0

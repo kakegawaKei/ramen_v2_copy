@@ -134,8 +134,15 @@ func skill_activate(trigger_card:ToppingCard):
 			trigger_card.mult_score_mult(x*lv+a)
 			
 		"unique_give_score_from_trashed_card":
+			var target 
+			for c in GameState.hands().cards:
+				if not target:
+					target = c 
+				if c.get_score() > target.get_score():
+					target = c
 			var v = ceil(trigger_card.get_score())
-			var random_card = GameState.hands().random_choice().add_score_bonus(v)
+			target.add_score_bonus( floori(v * get_lv_x_a()/100.0) )
+			print("unique_give_score_from_trashed_card ", v)
 			
 		"unique_no_trash_card_score_boosting":
 			trigger_card.add_score_bonus(counter)

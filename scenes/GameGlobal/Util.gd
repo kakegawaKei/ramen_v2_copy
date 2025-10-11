@@ -1,8 +1,12 @@
 class_name Util
 
-static func random_choice(item_and_weight:Dictionary, rng):
+static var basic_rng =  RandomNumberGenerator.new()
+
+static func random_choice(item_and_weight:Dictionary, rng=null):
 	var total_weight = 0
-	
+	if not rng:
+		rng = basic_rng
+		
 	for item in item_and_weight:
 		total_weight += item_and_weight[item]
 	var rnd = rng.randi_range(0,total_weight-1)
@@ -16,3 +20,10 @@ static func random_choice(item_and_weight:Dictionary, rng):
 	return last_key # 念のため
 
 	
+
+static func random_choice_array(items:Array, rng=null):
+	var d = {}
+	for i in items:
+		d[i] = 10
+	#print(d)
+	return random_choice(d,rng)

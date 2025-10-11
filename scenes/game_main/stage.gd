@@ -37,7 +37,7 @@ func init(stage_id, stage_level):
 	
 	color_weight = {"newness":2, "volume":2, "taste":2}
 	
-	var mult = 1.5
+	var mult = 1.35
 	first_customer_req_score = ceili(5*pow(mult,stage_level-1))
 	req_score_step_delta = ceili(1*pow(mult,stage_level-1))
 	boss_score = ceili(10*pow(mult,stage_level-1))

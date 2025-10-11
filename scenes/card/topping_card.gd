@@ -43,8 +43,8 @@ func _ready():
 	lock_for_drag = false
 	
 	$window1.visible = false
-	$window2.visible = false
-	$window3.visible = false
+	#$window2.visible = false
+	#$window3.visible = false
 	$Name.visible = false
 	$Score.visible = false
 	$ef1.visible = false
@@ -79,7 +79,7 @@ func set_data(_data: ToppingData):
 	$ColorIcon.colors = data.colors
 	$RarityIcon.rarity = data.rarity
 
-	for i in [1,2,3]:	
+	for i in [1]:	
 		var window = find_child("window"+str(i))		
 		for n in window.find_children("*"):
 			n.visible = false
@@ -201,7 +201,7 @@ func setup_ar():
 	
 	await get_tree().create_timer(GameSetting.aBeat/x).timeout
 	
-	$window3.visible = true
+	#$window3.visible = true
 	$Name.visible = true
 	$RarityIcon.visible = true
 	
@@ -211,7 +211,7 @@ func setup_ar():
 	
 	
 	await get_tree().create_timer(GameSetting.aBeat/x).timeout
-	$window2.visible = true
+	#$window2.visible = true
 	$Score.visible = true
 	
 	for i in data.topping_effects.size():
@@ -222,13 +222,13 @@ func setup_ar():
 	return
 	
 func off_ar():
-	$window3.visible = false
+	#$window3.visible = false
 	$Name.visible = false
 	$RarityIcon.visible = false
 	$window1.visible = false
 	$ColorIcon.visible = false
 	
-	$window2.visible = false
+	#$window2.visible = false
 	$Score.visible = false
 	for i in data.topping_effects.size():
 		find_child("ef"+str(i+1)).visible = false

@@ -125,9 +125,6 @@ func drawcard(timing:DrawTiming):
 	await EventBus.card_move_finished
 	check_playable_cards()
 	
-	match timing:
-		DrawTiming.TRASH:
-			await GameState.skill_manager().after_trash(card)
 	await GameState.skill_manager().after_draw(card)
 
 func _notification(what: int) -> void:

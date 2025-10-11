@@ -102,9 +102,6 @@ func drawcard(timing:DrawTiming):
 	await GameState.hands().put_draggable(card,$/root/Main/kitchen/Deck.global_position)
 	check_playable_cards()
 	
-	match timing:
-		DrawTiming.TRASH:
-			GameState.skill_manager().after_trash(card)
 
 func _notification(what: int) -> void:
 	match what:
