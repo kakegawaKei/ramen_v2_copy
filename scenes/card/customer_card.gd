@@ -15,3 +15,4 @@ func set_data(data:CustomerData):
 	$score/Label.text = str(data.target_score)
 	$tip.text = $tip.text.replace("{val}",str(data.tip))
 				
+	$crown.visible = data.is_boss

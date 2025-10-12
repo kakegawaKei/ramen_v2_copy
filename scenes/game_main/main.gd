@@ -13,6 +13,8 @@ func _ready() -> void:
 	
 	
 func start_stage() -> void:
+	InteractionController.set_state(InteractionController.State.IDLE)
+	
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	# ステージ初期化処理
 	var stage = Stage.new()
@@ -131,11 +133,10 @@ func _run_stage_loop() -> void:
 				
 		exit_custmer()
 	end_stage()
-	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	await EventBus.end_stage
 	
 	if not GameState.stage.is_cleared():
 		print_debug("Game Over")
-		EventBus.send_system_message.emit("GAME OVER",1000)
 		return
 		
 	#ステージクリア時の処理
@@ -185,7 +186,7 @@ func scoreing(customer:Customer,ramen:Ramen):
 		await get_tree().create_timer(GameSetting.aBeat).timeout	
 		EventBus.fly_to.emit(customer.tip_sprite(),"cash",GameSetting.aBeat)
 		await get_tree().create_timer(GameSetting.aBeat*2).timeout	
-		GameState.run.add_cash(customer.data.tip)
+		GameState.stage.get_tip(customer.data.tip)
 	else:
 		await GameState.skill_manager().customer_unhappy()
 	GameState.stage.remember_result(customer.data,is_clear)
@@ -218,4 +219,4 @@ func refill_hands():
 		
 	
 func end_stage() -> void:
-	pass
+	await $/root/Main/result_window.pop()

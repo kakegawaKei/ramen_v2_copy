@@ -11,7 +11,7 @@ var current_customer_idx:
 	get():
 		return num_customer -  customer_data_queue.size() - 1
 var fever_lv = 0
-var fever_lv_th = 1
+var fever_lv_th = 3
 
 var color_weight = {}	
 var hand_limit_bonus = 0
@@ -27,6 +27,10 @@ var boss_score = 12
 var boss_tip = 100
 
 var trash_cost = 3
+var customer_results = {}
+
+var paid_draw_costs = 0
+var income = 0
 
 func init(stage_id, stage_level):
 	#target_score = 50
@@ -133,7 +137,6 @@ func is_cleared():
 			
 	return false
 
-var customer_results = {}
 func remember_result(cd:CustomerData,is_cleared):
 	customer_results[cd] = is_cleared
 	
@@ -145,8 +148,10 @@ func can_pay_trash_cost():
 
 func pay_draw_cost():
 	var fee = get_draw_cost()
-	trash_cost += 1
 	GameState.run.add_cash(fee * -1)
+	paid_draw_costs += fee
+	trash_cost += 1
+	
 	
 func remaining_customer():
 	return customer_data_queue.size()
@@ -156,3 +161,7 @@ func add_hand_limit(d):
 	
 func get_num_initial_hand():
 	return GameSetting.num_initial_hand + hand_limit_bonus
+
+func get_tip(tip):
+	GameState.run.add_cash(tip)
+	income += tip

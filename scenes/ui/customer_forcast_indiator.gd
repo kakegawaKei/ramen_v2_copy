@@ -14,12 +14,20 @@ func set_data(cd):
 	$ColorIcon.visible = false
 	$nazo.visible = true
 
+func set_review(is_sucesseed):
+	$ColorIcon.visible = false
+	$nazo.visible = false
+	
+	$hart.visible = is_sucesseed
+	$nonhart.visible = not is_sucesseed
+	
 func show_color():
 	$ColorIcon.visible = true
 	$nazo.visible = false
 
 func _on_start_fever():
-	print_debug("_on_start_fever_on_start_fever_on_start_fever_on_start_fever_on_start_fever_on_start_fever_on_start_fever_on_start_fever")
+	if not data:
+		return 
 	$ColorIcon.colors = data.colors
 	
 	var tween = create_tween()

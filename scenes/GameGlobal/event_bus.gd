@@ -98,3 +98,5 @@ signal ramen_exit()
 
 signal pointer_hold_item(item)
 signal pointer_release_item(item)
+
+signal end_stage()

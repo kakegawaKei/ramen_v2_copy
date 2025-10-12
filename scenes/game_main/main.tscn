@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=24 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_23prw"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://f6fsueo3ycrb" path="res://scenes/game_main/flying_manager.gd" id="19_bcbbo"]
 [ext_resource type="PackedScene" uid="uid://bns7ibsrenv5a" path="res://scenes/ui/stage_indicator.tscn" id="19_qa5wj"]
 [ext_resource type="PackedScene" uid="uid://d1fl6re8loia3" path="res://scenes/kitchen/RedoButton.tscn" id="20_bcbbo"]
+[ext_resource type="PackedScene" uid="uid://d4ioglidb0t1n" path="res://scenes/kitchen/result_window.tscn" id="21_41qt6"]
 [ext_resource type="PackedScene" uid="uid://c6iqy0yel40ea" path="res://scenes/kitchen/RamenFinishingButton.tscn" id="21_utgax"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
@@ -138,3 +139,8 @@ position = Vector2(1135, 228)
 
 [node name="RamenFinishingButton2" parent="." instance=ExtResource("20_bcbbo")]
 position = Vector2(914, 225)
+
+[node name="result_window" parent="." instance=ExtResource("21_41qt6")]
+visible = false
+z_index = 15
+position = Vector2(425, 150)

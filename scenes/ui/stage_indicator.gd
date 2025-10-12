@@ -38,7 +38,11 @@ func _on_stage_score_updated(stage:Stage, key:String, delta):
 	if GameState.stage.is_fever():
 		loop_fever_cat()
 		
+var loop_cat = false
 func loop_fever_cat():
+	if loop_cat:
+		return
+	loop_cat = true
 	while GameState.stage.is_fever():
 		$review/neko1.visible = true
 		$review/neko2.visible = false

@@ -10,6 +10,10 @@ var rng_state
 var deck_card_idx
 var trash_cost
 var customer_results
+
+var stage_paid_draw_costs
+var stage_income
+
 func make():
 	saved_customer_data_queue = GameState.stage.customer_data_queue.duplicate()
 	trash_cost = GameState.stage.trash_cost
@@ -28,6 +32,9 @@ func make():
 	rng_state = GameState.rng.state
 	
 	deck_card_idx = GameState.deck.idx
+	
+	stage_paid_draw_costs = GameState.stage.paid_draw_costs
+	stage_income = GameState.stage.income
 	
 func back_to_point():
 	GameState.stage.customer_data_queue = saved_customer_data_queue
@@ -56,3 +63,5 @@ func back_to_point():
 	GameState.rng.state = rng_state
 	GameState.deck.idx = deck_card_idx
 	
+	GameState.stage.paid_draw_costs = stage_paid_draw_costs
+	GameState.stage.income = stage_income

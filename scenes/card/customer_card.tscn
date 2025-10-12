@@ -13,11 +13,18 @@ collision_mask = 0
 script = ExtResource("2_gao31")
 
 [node name="RamenIndicator" type="Sprite2D" parent="."]
-position = Vector2(134, 50)
+position = Vector2(99.75, 50)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_3o4jt")
 region_enabled = true
 region_rect = Rect2(40, 27, 819, 298)
+
+[node name="crown" type="Sprite2D" parent="."]
+position = Vector2(160, -64)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_3o4jt")
+region_enabled = true
+region_rect = Rect2(2148, 115, 331, 264)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
@@ -25,9 +32,9 @@ position = Vector2(141.875, 65.5)
 shape = SubResource("RectangleShape2D_06ud1")
 
 [node name="Label2" type="Label" parent="."]
-offset_left = 88.0
+offset_left = 53.75
 offset_top = 17.0
-offset_right = 238.0
+offset_right = 203.75
 offset_bottom = 52.0
 theme_override_font_sizes/font_size = 20
 text = "目標スコア"
@@ -35,9 +42,9 @@ horizontal_alignment = 1
 
 [node name="score" type="BoxContainer" parent="."]
 custom_minimum_size = Vector2(150, 0)
-offset_left = 88.0
+offset_left = 53.75
 offset_top = 18.0
-offset_right = 238.0
+offset_right = 203.75
 offset_bottom = 123.0
 alignment = 1
 vertical = true
@@ -50,15 +57,15 @@ text = "100"
 horizontal_alignment = 1
 
 [node name="tip" type="Label" parent="."]
-offset_left = 246.0
+offset_left = 207.75
 offset_top = 54.0
-offset_right = 396.0
+offset_right = 357.75
 offset_bottom = 117.0
 theme_override_constants/paragraph_spacing = -10
 theme_override_font_sizes/font_size = 20
 text = "TIP:
- J${val}"
+ JP${val}"
 
 [node name="ColorIcon" parent="." instance=ExtResource("4_3o4jt")]
-position = Vector2(49, 72)
+position = Vector2(14.75, 72)
 scale = Vector2(0.35, 0.35)
