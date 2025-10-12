@@ -36,6 +36,7 @@ func start_stage() -> void:
 	await get_tree().create_timer(GameSetting.aBeat*4).timeout
 	
 	await refill_hands()
+	await get_tree().create_timer(GameSetting.aBeat*4).timeout
 func pop_cusstomer():
 	
 	
@@ -46,16 +47,24 @@ func pop_cusstomer():
 	customer_card.set_data(cd)
 	var customer = load("res://scenes/customer/customer.tscn").instantiate()
 	customer.set_data(cd)
+	
+	
+	EventBus.customer_approaching.emit(cd)
+	var machine = $"/root/Main/boiler"
+	machine.cook_ramen()
+	await get_tree().create_timer(GameSetting.aBeat*7).timeout
+	
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
+	await get_tree().create_timer(GameSetting.aBeat*3).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	GameState.play_area().put_draggable(customer_card)
 	EventBus.customer_incoming.emit(cd)
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 func pop_ramen():
 	var machine = $"/root/Main/boiler"
-	await machine.cook_ramen()
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	await machine.remove_ramen()
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
@@ -65,7 +74,11 @@ func pop_ramen():
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 
-	GameState.skill_manager().customer_incoming()
+	await GameState.skill_manager().customer_incoming()
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	EventBus.ramen_incoming.emit()
+	
+	
 	# fever bonus
 	#if GameState.stage.is_fever():
 		#await ramen.add_score_mult("fever", GameState.stage.get_fever_bonus())
@@ -73,7 +86,6 @@ func pop_ramen():
 	
 func _run_stage_loop() -> void:
 	await start_stage()
-	
 	
 	while not GameState.stage.is_finished():
 		save_point = StageSavePoint.new()
@@ -83,8 +95,9 @@ func _run_stage_loop() -> void:
 
 		await pop_cusstomer()
 		await pop_ramen()
+		GameSetting.beat_mult = 1.0
 		InteractionController.set_state(InteractionController.State.PLAYING)
-		#調理開始を待つ
+		#調理終了を待つ
 		var go_to_scoreing = await EventBus.finish_card_play
 		InteractionController.set_state(InteractionController.State.IDLE)
 		
@@ -98,6 +111,7 @@ func _run_stage_loop() -> void:
 			GameState.current_ramen.find_child("hand").visible = true	
 			await get_tree().create_timer(GameSetting.aBeat*1).timeout
 			GameState.current_ramen.visible = false
+			EventBus.ramen_exit.emit()
 			#await get_tree().create_timer(GameSetting.aBeat*2).timeout
 			GameState.current_customer.show_ramen()
 			await get_tree().create_timer(GameSetting.aBeat*2).timeout
@@ -108,10 +122,12 @@ func _run_stage_loop() -> void:
 			await scoreing(GameState.current_customer, GameState.current_ramen)
 			#ui.show_evaluation(score)
 
-			# 5) ステージ終了処理
+			await get_tree().create_timer(GameSetting.aBeat*4).timeout
 		else:
 			#巻き戻し
 			save_point.back_to_point()
+			GameSetting.beat_mult = 8.0
+			EventBus.ramen_exit.emit()
 				
 		exit_custmer()
 	end_stage()
@@ -154,12 +170,22 @@ func scoreing(customer:Customer,ramen:Ramen):
 	var is_clear = ramen.get_score() >= customer.data.target_score
 	
 		
-	await customer.react(is_clear)
 	
 	if is_clear:
-		GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
-		GameState.run.add_cash(customer.data.tip)
+		
+		await customer.show_happy()
+		await customer.show_tip()
+		await get_tree().create_timer(GameSetting.aBeat).timeout	
+
+		EventBus.fly_to.emit(customer.happy_sprite(),"review",GameSetting.aBeat)
+		await get_tree().create_timer(GameSetting.aBeat*2).timeout	
+		await GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
 		await GameState.skill_manager().customer_happy()
+
+		await get_tree().create_timer(GameSetting.aBeat).timeout	
+		EventBus.fly_to.emit(customer.tip_sprite(),"cash",GameSetting.aBeat)
+		await get_tree().create_timer(GameSetting.aBeat*2).timeout	
+		GameState.run.add_cash(customer.data.tip)
 	else:
 		await GameState.skill_manager().customer_unhappy()
 	GameState.stage.remember_result(customer.data,is_clear)

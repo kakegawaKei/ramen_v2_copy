@@ -7,17 +7,25 @@ func set_data(d):
 	data = d
 	create_img()
 
-func react(is_good):
-	if is_good:
-		$eval/smile.visible = true
-	else:
-		$eval/sad.visible = true
-		
-	var v = $eval.position + Vector2(0,-100)
+func show_happy():
+	await(_show_react($eval/smile))
+func show_tip():
+	await(_show_react($eval/jd))
+	
+func _show_react(item):
+	item.visible = true
+	var v = item.position
+	item.position += Vector2(0,50)
 	var tween = create_tween()
-	tween.tween_property($eval,"position",v,GameSetting.aBeat*2)
+	tween.tween_property(item,"position",v,GameSetting.aBeat)
+	await tween.finished
+	
+func happy_sprite():
+	return $eval/smile
+	
+func tip_sprite():
+	return $eval/jd
 
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 
 func create_img():
 	var list = {"01":10,"02":10}

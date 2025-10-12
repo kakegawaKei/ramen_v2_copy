@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://0blw0tihiwug"]
+[gd_scene load_steps=4 format=3 uid="uid://0blw0tihiwug"]
 
 [ext_resource type="Script" uid="uid://ciwq5t3hrm4ir" path="res://scenes/card/play_area.gd" id="2_113eh"]
 [ext_resource type="PackedScene" uid="uid://d3yp7shh38h3" path="res://scenes/kitchen/ramen_indicator.tscn" id="2_e1f3k"]
+[ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="3_e1f3k"]
 
 [node name="PlayArea" type="Area2D"]
 collision_layer = 2
@@ -15,5 +16,23 @@ z_index = 1024
 position = Vector2(-547, -308)
 
 [node name="RamenIndicator" parent="." instance=ExtResource("2_e1f3k")]
-z_index = 1024
+z_index = 15
 position = Vector2(-399, -24)
+
+[node name="guide" type="Sprite2D" parent="."]
+visible = false
+z_index = 10
+position = Vector2(0, -74)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_e1f3k")
+region_enabled = true
+region_rect = Rect2(132, 2152, 741, 408)
+
+[node name="guide2" type="Sprite2D" parent="."]
+visible = false
+z_index = 10
+position = Vector2(0, -74)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_e1f3k")
+region_enabled = true
+region_rect = Rect2(132, 2152, 741, 408)

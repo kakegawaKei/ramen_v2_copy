@@ -1,0 +1,113 @@
+[gd_scene load_steps=6 format=3 uid="uid://d4ioglidb0t1n"]
+
+[ext_resource type="Script" uid="uid://cpjboeqd0nw5p" path="res://scenes/kitchen/fever_notice_window.gd" id="1_d3pf3"]
+[ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="2_tx6ed"]
+[ext_resource type="Theme" uid="uid://b2jlk4m2bdv8q" path="res://resources/ja/theme_h1.tres" id="3_d3pf3"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_tx6ed"]
+[ext_resource type="PackedScene" uid="uid://ccaunljru0d87" path="res://scenes/ui/customer_forcast_indiator.tscn" id="5_tx6ed"]
+
+[node name="result_window" type="Node2D"]
+script = ExtResource("1_d3pf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(611, 394)
+texture = ExtResource("2_tx6ed")
+region_enabled = true
+region_rect = Rect2(20, 23, 1172, 741)
+
+[node name="neko1" type="Sprite2D" parent="."]
+position = Vector2(872, 553)
+texture = ExtResource("2_tx6ed")
+region_enabled = true
+region_rect = Rect2(1224, 439, 548, 323)
+
+[node name="neko2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(875, 553)
+texture = ExtResource("2_tx6ed")
+region_enabled = true
+region_rect = Rect2(1797, 439, 557, 323)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 60.0
+offset_top = 39.0
+offset_right = 300.0
+offset_bottom = 127.0
+theme = ExtResource("3_d3pf3")
+text = "業務日誌"
+
+[node name="income" type="Node2D" parent="."]
+position = Vector2(107, 136)
+
+[node name="Label" type="Label" parent="income"]
+offset_left = 13.0
+offset_top = -3.0
+offset_right = 253.0
+offset_bottom = 85.0
+theme = ExtResource("3_d3pf3")
+text = "収支"
+
+[node name="vb" type="VBoxContainer" parent="income"]
+offset_left = 176.0
+offset_top = 18.0
+offset_right = 676.0
+offset_bottom = 238.0
+
+[node name="tip" type="HBoxContainer" parent="income/vb"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="title" type="Label" parent="income/vb/tip"]
+layout_mode = 2
+theme = ExtResource("4_tx6ed")
+text = "TIP:"
+
+[node name="val" type="Label" parent="income/vb/tip"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("4_tx6ed")
+text = "+JP$100"
+
+[node name="trash" type="HBoxContainer" parent="income/vb"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="title" type="Label" parent="income/vb/trash"]
+layout_mode = 2
+theme = ExtResource("4_tx6ed")
+text = "返品:"
+
+[node name="val" type="Label" parent="income/vb/trash"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("4_tx6ed")
+text = "-JP$100"
+
+[node name="total" type="HBoxContainer" parent="income/vb"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="title" type="Label" parent="income/vb/total"]
+layout_mode = 2
+theme = ExtResource("3_d3pf3")
+text = "合計:"
+
+[node name="val" type="Label" parent="income/vb/total"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("3_d3pf3")
+text = "JP$100"
+
+[node name="review" type="Node2D" parent="."]
+position = Vector2(107, 421)
+
+[node name="fci_sample" parent="review" instance=ExtResource("5_tx6ed")]
+position = Vector2(118, 186)
+
+[node name="Label" type="Label" parent="review"]
+offset_left = 6.0
+offset_top = -2.0
+offset_right = 246.0
+offset_bottom = 86.0
+theme = ExtResource("3_d3pf3")
+text = "レビュー"

@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://njimv2kroylq"]
+[gd_scene load_steps=5 format=3 uid="uid://njimv2kroylq"]
 
 [ext_resource type="Script" uid="uid://hgqmbtue13lh" path="res://scenes/kitchen/card_trash_area.gd" id="1_rn6gh"]
+[ext_resource type="Texture2D" uid="uid://c6c4fhtx5b1ip" path="res://assets/my_assets/images/kitchen/trash.png" id="2_yhwqf"]
+[ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="3_1xhko"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_22m46"]
-size = Vector2(172.5, 245)
+size = Vector2(239.625, 201.25)
 
 [node name="CardTrashArea" type="Area2D"]
 collision_layer = 2
@@ -11,5 +13,60 @@ collision_mask = 0
 script = ExtResource("1_rn6gh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(86.75, 121.5)
+position = Vector2(41.8125, 80)
 shape = SubResource("RectangleShape2D_22m46")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(83, 105)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_yhwqf")
+region_enabled = true
+region_rect = Rect2(447, 254, 321, 329)
+
+[node name="open" type="Node2D" parent="."]
+visible = false
+position = Vector2(47, 66)
+scale = Vector2(0.5, 0.5)
+
+[node name="o" type="Sprite2D" parent="open"]
+position = Vector2(142, -128)
+texture = ExtResource("2_yhwqf")
+region_enabled = true
+region_rect = Rect2(520, 0, 173, 231)
+
+[node name="o2" type="Sprite2D" parent="open"]
+texture = ExtResource("3_1xhko")
+region_enabled = true
+region_rect = Rect2(1014, 1282, 463, 372)
+
+[node name="focus" type="Node2D" parent="."]
+visible = false
+position = Vector2(47, 66)
+scale = Vector2(0.5, 0.5)
+
+[node name="o2" type="Sprite2D" parent="focus"]
+texture = ExtResource("3_1xhko")
+region_enabled = true
+region_rect = Rect2(1014, 1282, 463, 372)
+
+[node name="close" type="Node2D" parent="."]
+position = Vector2(47, 66)
+scale = Vector2(0.5, 0.5)
+
+[node name="c" type="Sprite2D" parent="close"]
+position = Vector2(78, 38)
+texture = ExtResource("2_yhwqf")
+region_enabled = true
+region_rect = Rect2(24, 159, 331, 424)
+
+[node name="o2" type="Sprite2D" parent="close"]
+texture = ExtResource("3_1xhko")
+region_enabled = true
+region_rect = Rect2(1014, 1748, 463, 372)
+
+[node name="cost" type="Label" parent="."]
+offset_left = -6.0
+offset_top = 63.0
+offset_right = 107.0
+offset_bottom = 111.0
+text = "JP${x}"

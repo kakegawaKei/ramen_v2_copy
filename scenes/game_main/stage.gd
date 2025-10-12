@@ -108,11 +108,14 @@ func add_fever_lv(delta:int):
 	EventBus.stage_score_updated.emit(self, "fever_lv", delta)
 	
 	if is_fever() and not prev_fv:	
-		start_fever()
+		await start_fever()
+		
 func start_fever():
+	await GameState.get_tree().create_timer(GameSetting.aBeat*1).timeout
 	for cd in customer_data_queue:
 		cd.colors = GameSetting.topping_colors.duplicate()
 	EventBus.start_fever.emit()
+	await GameState.get_tree().create_timer(GameSetting.aBeat*4).timeout
 	
 func is_fever():
 	#return true

@@ -1,7 +1,11 @@
 extends Node
 
 var topping_colors:Array[String] = ["newness", "volume", "taste"]
-const aBeat = 60.0/128.0
+var _aBeat = 60.0/128.0
+var beat_mult = 1.0
+var aBeat:
+	get():
+		return _aBeat / beat_mult
 
 var wilid_card_effect_ids = ["ef_wild"]
 

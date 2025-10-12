@@ -28,8 +28,14 @@ func _ready():
 	base_score = 0
 	score = 0
 	mult = 100
-	
+	EventBus.connect("ramen_incoming", _on_ramen_incoming)
+	EventBus.connect("ramen_exit", _on_ramen_exit)
+	visible = false
 
+func _on_ramen_incoming():
+	visible = true
+func _on_ramen_exit():
+	visible = false
 func _on_kitchen__update_ramen(ramen:Ramen):
 	print_debug("_on_kitchen__update_ramen")
 	draw_score(ramen)
@@ -83,7 +89,7 @@ func _on_customer_incoming(cd):
 	score = 0
 	mult = 100
 	
-	$ColorIcon.colors = []
+	$ColorIcon.colors = cd.colors
 	$ToppingLimit.text = ""
 	for e in effect_icons:
 		_remove_effect(e)

@@ -1,25 +1,44 @@
-[gd_scene load_steps=4 format=3 uid="uid://d3yp7shh38h3"]
+[gd_scene load_steps=5 format=3 uid="uid://d3yp7shh38h3"]
 
 [ext_resource type="Script" uid="uid://blwlcr8rq103b" path="res://scenes/kitchen/ramen_indicator.gd" id="1_n4vd5"]
-[ext_resource type="Texture2D" uid="uid://tvit3hui2s3" path="res://assets/my_assets/images/kitchen/ramen_indicator.png" id="2_6vbuh"]
+[ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="2_6vbuh"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="3_2xnly"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="3_gwdar"]
 
 [node name="RamenIndicator" type="Node2D"]
 script = ExtResource("1_n4vd5")
 
 [node name="sprite" type="Sprite2D" parent="."]
-position = Vector2(59, 5)
+position = Vector2(22, -11)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_6vbuh")
 region_enabled = true
-region_rect = Rect2(0, 313, 1024, 711)
+region_rect = Rect2(148, 371, 857, 623)
+
+[node name="desc_color" type="Label" parent="."]
+offset_left = -165.0
+offset_top = -139.0
+offset_right = -5.0
+offset_bottom = -91.0
+theme = ExtResource("3_2xnly")
+text = "トッピングできる属性"
+horizontal_alignment = 2
 
 [node name="ColorIcon" parent="." instance=ExtResource("3_gwdar")]
-position = Vector2(-91, -90)
-scale = Vector2(0.45, 0.45)
+position = Vector2(-132, -79)
+scale = Vector2(0.35, 0.35)
+
+[node name="desc_efs" type="Label" parent="."]
+offset_left = -163.0
+offset_top = 57.0
+offset_right = -67.0
+offset_bottom = 105.0
+theme = ExtResource("3_2xnly")
+text = "発動中の効果"
+horizontal_alignment = 1
 
 [node name="efs" type="Node2D" parent="."]
-position = Vector2(-99, -18)
+position = Vector2(-152, 81)
 scale = Vector2(0.4, 0.4)
 
 [node name="ToppingLimit" type="Label" parent="."]
@@ -30,28 +49,37 @@ offset_right = -87.0
 offset_bottom = 6.0
 
 [node name="Score" type="Node2D" parent="."]
-position = Vector2(-118, 5)
+position = Vector2(-118, -36)
+
+[node name="desc_total_score" type="Label" parent="Score"]
+offset_left = 77.0
+offset_top = -72.0
+offset_right = 157.0
+offset_bottom = -24.0
+theme = ExtResource("3_2xnly")
+text = "スコア"
+horizontal_alignment = 1
 
 [node name="s" type="Label" parent="Score"]
-offset_left = 77.0
-offset_top = -121.0
-offset_right = 151.0
-offset_bottom = -73.0
-scale = Vector2(2.8, 2.8)
+offset_left = 81.0
+offset_top = -85.0
+offset_right = 155.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 96
 text = "1"
 
 [node name="eq" type="Label" parent="Score"]
 offset_left = -5.0
-offset_top = 46.0
+offset_top = 36.0
 offset_right = 69.0
-offset_bottom = 94.0
+offset_bottom = 84.0
 text = "="
 
 [node name="x" type="Label" parent="Score"]
-offset_left = 121.0
-offset_top = 46.0
-offset_right = 195.0
-offset_bottom = 94.0
+offset_left = 123.0
+offset_top = 42.0
+offset_right = 197.0
+offset_bottom = 90.0
 text = "x"
 
 [node name="b" type="Label" parent="Score"]
@@ -62,10 +90,28 @@ offset_bottom = 94.0
 text = "100"
 horizontal_alignment = 2
 
+[node name="desc_base_score" type="Label" parent="Score"]
+offset_left = 45.0
+offset_top = 33.0
+offset_right = 125.0
+offset_bottom = 81.0
+theme = ExtResource("3_2xnly")
+text = "基礎スコア"
+horizontal_alignment = 2
+
+[node name="desc_mult" type="Label" parent="Score"]
+offset_left = 148.0
+offset_top = 32.0
+offset_right = 244.0
+offset_bottom = 80.0
+theme = ExtResource("3_2xnly")
+text = "ラーメン倍率"
+horizontal_alignment = 2
+
 [node name="m" type="Label" parent="Score"]
-offset_left = 146.0
-offset_top = 46.0
-offset_right = 220.0
-offset_bottom = 94.0
-text = "100"
+offset_left = 151.0
+offset_top = 45.0
+offset_right = 245.0
+offset_bottom = 93.0
+text = "100%"
 horizontal_alignment = 2

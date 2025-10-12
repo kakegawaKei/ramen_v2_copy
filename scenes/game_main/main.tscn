@@ -12,22 +12,20 @@
 [ext_resource type="PackedScene" uid="uid://njimv2kroylq" path="res://scenes/kitchen/card_trash_area.tscn" id="7_aqb56"]
 [ext_resource type="Texture2D" uid="uid://cih3rad4kfia" path="res://assets/my_assets/images/kitchen/negi_machine_1.png" id="7_e2joy"]
 [ext_resource type="PackedScene" uid="uid://dub3qgu05cwmc" path="res://scenes/kitchen/boiler.tscn" id="7_fsjup"]
-[ext_resource type="Script" uid="uid://dvs7w6i17l22r" path="res://scenes/game_main/cooking_start_button.gd" id="8_nfo7t"]
 [ext_resource type="PackedScene" uid="uid://clg61mrqe1ysf" path="res://scenes/game_main/score_indicator.tscn" id="9_1oqiu"]
 [ext_resource type="PackedScene" uid="uid://0blw0tihiwug" path="res://scenes/card/play_area.tscn" id="9_aqb56"]
 [ext_resource type="PackedScene" uid="uid://dnjloqcwyykf6" path="res://scenes/ui/s_ystem_message_window.tscn" id="11_td470"]
 [ext_resource type="Script" uid="uid://4wh8b72qdtq1" path="res://scenes/skill/skill_manager.gd" id="13_hxul6"]
-[ext_resource type="Script" uid="uid://c618wddaem6r3" path="res://scenes/ui/fever_indicator.gd" id="13_mbify"]
+[ext_resource type="Script" uid="uid://f6fsueo3ycrb" path="res://scenes/game_main/flying_manager.gd" id="19_bcbbo"]
 [ext_resource type="PackedScene" uid="uid://bns7ibsrenv5a" path="res://scenes/ui/stage_indicator.tscn" id="19_qa5wj"]
+[ext_resource type="PackedScene" uid="uid://d1fl6re8loia3" path="res://scenes/kitchen/RedoButton.tscn" id="20_bcbbo"]
+[ext_resource type="PackedScene" uid="uid://c6iqy0yel40ea" path="res://scenes/kitchen/RamenFinishingButton.tscn" id="21_utgax"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
 size = Vector2(315, 241)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
 size = Vector2(1633, 311.625)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nfo7t"]
-size = Vector2(106, 111.5)
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_n7h7b")
@@ -77,7 +75,7 @@ texture = ExtResource("7_e2joy")
 script = ExtResource("4_ap21y")
 
 [node name="CardTrashArea" parent="kitchen" instance=ExtResource("7_aqb56")]
-position = Vector2(1737, 847)
+position = Vector2(1753, 895)
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
 position = Vector2(1053, 591)
@@ -101,39 +99,6 @@ shape = SubResource("RectangleShape2D_bm8ic")
 [node name="Deck" type="Node2D" parent="kitchen"]
 position = Vector2(1762, 622)
 
-[node name="CookingStartButton" type="Area2D" parent="."]
-position = Vector2(1366, 457)
-script = ExtResource("8_nfo7t")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CookingStartButton"]
-position = Vector2(0, 165)
-shape = SubResource("RectangleShape2D_nfo7t")
-
-[node name="ColorRect" type="ColorRect" parent="CookingStartButton"]
-offset_left = -47.0
-offset_top = 118.0
-offset_right = -7.0
-offset_bottom = 158.0
-scale = Vector2(2.4375, 2.2)
-mouse_filter = 2
-
-[node name="CookingStartButton2" type="Area2D" parent="."]
-position = Vector2(795, 570)
-script = ExtResource("8_nfo7t")
-go_to_scoreing = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CookingStartButton2"]
-position = Vector2(0, 165)
-shape = SubResource("RectangleShape2D_nfo7t")
-
-[node name="ColorRect" type="ColorRect" parent="CookingStartButton2"]
-offset_left = -47.0
-offset_top = 118.0
-offset_right = -7.0
-offset_bottom = 158.0
-scale = Vector2(2.4375, 2.2)
-mouse_filter = 2
-
 [node name="ScoreIndicator" parent="." instance=ExtResource("9_1oqiu")]
 visible = false
 position = Vector2(1460, 85)
@@ -147,18 +112,29 @@ offset_top = 455.0
 offset_right = 769.0
 offset_bottom = 455.0
 
-[node name="FeverIndicator" type="Label" parent="."]
-offset_left = 1490.0
-offset_top = 195.0
-offset_right = 1575.0
-offset_bottom = 243.0
-text = "Fever"
-script = ExtResource("13_mbify")
-
 [node name="SkillManager" type="Node2D" parent="."]
 position = Vector2(535, 7)
 script = ExtResource("13_hxul6")
 metadata/_custom_type_script = "uid://4wh8b72qdtq1"
 
+[node name="FlyingManager" type="Node2D" parent="."]
+position = Vector2(-2, 2)
+script = ExtResource("19_bcbbo")
+
+[node name="cash" type="Node2D" parent="FlyingManager"]
+position = Vector2(1263, 306)
+
+[node name="customer" type="Node2D" parent="FlyingManager"]
+position = Vector2(544, 195)
+
+[node name="review" type="Node2D" parent="FlyingManager"]
+position = Vector2(1263, 634)
+
 [node name="stage_indicator" parent="." instance=ExtResource("19_qa5wj")]
-position = Vector2(1265, 259)
+position = Vector2(1296, 180)
+
+[node name="RamenFinishingButton" parent="." instance=ExtResource("21_utgax")]
+position = Vector2(1135, 228)
+
+[node name="RamenFinishingButton2" parent="." instance=ExtResource("20_bcbbo")]
+position = Vector2(914, 225)

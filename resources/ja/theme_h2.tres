@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://cc6s2ucpvtp5e"]
+
+[ext_resource type="FontFile" uid="uid://bpdyh545w5lxy" path="res://fonts/Mplus1-Black.otf" id="1_lw0b6"]
+
+[resource]
+default_font = ExtResource("1_lw0b6")
+default_font_size = 42

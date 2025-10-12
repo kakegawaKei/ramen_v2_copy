@@ -54,12 +54,15 @@ func release_dragging_card():
 		elif dragging_card.destination:			
 			var c = dragging_card
 			dragging_card = null		
-			put_draggable_on(c, c.destination)
-		
+			put_draggable_on(c, c.destination)	
+	EventBus.pointer_release_item.emit(dragging_card)
+	
 func hold_dragging_card(card):
 	dragging_card = card
 	drag_offset = card.global_position - card.get_global_mouse_position()
 	dragging_card.origin = card.global_position
+	
+	EventBus.pointer_hold_item.emit(card)
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if dragging_card and event is InputEventMouseMotion:

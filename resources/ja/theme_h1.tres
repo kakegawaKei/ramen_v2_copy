@@ -1,0 +1,8 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://b2jlk4m2bdv8q"]
+
+[ext_resource type="FontFile" uid="uid://bpdyh545w5lxy" path="res://fonts/Mplus1-Black.otf" id="1_0sngu"]
+
+[resource]
+default_font = ExtResource("1_0sngu")
+default_font_size = 60
+Label/fonts/font = ExtResource("1_0sngu")

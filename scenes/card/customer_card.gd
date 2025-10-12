@@ -12,5 +12,6 @@ func set_data(data:CustomerData):
 	
 
 	$ColorIcon.colors = data.colors
-	$Label.text = str(data.target_score)
+	$score/Label.text = str(data.target_score)
+	$tip.text = $tip.text.replace("{val}",str(data.tip))
 				

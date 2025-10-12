@@ -1,38 +1,67 @@
-[gd_scene load_steps=3 format=3 uid="uid://bns7ibsrenv5a"]
+[gd_scene load_steps=5 format=3 uid="uid://bns7ibsrenv5a"]
 
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="1_3n5fu"]
 [ext_resource type="Script" uid="uid://bb0nbe136g1cg" path="res://scenes/ui/stage_indicator.gd" id="1_ps4ed"]
+[ext_resource type="Theme" uid="uid://b2jlk4m2bdv8q" path="res://resources/ja/theme_h1.tres" id="2_mh326"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_7aije"]
 
 [node name="stage_indicator" type="Node2D"]
 script = ExtResource("1_ps4ed")
 
-[node name="cash" type="Sprite2D" parent="."]
+[node name="cash" type="Node2D" parent="."]
 position = Vector2(227, 73)
+
+[node name="cash" type="Sprite2D" parent="cash"]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_3n5fu")
 region_enabled = true
 region_rect = Rect2(1114, 44, 904, 288)
 
+[node name="Label2" type="Label" parent="cash"]
+offset_left = -214.0
+offset_top = -82.0
+offset_right = -34.0
+offset_bottom = 35.0
+theme = ExtResource("2_mh326")
+text = "所持金"
+
 [node name="b" type="BoxContainer" parent="cash"]
-custom_minimum_size = Vector2(500, 70)
-offset_left = -90.0
-offset_top = -18.0
-offset_right = 410.0
-offset_bottom = 99.0
-alignment = 2
+custom_minimum_size = Vector2(250, 70)
+offset_left = -204.0
+offset_top = -31.0
+offset_right = 46.0
+offset_bottom = 86.0
 
 [node name="Label" type="Label" parent="cash/b"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 80
+theme = ExtResource("4_7aije")
 text = "JP$"
 
 [node name="val" type="Label" parent="cash/b"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 80
+theme = ExtResource("4_7aije")
 text = "0"
 horizontal_alignment = 2
 
-[node name="forcast" type="Sprite2D" parent="."]
+[node name="day" type="Label" parent="cash"]
+offset_left = 38.0
+offset_top = -5.0
+offset_right = 318.0
+offset_bottom = 112.0
+theme_override_font_sizes/font_size = 40
+text = "Day{x}"
+
+[node name="day2" type="Label" parent="cash"]
+offset_left = 147.0
+offset_top = 25.0
+offset_right = 251.0
+offset_bottom = 142.0
+theme_override_font_sizes/font_size = 24
+text = "/{x}"
+
+[node name="forcast" type="Node2D" parent="."]
+
+[node name="forcast" type="Sprite2D" parent="forcast"]
 position = Vector2(227, 245)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_3n5fu")
@@ -40,7 +69,8 @@ region_enabled = true
 region_rect = Rect2(1114, 386, 895, 390)
 
 [node name="start" type="Node2D" parent="forcast"]
-position = Vector2(-358, 2)
+position = Vector2(48, 265)
+scale = Vector2(0.5, 0.5)
 
 [node name="review" type="Node2D" parent="."]
 position = Vector2(0, 338)

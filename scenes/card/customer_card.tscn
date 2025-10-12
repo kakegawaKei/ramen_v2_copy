@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://clu0j2x13oye3"]
 
-[ext_resource type="Texture2D" uid="uid://tvit3hui2s3" path="res://assets/my_assets/images/kitchen/ramen_indicator.png" id="2_3o4jt"]
+[ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="2_3o4jt"]
 [ext_resource type="Script" uid="uid://b1u5to0fp1spr" path="res://scenes/card/customer_card.gd" id="2_gao31"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="4_3o4jt"]
 
@@ -13,27 +13,52 @@ collision_mask = 0
 script = ExtResource("2_gao31")
 
 [node name="RamenIndicator" type="Sprite2D" parent="."]
-position = Vector2(220, 63)
+position = Vector2(134, 50)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_3o4jt")
 region_enabled = true
-region_rect = Rect2(0, 0, 1024, 319)
+region_rect = Rect2(40, 27, 819, 298)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
 position = Vector2(141.875, 65.5)
 shape = SubResource("RectangleShape2D_06ud1")
 
-[node name="Label" type="Label" parent="."]
-offset_left = 100.0
-offset_top = 3.0
-offset_right = 142.0
-offset_bottom = 51.0
-scale = Vector2(2.30683, 2.30683)
-theme_override_colors/font_color = Color(0.917647, 0.623529, 0.235294, 1)
-text = "10"
+[node name="Label2" type="Label" parent="."]
+offset_left = 88.0
+offset_top = 17.0
+offset_right = 238.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 20
+text = "目標スコア"
+horizontal_alignment = 1
+
+[node name="score" type="BoxContainer" parent="."]
+custom_minimum_size = Vector2(150, 0)
+offset_left = 88.0
+offset_top = 18.0
+offset_right = 238.0
+offset_bottom = 123.0
+alignment = 1
+vertical = true
+
+[node name="Label" type="Label" parent="score"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 64
+text = "100"
+horizontal_alignment = 1
+
+[node name="tip" type="Label" parent="."]
+offset_left = 246.0
+offset_top = 54.0
+offset_right = 396.0
+offset_bottom = 117.0
+theme_override_constants/paragraph_spacing = -10
+theme_override_font_sizes/font_size = 20
+text = "TIP:
+ J${val}"
 
 [node name="ColorIcon" parent="." instance=ExtResource("4_3o4jt")]
-visible = false
-position = Vector2(55, 51)
-scale = Vector2(0.5, 0.5)
+position = Vector2(49, 72)
+scale = Vector2(0.35, 0.35)

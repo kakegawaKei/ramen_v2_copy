@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6d5gvai2by6t"]
+
+[ext_resource type="Script" uid="uid://pb0ysho1v0tr" path="res://scenes/ramen/topping_hardpoint.gd" id="1_4u2yd"]
+[ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="1_a8q8q"]
+
+[node name="topping_hardpoint" type="Node2D"]
+script = ExtResource("1_4u2yd")
+
+[node name="ind" type="Sprite2D" parent="."]
+position = Vector2(1, -1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_a8q8q")
+region_enabled = true
+region_rect = Rect2(1706, 1521, 112, 100)
+
+[node name="toppingSprite" type="Sprite2D" parent="."]
+position = Vector2(1, -1)
+scale = Vector2(0.5, 0.5)

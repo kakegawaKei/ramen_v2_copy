@@ -8,26 +8,26 @@
 script = ExtResource("1_x6mxd")
 
 [node name="ColorIcon" parent="." instance=ExtResource("1_3b8ym")]
-position = Vector2(43, 53)
-scale = Vector2(0.7, 0.7)
+position = Vector2(0.0500031, 0.675003)
+scale = Vector2(0.35, 0.35)
 
 [node name="Sprite2D3" type="Sprite2D" parent="."]
-position = Vector2(44, 150)
-scale = Vector2(0.5, 0.5)
+position = Vector2(0, 51)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_x6mxd")
 region_enabled = true
 region_rect = Rect2(1773, 1317, 159, 111)
 
 [node name="crown" type="Sprite2D" parent="."]
-position = Vector2(44, -55)
-scale = Vector2(0.7, 0.7)
+position = Vector2(-1.90735e-06, -56)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_x6mxd")
 region_enabled = true
 region_rect = Rect2(1576, 1291, 137, 110)
 
 [node name="nazo" type="Sprite2D" parent="."]
-position = Vector2(40, 52)
-scale = Vector2(0.7, 0.7)
+position = Vector2(-2.95, -0.324997)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_x6mxd")
 region_enabled = true
 region_rect = Rect2(2038, 1719, 166, 181)

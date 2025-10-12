@@ -27,13 +27,13 @@ z_index = -1
 position = Vector2(50.5, -40)
 
 [node name="1" type="Sprite2D" parent="a"]
-visible = false
 position = Vector2(84, 56)
 texture = ExtResource("1_5dbml")
 region_enabled = true
 region_rect = Rect2(687, 1994, 727, 808)
 
 [node name="2" type="Sprite2D" parent="a"]
+visible = false
 position = Vector2(109, 83)
 texture = ExtResource("1_5dbml")
 region_enabled = true
@@ -81,7 +81,7 @@ region_rect = Rect2(165, 1330, 633, 350)
 position = Vector2(50.5, -40)
 
 [node name="1" type="Sprite2D" parent="Larm"]
-position = Vector2(259.5, 464)
+position = Vector2(247.5, 430)
 texture = ExtResource("1_5dbml")
 region_enabled = true
 region_rect = Rect2(1024, 279, 472, 514)

@@ -13,6 +13,11 @@ var stocked_effects:Array[ToppingEffect] = []
 func _ready():
 	type = CardPlace.Type.SELECTED
 	
+	EventBus.pointer_hold_item.connect(_on_pointer_hold_item)
+	EventBus.pointer_release_item.connect(_on_pointer_release_item)
+	EventBus.find_draggable_destination.connect(_on_find_draggable_destination)
+	EventBus.remove_draggable_destination.connect(_on_remove_draggable_destination)
+	
 	
 func set_ramen(r:Ramen):
 	ramen = r
@@ -167,3 +172,33 @@ func is_playable(card:ToppingCard):
 	
 func num_playable_topping():
 	return ramen.topping_limit - get_toppings().size()
+
+# player action guidance
+
+func _on_pointer_hold_item(item):
+	if is_instance_of(item,ToppingCard): 
+		img_activate()
+	
+func _on_pointer_release_item(item):
+	img_deactivate()
+
+
+func _on_find_draggable_destination(area, draggable):
+	if area == self:
+		img_focus()
+func _on_remove_draggable_destination(area, draggable):
+	img_unfocus()
+
+func img_activate():
+	$guide.visible = true
+	$guide2.visible = false
+	
+func img_deactivate():
+	$guide.visible = false
+	$guide2.visible = false
+	
+func img_focus():
+	$guide2.visible = true
+	
+func img_unfocus():
+	$guide2.visible = false

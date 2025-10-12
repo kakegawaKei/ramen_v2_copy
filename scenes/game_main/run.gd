@@ -5,6 +5,7 @@ var cash = 30
 var pack_list:Array[ToppingPack] = []
 var skill_id_list = {}
 var stage_idx = 1
+var last_stage_idx = 9
 
 func add_cash(v):
 	cash += v

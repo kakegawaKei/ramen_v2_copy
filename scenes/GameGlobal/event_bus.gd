@@ -76,6 +76,7 @@ signal cash_update(delta)
 
 signal stage_start()
 signal customer_incoming(cd:CustomerData)
+signal customer_approaching(cd:CustomerData)
 signal customer_exit(cd:CustomerData)
 
 signal try_to_buy(selling_item)
@@ -89,3 +90,11 @@ signal skill_removed(skill_id)
 signal skill_updated(skill_id)
 
 signal start_fever()
+
+signal fly_to(sprite:Node2D, destination:String, duration:float)
+
+signal ramen_incoming()
+signal ramen_exit()
+
+signal pointer_hold_item(item)
+signal pointer_release_item(item)

@@ -20,7 +20,7 @@ func _ready():
 	EventBus.stage_score_updated.connect(_on_stage_score_updated)
 	EventBus.cash_update.connect(_on_cash_update)
 #
-	EventBus.customer_incoming.connect(_on_customer_incoming)
+	EventBus.customer_approaching.connect(_on_customer_incoming)
 
 func _on_stage_score_updated(stage:Stage, key:String, delta):
 	if key != "fever_lv":
@@ -47,6 +47,7 @@ func loop_fever_cat():
 		$review/neko1.visible = false
 		await get_tree().create_timer(GameSetting.aBeat).timeout
 	
+var cfi = preload("res://scenes/ui/customer_forcast_indiator.tscn")
 func initialize():
 	for w in [cash,forcast,review]:
 		await get_tree().create_timer(GameSetting.aBeat/2).timeout
@@ -58,24 +59,24 @@ func initialize():
 	
 	
 	await get_tree().create_timer(GameSetting.aBeat/2).timeout
-	_on_cash_update(0)
+	indicated_cash = GameState.run.cash
 	_on_stage_score_updated(null,"fever_lv",0)
 	
-	_on_customer_incoming(null)
+	$cash/day.text = $cash/day.text.replace("{x}", str(GameState.run.stage_idx))
+	$cash/day2.text = $cash/day2.text.replace("{x}", str(GameState.run.last_stage_idx))
+	for c in GameState.stage.customer_data_queue:
+		var ind = cfi.instantiate()
+		$forcast.add_child(ind)
+		ind.set_data(c)
+		cfi_array.append(ind)
+	_align_cfi(true)
+	if cfi_array.size()>= 1:
+		cfi_array[0].show_color()
 	
 	#
 	
-var ci_init = false
-var cfi = preload("res://scenes/ui/customer_forcast_indiator.tscn")
+	#
 func _on_customer_incoming(cd):
-	if not ci_init:
-		ci_init = true
-		for c in GameState.stage.customer_data_queue:
-			var ind = cfi.instantiate()
-			$forcast.add_child(ind)
-			ind.set_data(c)
-			cfi_array.append(ind)
-		_align_cfi(true)
 			
 	var remove_target
 	for cfi in cfi_array:
@@ -84,8 +85,17 @@ func _on_customer_incoming(cd):
 			break
 			
 	if remove_target:
+		for i in range(3):
+			remove_target.modulate.a = 0
+			var tween = create_tween()
+			tween.tween_property(remove_target, "modulate:a", 1, GameSetting.aBeat)	
+			await tween.finished
+			
 		cfi_array.erase(remove_target)
-		remove_target.queue_free()
+		
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		EventBus.fly_to.emit(remove_target,"customer", GameSetting.aBeat*2)
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	await _align_cfi()
 	
 	if cfi_array.size()>= 1:

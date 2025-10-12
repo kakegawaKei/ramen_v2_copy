@@ -33,11 +33,18 @@ var score_mult_showing:
 			m += score_mults[sm]
 		return m
 
+var hardpoints = []
+
 func _ready():
 	call_deferred("initialize")
 	$AddedScore.add_theme_color_override("font_color", GameSetting.colors["normal"])
-	
+	hardpoints = [$topping_hardpoint1,$topping_hardpoint2,$topping_hardpoint3,$topping_hardpoint4,$topping_hardpoint5,$topping_hardpoint6]
 	#draw_score()
+	
+	var i = 0
+	for hp in hardpoints:
+		hp.activate( i < topping_limit)
+		i+=1
 	
 func initialize():
 	EventBus.kitchen__update_ramen.emit(self)
@@ -74,8 +81,7 @@ func apply_topping(topping:ToppingCard):
 		return
 	add_child(topping)
 	toppings.append(topping)
-	
-	_add_topping_sprite(topping)
+	hardpoints[toppings.size()-1].add(topping)
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 	$AddedScore.visible = true
@@ -95,12 +101,11 @@ func add_topping_limit(d):
 	_topping_limit += d
 	EventBus.kitchen__update_ramen.emit(self)
 	print_debug("_topping_limit ",_topping_limit)
+	var i = 0
+	for hp in hardpoints:
+		hp.activate( i < topping_limit)
+		i+=1
 	
-func _add_topping_sprite(topping:ToppingCard):
-	var idx = toppings.size()
-	var sprite = find_child("toppingSprite"+str(idx))
-	sprite.texture = topping.data.texture
-	sprite.visible=true
 	#
 #func get_last_color():
 	#if toppings.size() == 0:

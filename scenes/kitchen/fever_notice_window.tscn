@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://ba8sjukx24v1a"]
+
+[ext_resource type="Script" uid="uid://cpjboeqd0nw5p" path="res://scenes/kitchen/fever_notice_window.gd" id="1_cbgu7"]
+[ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="2_mputx"]
+[ext_resource type="Theme" uid="uid://bqsklbvdd1aa4" path="res://resources/ja/main_theme.tres" id="3_bgsor"]
+[ext_resource type="FontFile" uid="uid://bpdyh545w5lxy" path="res://fonts/Mplus1-Black.otf" id="4_1fg1b"]
+
+[node name="fever_notice_window" type="Node2D"]
+visible = false
+script = ExtResource("1_cbgu7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(611, 394)
+texture = ExtResource("2_mputx")
+region_enabled = true
+region_rect = Rect2(20, 23, 1172, 741)
+
+[node name="neko1" type="Sprite2D" parent="."]
+position = Vector2(608, 466)
+texture = ExtResource("2_mputx")
+region_enabled = true
+region_rect = Rect2(1224, 439, 548, 323)
+
+[node name="neko2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(611, 394)
+texture = ExtResource("2_mputx")
+region_enabled = true
+region_rect = Rect2(1797, 439, 557, 323)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(500, 150)
+offset_left = 390.0
+offset_top = 146.0
+offset_right = 890.0
+offset_bottom = 296.0
+theme = ExtResource("3_bgsor")
+theme_override_fonts/normal_font = ExtResource("4_1fg1b")
+theme_override_font_sizes/normal_font_size = 96
+text = "信頼獲得"
