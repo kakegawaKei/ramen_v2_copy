@@ -138,6 +138,7 @@ position = Vector2(603, 400.5)
 shape = SubResource("RectangleShape2D_tx6ed")
 
 [node name="next" type="Label" parent="."]
+visible = false
 offset_left = 1009.0
 offset_top = 685.0
 offset_right = 1242.0

@@ -51,3 +51,18 @@ func anime_activate():
 	scale = s
 	#await get_tree().create_timer(GameSetting.effect_duration/2).timeout
 	return
+
+var _saved_layer = collision_layer
+func onoff(flag):
+	#print_debug(flag)
+	# 一時的に物理ヒットさせない
+	
+	if flag:
+		collision_layer = _saved_layer
+	else:
+		collision_layer = 0
+	#for effect in effects:
+		#effect.onnoff(flag)
+	for ef in [$ef1,$ef2]:
+		if ef:
+			ef.onoff(flag)

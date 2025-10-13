@@ -18,6 +18,7 @@ var mode:
 var _mode = Mode.NONE
 
 static var pack_view = preload("res://scenes/ui/pack_view.tscn")
+var saved_layer
 
 static func create():
 	return pack_view.instantiate()
@@ -36,23 +37,29 @@ func set_pack(p:ToppingPack):
 func _ready():
 	super._ready()
 	
-	cp = $CardPlace as CardPlace
+	cp = $overlayGuidance/CardPlace as CardPlace
 	#mouse_entered.connect(_on_mouse_enterd)
 	#mouse_exited.connect(_on_mouse_exited)
 	cp.visible = false
 	
 	$overlayGuidance/CollisionShape2D.shape = $CollisionShape2D.shape.duplicate()
-	$overlayGuidance/CollisionShape2D.shape.size.x = 5 
+	$overlayGuidance/CollisionShape2D.shape.size.x = 5
+	$overlayGuidance/CollisionShape2D.shape.size.y = GameSetting.card_height
 	cs_size_origin = $overlayGuidance/CollisionShape2D.shape.size
 	cs_position_origin = $overlayGuidance/CollisionShape2D.position
+	
+	saved_layer = $overlayGuidance.collision_layer
+	$overlayGuidance.collision_layer = 0
 	
 func overlay_show():
 	#if not InteractionController.check_overlay_activatable(self):
 		#return
+	$overlayGuidance.collision_layer = saved_layer
 	expand(true)
 
 func overlay_hide():
 	#InteractionController.deactivate_overlay(self)
+	$overlayGuidance.collision_layer = 0
 	expand(false)
 
 func selling_price():

@@ -5,6 +5,7 @@ var destination
 var origin
 #var score_bonus = 0
 var lock_for_drag = false
+var oritigal_parent
 
 func _ready():	
 	area_entered.connect(_on_area_entered)
@@ -32,6 +33,8 @@ func get_id():
 	return {}
 
 func back_to_origin():
+	if not get_parent():
+		oritigal_parent.add_child(self)
 	global_position = origin
 
 func leave_current_loccation():
@@ -45,6 +48,7 @@ func on_clicked(event: InputEvent) -> void:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知
 		var local_pos := to_local(event.position)
+		oritigal_parent = get_parent()
 		print_debug("clicked")
 		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 	elif event is InputEventMouseButton and not event.pressed:

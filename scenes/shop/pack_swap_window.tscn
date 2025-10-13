@@ -1,23 +1,37 @@
-[gd_scene load_steps=8 format=3 uid="uid://ck84giaabikl7"]
+[gd_scene load_steps=12 format=3 uid="uid://ck84giaabikl7"]
 
 [ext_resource type="Script" uid="uid://b46ywx4wl6ht5" path="res://scenes/shop/pack_swap_window.gd" id="1_oxv57"]
 [ext_resource type="PackedScene" uid="uid://cv57q1xnq2u5u" path="res://scenes/shop/deck_window.tscn" id="1_tgp6l"]
 [ext_resource type="Script" uid="uid://dhocvcyieef0n" path="res://scenes/shop/drop_area.gd" id="2_c3j7g"]
+[ext_resource type="Script" uid="uid://c6dok1ypt8te3" path="res://scenes/shop/clickblocker.gd" id="2_ca17l"]
 [ext_resource type="Script" uid="uid://44bgsnpaoyxa" path="res://scenes/shop/close_button.gd" id="4_0lw18"]
+[ext_resource type="PackedScene" uid="uid://pgwktoyhmk8e" path="res://scenes/ui/easy_button.tscn" id="4_c88e8"]
+[ext_resource type="Texture2D" uid="uid://uvsq5pqcay8p" path="res://assets/my_assets/images/intermission/intermission_window.png" id="6_7mf8h"]
+[ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="7_87ug7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oxv57"]
 size = Vector2(1627, 915)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgp6l"]
-size = Vector2(486, 274)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c88e8"]
+size = Vector2(1978, 1129.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lw18"]
-size = Vector2(268, 150)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgp6l"]
+size = Vector2(128, 180)
 
 [node name="PackSwapWindow" type="Node2D"]
 script = ExtResource("1_oxv57")
 
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1100, 700)
+offset_left = 288.0
+offset_top = 119.0
+offset_right = 1388.0
+offset_bottom = 159.0
+mouse_filter = 2
+color = Color(0.33, 0.33, 0.33, 1)
+
 [node name="OverlayStopper" type="Area2D" parent="."]
+visible = false
 collision_layer = 128
 collision_mask = 0
 
@@ -26,38 +40,94 @@ visible = false
 position = Vector2(840.5, 483.5)
 shape = SubResource("RectangleShape2D_oxv57")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_left = 29.0
-offset_top = 23.0
-offset_right = 1658.0
-offset_bottom = 937.0
-mouse_filter = 2
-color = Color(0.25, 0.25, 0.25, 0.901961)
+[node name="clickblocker" type="Area2D" parent="."]
+visible = false
+position = Vector2(1192, 754)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("2_ca17l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="clickblocker"]
+position = Vector2(-220, -212.75)
+shape = SubResource("RectangleShape2D_c88e8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(849, 465.5)
+texture = ExtResource("7_87ug7")
+region_enabled = true
+region_rect = Rect2(20, 23, 1172, 741)
 
 [node name="new_pack" type="Node2D" parent="."]
-position = Vector2(81, 45)
+position = Vector2(377, 165)
 
 [node name="DeckWindow" parent="." instance=ExtResource("1_tgp6l")]
 z_index = 1
-position = Vector2(84, 282)
+position = Vector2(339, 334.5)
 
 [node name="DropArea" type="Area2D" parent="."]
 z_index = 1
-position = Vector2(855, 48)
+position = Vector2(977, 130.5)
 collision_layer = 64
 collision_mask = 0
 script = ExtResource("2_c3j7g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DropArea"]
-position = Vector2(233, 127)
+position = Vector2(66.5, 87.6521)
 shape = SubResource("RectangleShape2D_tgp6l")
 
-[node name="close_button" type="Area2D" parent="."]
-position = Vector2(1192, 754)
-collision_layer = 128
-collision_mask = 0
-script = ExtResource("4_0lw18")
+[node name="base" type="Sprite2D" parent="DropArea"]
+position = Vector2(60.5, 128.652)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_7mf8h")
+region_enabled = true
+region_rect = Rect2(683, 888, 214, 197)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="close_button"]
-position = Vector2(124, 65)
-shape = SubResource("RectangleShape2D_0lw18")
+[node name="normal" type="Sprite2D" parent="DropArea"]
+position = Vector2(59, 62)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_7mf8h")
+region_enabled = true
+region_rect = Rect2(663, 783, 247, 84)
+
+[node name="activated" type="Sprite2D" parent="DropArea"]
+visible = false
+position = Vector2(95.5, 62.6521)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_7mf8h")
+region_enabled = true
+region_rect = Rect2(663, 783, 247, 84)
+
+[node name="focused" type="Sprite2D" parent="DropArea"]
+visible = false
+position = Vector2(87.5, 20.6521)
+rotation = 0.514124
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_7mf8h")
+region_enabled = true
+region_rect = Rect2(663, 783, 247, 84)
+
+[node name="EasyButton" parent="." instance=ExtResource("4_c88e8")]
+position = Vector2(1281, 158.5)
+script = ExtResource("4_0lw18")
+lable = "とじる"
+
+[node name="title" type="Label" parent="."]
+offset_left = 331.0
+offset_top = 354.0
+offset_right = 1003.0
+offset_bottom = 471.0
+text = "入替えに削除する入荷チケットを選択↓"
+
+[node name="title3" type="Label" parent="."]
+offset_left = 331.0
+offset_top = 141.0
+offset_right = 1003.0
+offset_bottom = 258.0
+text = "入荷チケット一覧"
+
+[node name="title2" type="Label" parent="."]
+offset_left = 331.0
+offset_top = 121.0
+offset_right = 1003.0
+offset_bottom = 238.0
+text = "追加予定の入荷チケット"

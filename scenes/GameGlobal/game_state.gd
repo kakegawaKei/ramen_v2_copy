@@ -58,7 +58,7 @@ func skill_manager()->SkillManager:
 		State.ON_STAGE:
 			return $/root/Main/SkillManager
 		State.INTERMISSION:
-			return $/root/Intermission/Status/SkillUpdateList
+			return $/root/Intermission/shop_windows/Status/SkillUpdateList
 	return null
 
 func set_state(s:State):

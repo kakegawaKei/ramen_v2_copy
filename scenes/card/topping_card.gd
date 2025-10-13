@@ -194,7 +194,8 @@ func onoff(flag):
 		collision_layer = 0
 	#for effect in effects:
 		#effect.onnoff(flag)
-	
+	for ef in [$ef1,$ef2]:
+		ef.onoff(flag)
 func setup_ar():
 	ar_on = true
 	var x = 1024
