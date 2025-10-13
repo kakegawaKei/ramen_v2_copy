@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://c1r51gco2qk4d"]
+[gd_scene load_steps=6 format=3 uid="uid://c1r51gco2qk4d"]
 
 [ext_resource type="Script" uid="uid://cg2exu4ps05yo" path="res://scenes/skill/skill.gd" id="1_uksre"]
 [ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="2_7vhdr"]
 [ext_resource type="Texture2D" uid="uid://cdl1per2qbp3x" path="res://assets/my_assets/images/ramen/flash.png" id="3_0ckqy"]
+[ext_resource type="PackedScene" uid="uid://bha6awvk1ooca" path="res://scenes/ui/overlay_window.tscn" id="4_0ckqy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhdr"]
 size = Vector2(99, 93)
@@ -35,7 +36,5 @@ offset_bottom = 138.0
 position = Vector2(50.5, 49.5)
 shape = SubResource("RectangleShape2D_7vhdr")
 
-[node name="overlay" type="Label" parent="."]
-offset_right = 40.0
-offset_bottom = 48.0
-scale = Vector2(0.7, 0.7)
+[node name="OverlayWindow" parent="." instance=ExtResource("4_0ckqy")]
+position = Vector2(104, 7)

@@ -1,0 +1,66 @@
+[gd_scene load_steps=5 format=3 uid="uid://cwbj6hce2qnm5"]
+
+[ext_resource type="Script" uid="uid://e5hu1gyrqu25" path="res://scenes/inermission/skill_erase_area.gd" id="1_tlxvn"]
+[ext_resource type="Texture2D" uid="uid://uvsq5pqcay8p" path="res://assets/my_assets/images/intermission/intermission_window.png" id="2_aa788"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="2_b16m1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6po0q"]
+size = Vector2(128, 141)
+
+[node name="SkillEraseArea" type="Area2D"]
+z_index = 1
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("1_tlxvn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(66.5, 72.5)
+shape = SubResource("RectangleShape2D_6po0q")
+
+[node name="fee" type="Label" parent="."]
+offset_left = -106.0
+offset_top = 92.0
+offset_right = -33.0
+offset_bottom = 140.0
+text = "${x}"
+
+[node name="title" type="Label" parent="."]
+offset_left = -130.0
+offset_top = 7.0
+offset_right = 222.0
+offset_bottom = 157.0
+theme = ExtResource("2_b16m1")
+text = "[基本無料]
+サブルーチン
+アンインストーラ"
+
+[node name="base" type="Sprite2D" parent="."]
+position = Vector2(60.5, 92.6521)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_aa788")
+region_enabled = true
+region_rect = Rect2(683, 888, 214, 197)
+
+[node name="normal" type="Sprite2D" parent="."]
+position = Vector2(59, 26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_aa788")
+region_enabled = true
+region_rect = Rect2(663, 783, 247, 84)
+
+[node name="activated" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(95.5, 25.6521)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_aa788")
+region_enabled = true
+region_rect = Rect2(663, 783, 247, 84)
+
+[node name="focused" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(87.5, -16.3479)
+rotation = 0.514124
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_aa788")
+region_enabled = true
+region_rect = Rect2(663, 783, 247, 84)

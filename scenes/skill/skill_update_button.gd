@@ -22,15 +22,17 @@ func on_clicked(event: InputEvent) -> void:
 func set_skill(s:Skill):
 	skill = s
 	fee = GameState.run.get_skill_update_fee(skill.skill_id)
-	$fee.text = "Update" + "\n" + str(fee)
+	$fee.text += str(fee)
 	
 func overlay_show():
-	$overlay.text = skill.get_desc(true)
-	skill.overlay_show()
+	$OverlayWindow.text = skill.get_desc()
+	$OverlayWindow2.text = skill.get_desc(true)
+	$OverlayWindow.visible = true
+	$OverlayWindow2.visible = true
 	
 func overlay_hide():
-	$overlay.text = ""
-	skill.overlay_hide()
+	$OverlayWindow.visible = false
+	$OverlayWindow2.visible = false
 
 func selling_price():
 	return fee

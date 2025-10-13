@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://ciy42s7kryvvi"]
+[gd_scene load_steps=20 format=3 uid="uid://ciy42s7kryvvi"]
 
 [ext_resource type="Script" uid="uid://7nd4gsdhmsrp" path="res://scenes/inermission/intermission.gd" id="1_yqgbp"]
 [ext_resource type="Texture2D" uid="uid://dexgfekv3g8od" path="res://assets/my_assets/images/intermission/intermission_bg.png" id="2_a2c30"]
@@ -8,11 +8,12 @@
 [ext_resource type="Script" uid="uid://c8i3v8qsqebgh" path="res://scenes/skill/skill_update_list.gd" id="4_7rdw0"]
 [ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_t0kuk"]
 [ext_resource type="Script" uid="uid://dte1nlhdxmnry" path="res://scenes/inermission/cashIndicator.gd" id="5_as64t"]
+[ext_resource type="PackedScene" uid="uid://cwbj6hce2qnm5" path="res://scenes/skill/skill_erase_area.tscn" id="6_f2d1m"]
 [ext_resource type="Script" uid="uid://cq42wq2656hos" path="res://scenes/inermission/sl_count.gd" id="6_itvjo"]
 [ext_resource type="Script" uid="uid://c7pfhrjy8imx3" path="res://scenes/inermission/oopen_deck_view.gd" id="7_prrp2"]
 [ext_resource type="Script" uid="uid://cvcdhcp6u3ea0" path="res://scenes/inermission/goto_next_stage.gd" id="9_8kgmk"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="11_8kgmk"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="12_iotwd"]
+[ext_resource type="Theme" uid="uid://dyloe7jfl8rts" path="res://resources/ja/theme_over;ay_content.tres" id="12_f2d1m"]
 [ext_resource type="Texture2D" uid="uid://bfnh4lxa6ixou" path="res://assets/my_assets/images/card/card_window_frame.png" id="13_chnby"]
 [ext_resource type="Texture2D" uid="uid://bg3ok45c5yq1d" path="res://assets/my_assets/images/card/card_window_4.png" id="14_itvjo"]
 
@@ -120,15 +121,15 @@ region_rect = Rect2(41, 1135, 239, 216)
 
 [node name="pack1" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(62, 219)
+position = Vector2(62, 250)
 
 [node name="pack2" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(297, 219)
+position = Vector2(297, 250)
 
 [node name="pack3" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(499, 220)
+position = Vector2(499, 251)
 
 [node name="skill1" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
@@ -142,6 +143,9 @@ position = Vector2(209, 470)
 z_index = 20
 position = Vector2(354, 467)
 
+[node name="SkillEraseArea" parent="shop_windows/shop" instance=ExtResource("6_f2d1m")]
+position = Vector2(700, 496)
+
 [node name="Status" type="Node2D" parent="shop_windows"]
 position = Vector2(88, 793)
 
@@ -154,21 +158,20 @@ region_rect = Rect2(1132, 1428, 2693, 693)
 
 [node name="sub" type="Label" parent="shop_windows/Status"]
 offset_left = 664.0
-offset_top = 4.0
-offset_right = 888.0
-offset_bottom = 52.0
+offset_top = -45.0
+offset_right = 1112.0
+offset_bottom = 3.0
 text = "インストール済みサブルーチン"
 
 [node name="sl_count" type="Label" parent="shop_windows/Status"]
 offset_left = 1121.0
-offset_top = 1.0
+offset_top = -48.0
 offset_right = 1345.0
-offset_bottom = 49.0
 text = "{x}/{y}"
 script = ExtResource("6_itvjo")
 
 [node name="SkillUpdateList" type="Node2D" parent="shop_windows/Status"]
-position = Vector2(693, 67)
+position = Vector2(693, 18)
 script = ExtResource("4_7rdw0")
 
 [node name="cash" type="Label" parent="shop_windows/Status"]
@@ -253,7 +256,7 @@ offset_top = 9.0
 offset_right = 404.25
 offset_bottom = 126.0
 theme = ExtResource("4_t0kuk")
-text = "次の出店場所"
+text = ">次の出店場所へ"
 
 [node name="ColorIcon" parent="shop_windows/next_stage" instance=ExtResource("11_8kgmk")]
 position = Vector2(80.25, 132)
@@ -264,7 +267,7 @@ offset_left = 28.25
 offset_top = 74.0
 offset_right = 140.25
 offset_bottom = 98.0
-theme = ExtResource("12_iotwd")
+theme = ExtResource("12_f2d1m")
 text = "人気のある属性"
 
 [node name="title3" type="Label" parent="shop_windows/next_stage"]
@@ -272,7 +275,7 @@ offset_left = 281.0
 offset_top = 148.0
 offset_right = 405.0
 offset_bottom = 172.0
-theme = ExtResource("12_iotwd")
+theme = ExtResource("12_f2d1m")
 text = ">>clickして出店"
 
 [node name="no_specified_color" type="Label" parent="shop_windows/next_stage"]

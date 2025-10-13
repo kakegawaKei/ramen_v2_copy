@@ -58,7 +58,7 @@ var max_lv:int = 1
 var halt_condition_id
 var halt_m
 
-enum Mode {BUY, ACTION}
+enum Mode {BUY, ACTION,UPDATE}
 var _mode
 var mode:
 	set(m):
@@ -75,9 +75,13 @@ var mode:
 			Mode.BUY:
 				$CountDown.visible = false
 				lock_for_drag = false
+			Mode.UPDATE:
+				$CountDown.visible = false
+				lock_for_drag = false
 	get():
 		return _mode
 		
+var skill_remove_fee = 0
 func _ready():
 	init()
 	super._ready()
@@ -197,18 +201,29 @@ func count_down():
 		
 func overlay_show():
 	
-	$overlay.text = get_desc()
+	$OverlayWindow.text = get_desc()
+	$OverlayWindow.visible=true
 func overlay_hide():
-	$overlay.text = ""
+	$OverlayWindow.visible=false
 	
 func get_desc(one_lv_up = false):
+	var nm_lv = tr(skill_name) + "  Lv "+str(lv) + "/" + str(max_lv)
 	var desc_f =  tr(desc) as String
-	desc_f = desc_f.replace("{lv*x+a}", str(get_lv_x_a(one_lv_up)))
+	if not one_lv_up:
+		desc_f = desc_f.replace("{lv*x+a}", str(get_lv_x_a(one_lv_up)))
+		desc_f = desc_f.replace("{count_donw_steps}", str(_calc_cds(one_lv_up)))
+	else:
+		var p = "[color=red]"
+		var s = "[/color]"
+		desc_f = desc_f.replace("{lv*x+a}", p+str(get_lv_x_a(one_lv_up))+s)
+		desc_f = desc_f.replace("{count_donw_steps}", p+str(_calc_cds(one_lv_up))+s)
+		nm_lv = tr(skill_name) + "  Lv "+p+str(lv+1) +s+ "/" + str(max_lv)
 	desc_f = desc_f.replace("{m}", str(m))
 	desc_f = desc_f.replace("{counter}", str(counter))
 	desc_f = desc_f.replace("{count_donw_steps}", str(_calc_cds(one_lv_up)))
 	desc_f = desc_f.replace("{x}",str(x))
-	return desc_f
+	desc_f = desc_f.replace("{skill_remove_fee}",str(skill_remove_fee))
+	return nm_lv + "\n"+desc_f
 	
 func selling_price():
 	return 70
@@ -227,3 +242,13 @@ func update_count_down_indicator():
 		$CountDown.text = str(count_down_timer)
 	else:
 		$CountDown.text = str(counter)
+
+func on_clicked(event: InputEvent) -> void:
+	super.on_clicked(event)
+	if lock_for_drag:
+		return
+	if event is InputEventMouseButton and event.pressed:
+		overlay_hide()
+		
+	elif event is InputEventMouseButton and not event.pressed:
+		overlay_hide()

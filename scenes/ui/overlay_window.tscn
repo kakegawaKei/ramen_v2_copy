@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://bha6awvk1ooca"]
+
+[ext_resource type="Texture2D" uid="uid://dum170hoclc0p" path="res://assets/my_assets/images/icons/common_window.png" id="1_gq8fj"]
+[ext_resource type="Script" uid="uid://bnbs5prio2e7a" path="res://scenes/ui/overlay_window.gd" id="1_hylyb"]
+[ext_resource type="Theme" uid="uid://dyloe7jfl8rts" path="res://resources/ja/theme_over;ay_content.tres" id="2_hylyb"]
+
+[node name="OverlayWindow" type="Node2D"]
+z_index = 10
+script = ExtResource("1_hylyb")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(340, 180)
+offset_left = 9.0
+offset_top = 3.0
+offset_right = 349.0
+offset_bottom = 183.0
+mouse_filter = 2
+color = Color(0.33, 0.33, 0.33, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(176, 91.25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_gq8fj")
+region_enabled = true
+region_rect = Rect2(40, 46, 740, 405)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(320, 170)
+offset_left = 12.0
+offset_top = 8.25
+offset_right = 312.0
+offset_bottom = 178.25
+mouse_filter = 2
+theme = ExtResource("2_hylyb")
+bbcode_enabled = true
+text = "入荷した具材のスコアを+1する。この値は、返品をせずにラーメンを提供する度に2ずつ大きくなり、返品をしたら0に戻る"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

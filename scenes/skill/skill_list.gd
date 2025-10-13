@@ -2,16 +2,18 @@ extends Node2D
 class_name SkillList
 
 var skills = []
-
+var latest_added_skill_id
 func _ready():
 	EventBus.skill_added.connect(_on_skill_added)
 	EventBus.skill_removed.connect(_on_skill_removed)
 	EventBus.skill_updated.connect(_on_skill_updated)
 	
 func _on_skill_added(skill_id):
-	cleanup()
+	latest_added_skill_id = skill_id
 	cleanup()
 	init()
+	latest_added_skill_id = null
+	
 func _on_skill_removed(skill_id):
 	cleanup()
 	init()

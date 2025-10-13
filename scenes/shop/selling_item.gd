@@ -51,6 +51,7 @@ func on_clicked(event: InputEvent) -> void:
 		oritigal_parent = get_parent()
 		print_debug("clicked")
 		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
+		
 	elif event is InputEventMouseButton and not event.pressed:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知

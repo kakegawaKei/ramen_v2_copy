@@ -19,13 +19,14 @@ func remove_draggable(item:SellingItem):
 	pass 
 	
 func can_put_draggable(item:SellingItem,message = true):
+	if not is_fit_item(item):
+		return false
 	if item is PackView:
 		item = item as PackView
 		if item.selling_price() > GameState.run.cash:
 			if message:
 				print_debug("lack of money")
-			return
-		return item.mode == PackView.Mode.BUY
+			return false
 				
 	if item is Skill:
 		if item.selling_price() > GameState.run.cash:
@@ -36,15 +37,24 @@ func can_put_draggable(item:SellingItem,message = true):
 			if message:
 				print_debug("cant buy")
 			return false
+	return true
+	
+func is_fit_item(item):
+	if item is PackView:
+		return item.mode == PackView.Mode.BUY
+	if item is Skill:
+		item = item as Skill
 		return item.mode == Skill.Mode.BUY
-
+		
+	return false
+	
 func buy_item():
 	pass
 
 # User guidance
 func _on_pointer_hold_item(item):
 	if is_instance_of(item,SellingItem): 
-		if(can_put_draggable(item,false)):
+		if(is_fit_item(item)):
 			img_activate()
 	
 func _on_pointer_release_item(item):

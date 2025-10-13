@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dto6xxec025hm"]
+
+[node name="LvMAX" type="Label"]
+custom_minimum_size = Vector2(124, 48)
+offset_left = -11.0
+offset_top = 43.0
+offset_right = 113.0
+offset_bottom = 160.0
+theme_override_font_sizes/font_size = 22
+text = "LvMAX"
+horizontal_alignment = 1
