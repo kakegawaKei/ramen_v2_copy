@@ -45,12 +45,19 @@ func create_img():
 	add_child(chara)
 
 func show_ramen():
+	show_idle_for_eat()
+
+func show_idle_for_eat():
 	if $chara/ramen:
 		$chara/ramen.visible = true
 	if $chara/ramen_tmp:
 		$chara/ramen_tmp.visible = true
+	show_element("Larm","1")
+	show_element("Rarm","1")
+	
 	
 func eat():
+	
 	if $chara/ramen_tmp:
 		$chara/ramen_tmp.visible = false
 	show_element("Larm","2")
@@ -62,6 +69,8 @@ func eat():
 		show_element("Rarm","2")
 		$chara/mouth.visible = false
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	show_idle_for_eat()
+	
 	
 func show_element(x1,x2):
 	var tgt = $chara.find_child(x1).find_child(x2)

@@ -77,6 +77,8 @@ region_rect = Rect2(344, 1908, 1092, 1090)
 [node name="Rarm" type="Node2D" parent="."]
 position = Vector2(135, -595)
 
+[node name="1" type="Node2D" parent="Rarm"]
+
 [node name="2" type="Sprite2D" parent="Rarm"]
 visible = false
 position = Vector2(-466, 211)

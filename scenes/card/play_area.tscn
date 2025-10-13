@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://0blw0tihiwug"]
+[gd_scene load_steps=5 format=3 uid="uid://0blw0tihiwug"]
 
 [ext_resource type="Script" uid="uid://ciwq5t3hrm4ir" path="res://scenes/card/play_area.gd" id="2_113eh"]
 [ext_resource type="PackedScene" uid="uid://d3yp7shh38h3" path="res://scenes/kitchen/ramen_indicator.tscn" id="2_e1f3k"]
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="3_e1f3k"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_63d8m"]
 
 [node name="PlayArea" type="Area2D"]
 collision_layer = 2
@@ -19,7 +20,7 @@ position = Vector2(-547, -308)
 z_index = 15
 position = Vector2(-399, -24)
 
-[node name="guide" type="Sprite2D" parent="."]
+[node name="focus" type="Sprite2D" parent="."]
 visible = false
 z_index = 10
 position = Vector2(0, -74)
@@ -28,11 +29,22 @@ texture = ExtResource("3_e1f3k")
 region_enabled = true
 region_rect = Rect2(132, 2152, 741, 408)
 
-[node name="guide2" type="Sprite2D" parent="."]
+[node name="guide" type="Node2D" parent="."]
 visible = false
 z_index = 10
 position = Vector2(0, -74)
+
+[node name="guide" type="Sprite2D" parent="guide"]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_e1f3k")
 region_enabled = true
 region_rect = Rect2(132, 2152, 741, 408)
+
+[node name="Label2" type="Label" parent="guide"]
+offset_left = -97.0
+offset_top = -151.0
+offset_right = 83.0
+offset_bottom = -34.0
+theme = ExtResource("4_63d8m")
+text = "のせる"
+horizontal_alignment = 1

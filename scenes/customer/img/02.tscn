@@ -70,22 +70,6 @@ texture = ExtResource("1_5dbml")
 region_enabled = true
 region_rect = Rect2(2734, 1136, 549, 650)
 
-[node name="ramen" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(-254, 475)
-texture = ExtResource("1_5dbml")
-region_enabled = true
-region_rect = Rect2(165, 1330, 633, 350)
-
-[node name="Larm" type="Node2D" parent="."]
-position = Vector2(50.5, -40)
-
-[node name="1" type="Sprite2D" parent="Larm"]
-position = Vector2(247.5, 430)
-texture = ExtResource("1_5dbml")
-region_enabled = true
-region_rect = Rect2(1024, 279, 472, 514)
-
 [node name="Rarm" type="Node2D" parent="."]
 position = Vector2(26.5, 8)
 
@@ -108,3 +92,18 @@ position = Vector2(-268, -80)
 texture = ExtResource("1_5dbml")
 region_enabled = true
 region_rect = Rect2(2947, 261, 350, 550)
+
+[node name="Larm" type="Node2D" parent="."]
+position = Vector2(50.5, -40)
+
+[node name="1" type="Sprite2D" parent="Larm"]
+position = Vector2(247.5, 430)
+texture = ExtResource("1_5dbml")
+region_enabled = true
+region_rect = Rect2(1024, 279, 472, 514)
+
+[node name="ramen" type="Sprite2D" parent="."]
+position = Vector2(-254, 475)
+texture = ExtResource("1_5dbml")
+region_enabled = true
+region_rect = Rect2(165, 1330, 633, 350)

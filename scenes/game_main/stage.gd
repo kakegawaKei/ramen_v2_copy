@@ -11,7 +11,7 @@ var current_customer_idx:
 	get():
 		return num_customer -  customer_data_queue.size() - 1
 var fever_lv = 0
-var fever_lv_th = 3
+var fever_lv_th = 1
 
 var color_weight = {}	
 var hand_limit_bonus = 0
@@ -48,8 +48,8 @@ func init(stage_id, stage_level):
 	if stage_level % 3 == 0:
 		boss_score  = ceili(boss_score * 1.3)
 	first_customer_req_score = ceili(3*pow(mult,stage_level-1))
-	tip = (9 + stage_level) * 2
-	boss_tip = 90  + 10 * stage_level
+	tip = (9 + stage_level) * 3
+	boss_tip = tip * 3
 	#
 	#boss_score = 1
 	#num_customer = 1
@@ -119,7 +119,7 @@ func start_fever():
 	for cd in customer_data_queue:
 		cd.colors = GameSetting.topping_colors.duplicate()
 	EventBus.start_fever.emit()
-	await GameState.get_tree().create_timer(GameSetting.aBeat*4).timeout
+	await GameState.get_tree().create_timer(GameSetting.aBeat*9).timeout
 	
 func is_fever():
 	#return true

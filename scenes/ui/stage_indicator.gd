@@ -19,8 +19,10 @@ func _ready():
 	EventBus.stage_ui_setup.connect(_on_stage_ui_setup)
 	EventBus.stage_score_updated.connect(_on_stage_score_updated)
 	EventBus.cash_update.connect(_on_cash_update)
+	EventBus.cash_update.connect(_on_cash_update)
 #
 	EventBus.customer_approaching.connect(_on_customer_incoming)
+	EventBus.start_fever.connect(_on_start_fever)
 
 func _on_stage_score_updated(stage:Stage, key:String, delta):
 	if key != "fever_lv":
@@ -35,21 +37,6 @@ func _on_stage_score_updated(stage:Stage, key:String, delta):
 			$review.find_child("hart"+str(i)).find_child("off").visible = true
 			$review.find_child("hart"+str(i)).find_child("on").visible = false
 			
-	if GameState.stage.is_fever():
-		loop_fever_cat()
-		
-var loop_cat = false
-func loop_fever_cat():
-	if loop_cat:
-		return
-	loop_cat = true
-	while GameState.stage.is_fever():
-		$review/neko1.visible = true
-		$review/neko2.visible = false
-		await get_tree().create_timer(GameSetting.aBeat).timeout
-		$review/neko2.visible = true
-		$review/neko1.visible = false
-		await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 var cfi = preload("res://scenes/ui/customer_forcast_indiator.tscn")
 func initialize():
@@ -129,40 +116,35 @@ func _on_cash_update(delta):
 	#
 func _on_stage_ui_setup():
 	initialize()
-	#_upd()
-#func _upd():
-	#var stage = GameState.stage
-	#text = "stage_no = " + str(GameState.run.stage_idx) + "\n"
-	#if stage.is_fever():
-		#text += "!!! Fever中!"#+ str(stage.get_fever_bonus())
-		#
-		#text += "\n"
-		##
-		##var a = stage.target_score - stage.current_score
-		##if a > 0:
-			##text += "目標スコアまであと " + str(a)
-		##else:
-			##text += "目標達成！！" 
-	#
-	#else:
-		#text += "Feverまであと "+ str(stage.fever_lv_th - stage.fever_lv) +"評判ポイント"
-		#
-	#text += "\n"
-	#text += "残り客数 " + str(stage.remaining_customer()+1) + "人"
-	#text += "\n"
-	#text += "cash: "+ str(GameState.run.cash)
-	#text += "\n"
-	#text += "返品コスト:" + str(GameState.stage.get_draw_cost())
-	#text += "\n"
-	#for i in min(2,GameState.stage.customer_data_queue.size()):
-		#text += "\n"
-		#
-		#if stage.customer_data_queue[i].is_boss:
-			#text += "最後の客："		
-		#else:
-			#text += "次の客："
-			#
-		#for c in GameState.stage.customer_data_queue[i].colors:
-			#text += c + ","
-	#
-	#
+	
+func _on_start_fever():
+	$fever_ve.visible = true
+	$fever_ve/a.visible = true
+	$fever_ve/b.visible = false
+	for i in range(6):
+		$fever_ve/a.visible = not $fever_ve/a.visible
+		$fever_ve/b.visible = not $fever_ve/b.visible
+		
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	$omakase.visible = true
+	$fever_ve/a.visible = false
+	$fever_ve/b.visible = false
+	
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	for cfi in cfi_array:
+		cfi.apply_fever()
+	loop_fever_cat()
+
+		
+var loop_cat = false
+func loop_fever_cat():
+	if loop_cat:
+		return
+	loop_cat = true
+	while GameState.stage.is_fever():
+		$review/neko1.visible = true
+		$review/neko2.visible = false
+		await get_tree().create_timer(GameSetting.aBeat).timeout
+		$review/neko2.visible = true
+		$review/neko1.visible = false
+		await get_tree().create_timer(GameSetting.aBeat).timeout

@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://njimv2kroylq"]
+[gd_scene load_steps=6 format=3 uid="uid://njimv2kroylq"]
 
 [ext_resource type="Script" uid="uid://hgqmbtue13lh" path="res://scenes/kitchen/card_trash_area.gd" id="1_rn6gh"]
 [ext_resource type="Texture2D" uid="uid://c6c4fhtx5b1ip" path="res://assets/my_assets/images/kitchen/trash.png" id="2_yhwqf"]
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="3_1xhko"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_supre"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_22m46"]
 size = Vector2(239.625, 201.25)
@@ -65,8 +66,19 @@ region_enabled = true
 region_rect = Rect2(1014, 1748, 463, 372)
 
 [node name="cost" type="Label" parent="."]
-offset_left = -6.0
+custom_minimum_size = Vector2(200, 0)
+offset_left = -51.0
 offset_top = 63.0
-offset_right = 107.0
+offset_right = 149.0
 offset_bottom = 111.0
 text = "JP${x}"
+horizontal_alignment = 1
+
+[node name="title" type="Label" parent="."]
+offset_left = -9.0
+offset_top = -33.0
+offset_right = 111.0
+offset_bottom = 55.0
+theme = ExtResource("4_supre")
+text = "返品"
+horizontal_alignment = 1

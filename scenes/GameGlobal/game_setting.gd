@@ -39,5 +39,5 @@ var cheat_all_cards_are_wild = false
 var cheat_fixed_initial_hand_card = []# ["t_big_mennma"]#["t_buta1","t_buta1","t_mabo"]
 var cheat_play_card_limit_is_max = false
 var cheat_initial_skill = {}#{"s_unhappy_recovery":1}#{"s_trash_and_bonus":4}#["s_noreturn_2","s_good_stuff"]
-var cheat_skip_first_stage = true
+var cheat_skip_first_stage = false
 var cheat_always_fever = false

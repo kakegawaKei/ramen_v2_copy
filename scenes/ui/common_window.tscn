@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbta54v4f58df"]
+
+[ext_resource type="Texture2D" uid="uid://dum170hoclc0p" path="res://assets/my_assets/images/icons/common_window.png" id="1_b1kjo"]
+[ext_resource type="Script" uid="uid://bxkgcxficiq7w" path="res://scenes/ui/common_window.gd" id="1_jrku1"]
+[ext_resource type="Theme" uid="uid://bqsklbvdd1aa4" path="res://resources/ja/main_theme.tres" id="3_jrku1"]
+
+[node name="common_window" type="Node2D"]
+script = ExtResource("1_jrku1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_b1kjo")
+region_enabled = true
+region_rect = Rect2(40, 46, 740, 405)
+
+[node name="title" type="Label" parent="."]
+custom_minimum_size = Vector2(300, 0)
+offset_left = -151.0
+offset_top = -84.0
+offset_right = 149.0
+offset_bottom = 43.0
+text = "お任せモード開始"
+horizontal_alignment = 1
+
+[node name="message" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(300, 200)
+offset_left = -150.0
+offset_top = -103.0
+offset_right = 150.0
+offset_bottom = 97.0
+size_flags_vertical = 3
+theme = ExtResource("3_jrku1")
+text = "sample text"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="neko" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="neko"]
+position = Vector2(0, 22)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_b1kjo")
+region_enabled = true
+region_rect = Rect2(46, 477, 337, 168)
+
+[node name="eye_heart" type="Sprite2D" parent="neko"]
+position = Vector2(0, 39.75)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_b1kjo")
+region_enabled = true
+region_rect = Rect2(367, 720, 308, 103)
+
+[node name="eye_normal" type="Sprite2D" parent="neko"]
+visible = false
+position = Vector2(0, 39.75)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_b1kjo")
+region_enabled = true
+region_rect = Rect2(55, 720, 290, 103)

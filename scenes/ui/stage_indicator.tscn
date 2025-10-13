@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="1_3n5fu"]
 [ext_resource type="Script" uid="uid://bb0nbe136g1cg" path="res://scenes/ui/stage_indicator.gd" id="1_ps4ed"]
-[ext_resource type="Theme" uid="uid://b2jlk4m2bdv8q" path="res://resources/ja/theme_h1.tres" id="2_mh326"]
 [ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_7aije"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="4_mh326"]
 
 [node name="stage_indicator" type="Node2D"]
 script = ExtResource("1_ps4ed")
@@ -19,10 +19,10 @@ region_rect = Rect2(1114, 44, 904, 288)
 
 [node name="Label2" type="Label" parent="cash"]
 offset_left = -214.0
-offset_top = -82.0
+offset_top = -60.0
 offset_right = -34.0
-offset_bottom = 35.0
-theme = ExtResource("2_mh326")
+offset_bottom = 57.0
+theme = ExtResource("4_7aije")
 text = "所持金"
 
 [node name="b" type="BoxContainer" parent="cash"]
@@ -71,6 +71,14 @@ region_rect = Rect2(1114, 386, 895, 390)
 [node name="start" type="Node2D" parent="forcast"]
 position = Vector2(48, 265)
 scale = Vector2(0.5, 0.5)
+
+[node name="Label3" type="Label" parent="forcast"]
+offset_left = 13.0
+offset_top = 144.0
+offset_right = 193.0
+offset_bottom = 261.0
+theme = ExtResource("4_7aije")
+text = "来客予想"
 
 [node name="review" type="Node2D" parent="."]
 position = Vector2(0, 338)
@@ -184,3 +192,93 @@ position = Vector2(0, -2)
 texture = ExtResource("1_3n5fu")
 region_enabled = true
 region_rect = Rect2(1812, 2076, 200, 217)
+
+[node name="Label4" type="Label" parent="review"]
+offset_left = 13.0
+offset_top = -2.0
+offset_right = 193.0
+offset_bottom = 115.0
+theme = ExtResource("4_7aije")
+text = "レビュー"
+
+[node name="omakase" type="Label" parent="."]
+visible = false
+custom_minimum_size = Vector2(200, 0)
+offset_left = 231.0
+offset_top = 162.0
+offset_right = 431.0
+offset_bottom = 186.0
+theme = ExtResource("4_mh326")
+text = "お任せモード中"
+horizontal_alignment = 2
+
+[node name="fever_ve" type="Node2D" parent="."]
+visible = false
+
+[node name="a" type="Node2D" parent="fever_ve"]
+
+[node name="arrow" type="Sprite2D" parent="fever_ve/a"]
+position = Vector2(-174, 193)
+rotation = 0.282949
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow2" type="Sprite2D" parent="fever_ve/a"]
+position = Vector2(-160, 494)
+rotation = -0.643372
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow3" type="Sprite2D" parent="fever_ve/a"]
+position = Vector2(609, 482)
+rotation = -2.80546
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow4" type="Sprite2D" parent="fever_ve/a"]
+position = Vector2(612, 226)
+rotation = -3.42692
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="b" type="Node2D" parent="fever_ve"]
+
+[node name="arrow" type="Sprite2D" parent="fever_ve/b"]
+position = Vector2(-189, 266)
+rotation = 0.0828444
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow2" type="Sprite2D" parent="fever_ve/b"]
+position = Vector2(-175, 433)
+rotation = -0.242107
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow3" type="Sprite2D" parent="fever_ve/b"]
+position = Vector2(545, 612)
+rotation = -2.4693
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow4" type="Sprite2D" parent="fever_ve/b"]
+position = Vector2(612, 319)
+rotation = -3.30369
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3n5fu")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)

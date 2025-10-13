@@ -191,14 +191,14 @@ func _on_remove_draggable_destination(area, draggable):
 
 func img_activate():
 	$guide.visible = true
-	$guide2.visible = false
+	$focus.visible = false
 	
 func img_deactivate():
 	$guide.visible = false
-	$guide2.visible = false
+	$focus.visible = false
 	
 func img_focus():
-	$guide2.visible = true
+	$focus.visible = true
 	
 func img_unfocus():
-	$guide2.visible = false
+	$focus.visible = false
