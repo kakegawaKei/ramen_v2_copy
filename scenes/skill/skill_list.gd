@@ -31,7 +31,7 @@ func init():
 func add_skill(s):
 	skills.append(s)
 	add_child(s)
-	s.global_position = global_position + Vector2(100,0) * (skills.size()-1)
+	s.global_position = global_position + Vector2(125,0) * (skills.size()-1)
 	
 func remove_skill(s):
 	skills.erase(s)

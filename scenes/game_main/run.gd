@@ -17,6 +17,9 @@ func init():
 		pack_list.append(Loader.pack_loader.create_topping_pack(id))
 	if GameSetting.cheat_initial_skill.size() > 0:
 		skill_id_list= GameSetting.cheat_initial_skill
+	skill_id_list["s_dummy_cqc"] = 10
+	skill_id_list["s_dummy_marksman"] = 10
+	skill_id_list["s_dummy_focus"] = 10
 			
 
 func make_deck_card_list() -> Array[String]:
@@ -29,7 +32,7 @@ func make_deck_card_list() -> Array[String]:
 func get_num_play():
 	return 3
 
-func replace_pack(new_pack, old_pack):
+func replace_pack(new_pack, old_pack,new_pack_idx=-1):
 	var idx = 0
 	for p in  pack_list:
 		if p.pack_id == old_pack.pack_id:
@@ -39,7 +42,7 @@ func replace_pack(new_pack, old_pack):
 		push_error("no such pack in deck,", old_pack.pack_id)
 		return
 	pack_list.pop_at(idx)
-	pack_list.append(new_pack)
+	pack_list.insert(new_pack_idx,new_pack)
 
 func add_skill(skill_id,initial_lv = 1):
 	skill_id_list[skill_id] = initial_lv
@@ -88,7 +91,7 @@ func pick_pack_for_shop(n):
 func pick_skill_for_shop(n):
 	var list = {}
 	for skill_id in Loader.skill_loader.data_table:
-		if skill_id in skill_id_list:
+		if skill_id in skill_id_list or  Loader.skill_loader.is_not_for_sale(skill_id):
 			continue
 		list[skill_id] = 1
 		

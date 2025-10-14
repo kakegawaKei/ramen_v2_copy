@@ -104,8 +104,8 @@ scale = Vector2(0.55, 0.578)
 text = "焼豚"
 
 [node name="RarityIcon" parent="." instance=ExtResource("6_m7m2g")]
-position = Vector2(59, -120)
-scale = Vector2(0.2, 0.2)
+position = Vector2(49, 88)
+scale = Vector2(0.4, 0.4)
 
 [node name="ColorIcon" parent="." instance=ExtResource("7_5jai5")]
 position = Vector2(-52, -66)

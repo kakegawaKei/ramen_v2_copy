@@ -22,7 +22,7 @@ func create_skill(skill_id:String):
 
 	product.skill_id = data["skill_id"]
 	product.skill_name = data["skill_name"]
-	product.activate_timing = data["activate_timing"]
+	product.halt_timing = _fetch(data,"activate_timing")
 	
 	product.halt_timing = _fetch(data,"halt_timing")
 	product.halt_reboot_timing = _fetch(data,"halt_reboot_timing")
@@ -39,6 +39,9 @@ func create_skill(skill_id:String):
 	product.a = _fetch(data,"a",0)
 	product.max_lv = _fetch(data,"max_lv",1)
 	
+	product.not_for_sale = _fetch(data,"not_for_sale",false)
+	product.skill_remove_fee = _fetch(data,"skill_remove_fee",0)
+	
 	product.lv = 1
 	#product.skill_icon = _fetch(skill_icon,"x")
 	product.init()
@@ -50,3 +53,6 @@ func _fetch(data,key, default= null):
 	if key in data:
 		return data[key]
 	return default
+
+func is_not_for_sale(skill_id):
+	return _fetch(data_table[skill_id],"not_for_sale",false)

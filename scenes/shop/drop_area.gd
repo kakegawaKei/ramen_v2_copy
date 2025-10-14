@@ -1,5 +1,6 @@
 extends DraggingArea
 
+var lock = false
 
 func _ready():
 	
@@ -12,7 +13,12 @@ func _ready():
 func put_draggable(item:SellingItem, initial_position= global_position):
 	if not get_parent().pack_view:
 		return
-		
+	if lock:
+		return
+	
+	lock = true
+	get_parent().lock()
+	
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	var x = 30
 	for i in range(8):
@@ -21,12 +27,16 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 		await get_tree().create_timer(GameSetting.aBeat/8).timeout
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		
-	GameState.run.replace_pack(get_parent().pack_view.pack, item.pack)
+	GameState.run.replace_pack(get_parent().pack_view.pack, item.pack, get_parent().find_pack_view_idx(item))
+	$/root/Intermission.remove_holding_pack_view(get_parent().pack_view_source)
 	
-	get_parent().swaped = true
-	get_parent().close()
+	var price = get_parent().pack_view.selling_price()
+	get_parent().deck_update()
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	GameState.run.add_cash(-get_parent().pack_view.selling_price())
+	GameState.run.add_cash(-price)
+	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	get_parent().close()
+	lock = false
 	#get_parent().pack.queue_free()
 	pass
 	
@@ -35,6 +45,8 @@ func remove_draggable(item:SellingItem):
 	pass 
 	
 func can_put_draggable(item:SellingItem,show_message=true):
+	if lock:
+		return false
 	if item is PackView:
 		item = item as PackView
 		#print(item.mode == PackView.Mode.DROP)
@@ -78,6 +90,7 @@ func img_focus():
 	$focused.visible = true
 	
 func img_unfocus():
-	$normal.visible = false
-	$activated.visible = true
-	$focused.visible = false
+	if $focused.visible:
+		$normal.visible = false
+		$activated.visible = true
+		$focused.visible = false

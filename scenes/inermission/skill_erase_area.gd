@@ -24,6 +24,7 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 		
 	GameState.run.remove_skill(item.skill_id)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	GameState.run.add_cash(-item.get_skill_remove_fee())
 	
 	pass
 	
@@ -84,6 +85,7 @@ func img_focus():
 	$focused.visible = true
 	
 func img_unfocus():
-	$normal.visible = false
-	$activated.visible = true
-	$focused.visible = false
+	if $focused.visible:
+		$normal.visible = false
+		$activated.visible = true
+		$focused.visible = false

@@ -1,6 +1,6 @@
 extends Node2D
 
-
+var windows 
 func _ready():
 	#
 	#デバッグコード
@@ -13,15 +13,28 @@ func _ready():
 	
 	GameState.set_state(GameState.State.INTERMISSION)
 	InteractionController.set_state(InteractionController.State.INTERMISSION)
-	init()
 	
 	EventBus.try_to_buy.connect(_on_try_to_buy)
-	
+	windows = [$shop_windows/shop,$shop_windows/Status,$shop_windows/calender,$shop_windows/next_stage]
+	for w in windows:
+		w.visible = false
+		
+	init()
 	
 func init():
 	
 	init_shop()
 	GameState.skill_manager().init()
+	
+	for w in windows:
+		
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		var v = w.global_position
+		w.global_position = v + Vector2(0,100)
+		w.visible = true
+		var tween = create_tween()
+		tween.tween_property(w, "global_position",v, GameSetting.aBeat/4)
+		await tween.finished
 
 func init_shop():
 	
@@ -46,8 +59,8 @@ func init_shop():
 
 func _on_try_to_buy(item):
 	if item is PackView:
-		$PackSwapWindow.open()
 		$PackSwapWindow.set_pack(item)
+		EventBus.open_pack_swap_window.emit()
 	if item is Skill:
 		GameState.run.add_skill(item.skill_id)
 		GameState.run.add_cash(-item.selling_price())

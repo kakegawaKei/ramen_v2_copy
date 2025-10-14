@@ -22,9 +22,11 @@ func move_to(v, duration = -1):
 	if duration == -1:
 		duration = moving_duration
 	is_moving = true
-	var tween = create_tween() 
-	tween.set_parallel()
-	tween.tween_property(self, "global_position", v, duration)
-	
+	if duration != 0:
+		var tween = create_tween() 
+		tween.set_parallel()
+		tween.tween_property(self, "global_position", v, duration)
+	else:
+		global_position = v
 	await get_tree().create_timer(duration).timeout
 	is_moving = false

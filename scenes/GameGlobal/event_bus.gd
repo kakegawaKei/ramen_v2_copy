@@ -100,3 +100,7 @@ signal pointer_hold_item(item)
 signal pointer_release_item(item)
 
 signal end_stage()
+
+signal open_deck_window()
+signal open_pack_swap_window()
+signal open_click_stopper(source,is_open:bool)

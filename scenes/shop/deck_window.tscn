@@ -1,12 +1,77 @@
-[gd_scene load_steps=2 format=3 uid="uid://cv57q1xnq2u5u"]
+[gd_scene load_steps=8 format=3 uid="uid://cv57q1xnq2u5u"]
 
 [ext_resource type="Script" uid="uid://olpy517402cj" path="res://scenes/shop/deck_window.gd" id="1_5815w"]
+[ext_resource type="Script" uid="uid://bh306ktrk410q" path="res://scenes/shop/clickblocker_ignore.gd" id="3_f633j"]
+[ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="4_ef286"]
+[ext_resource type="PackedScene" uid="uid://pgwktoyhmk8e" path="res://scenes/ui/easy_button.tscn" id="4_f633j"]
+[ext_resource type="Script" uid="uid://44bgsnpaoyxa" path="res://scenes/shop/close_button.gd" id="5_ef286"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="5_f633j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ef286"]
+size = Vector2(1110, 565.375)
 
 [node name="DeckWindow" type="Node2D"]
 script = ExtResource("1_5815w")
 
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(1100, 700)
+offset_left = 31.0
+offset_top = 25.0
+offset_right = 1131.0
+offset_bottom = 725.0
+scale = Vector2(1.01215, 0.796148)
+mouse_filter = 2
+color = Color(0.33, 0.33, 0.33, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(592, 288)
+texture = ExtResource("4_ef286")
+region_enabled = true
+region_rect = Rect2(20, 23, 1172, 574)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(591, 588)
+texture = ExtResource("4_ef286")
+region_enabled = true
+region_rect = Rect2(20, 745, 1172, 38)
+
 [node name="start" type="Node2D" parent="."]
-position = Vector2(89, 76)
+z_index = 1
+position = Vector2(187, 135)
 
 [node name="end" type="Node2D" parent="."]
-position = Vector2(795, 510)
+z_index = 1
+position = Vector2(856, 592)
+
+[node name="title" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(74, 32)
+
+[node name="title3" type="Label" parent="title"]
+offset_right = 672.0
+offset_bottom = 117.0
+text = "入荷チケット一覧"
+
+[node name="title4" type="Label" parent="title"]
+offset_top = 43.0
+offset_right = 672.0
+offset_bottom = 160.0
+theme = ExtResource("5_f633j")
+text = "入荷する具材は、チケットに含まれる具材の中から選ばれる"
+
+[node name="EasyButton" parent="." instance=ExtResource("4_f633j")]
+z_index = 1
+position = Vector2(1010, 63)
+script = ExtResource("5_ef286")
+lable = "とじる"
+
+[node name="clickblocker_ignore" type="Area2D" parent="."]
+z_index = -1
+position = Vector2(1192, 754)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("3_f633j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="clickblocker_ignore"]
+position = Vector2(-611, -454.688)
+shape = SubResource("RectangleShape2D_ef286")

@@ -6,6 +6,16 @@ var pack_table #:Dictionary[String,int]
 var pack_name
 var pack_desc
 var pack_id
+
+var _colors
+var colors:
+	set(x):
+		if x in GameSetting.topping_colors:
+			_colors = [x]
+		else:
+			_colors = GameSetting.topping_colors.duplicate()
+	get():
+		return _colors
 #func open_pack()->Array[ToppingCard]:
 	#var res:Array[ToppingCard] = []
 	#for i in num_card:
@@ -15,7 +25,9 @@ var pack_id
 		#
 	#return res
 
-var price	
+var price:int	
+var rarity
+
 var appear_weight_by_stage_idx = {}
 func get_topping_ids() -> Array:
 	var res = []

@@ -81,10 +81,23 @@ var mode:
 	get():
 		return _mode
 		
-var skill_remove_fee = 0
+var skill_remove_fee:int = 0
+var not_for_sale
+
 func _ready():
 	init()
 	super._ready()
+	call_deferred("overlay_pos_align")
+	
+func overlay_pos_align():
+	
+	if global_position.y >= GameSetting.world_heigh / 2 * 1:
+		$OverlayWindow.global_position.y -= 125
+		#pass
+	#if global_position.x >= GameSetting.world_width / 2 * 1:
+		#$overlayGuidance.global_position.x -= GameSetting.card_width *2
+		#$CardPlace.global_position.x -= GameSetting.card_width *2
+		#pass
 	
 func init(m = Mode.ACTION):
 	if not count_down_timer:
@@ -252,3 +265,6 @@ func on_clicked(event: InputEvent) -> void:
 		
 	elif event is InputEventMouseButton and not event.pressed:
 		overlay_hide()
+		
+func get_skill_remove_fee():
+	return skill_remove_fee

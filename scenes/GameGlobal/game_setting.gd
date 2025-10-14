@@ -19,6 +19,9 @@ var num_max_topping = 6
 
 var effect_duration = aBeat
 
+var world_heigh = 1080
+var world_width = 1920
+
 var colors = {
 	"newness":Color(60/256.0, 202/256.0, 216/256.0),
 	"taste":Color(179/256.0, 216/256.0, 60/256.0),

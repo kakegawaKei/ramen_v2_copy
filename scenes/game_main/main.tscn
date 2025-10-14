@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=27 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_23prw"]
@@ -21,6 +21,9 @@
 [ext_resource type="PackedScene" uid="uid://d4ioglidb0t1n" path="res://scenes/kitchen/result_window.tscn" id="21_41qt6"]
 [ext_resource type="PackedScene" uid="uid://cbta54v4f58df" path="res://scenes/ui/common_window.tscn" id="21_id3bs"]
 [ext_resource type="PackedScene" uid="uid://c6iqy0yel40ea" path="res://scenes/kitchen/RamenFinishingButton.tscn" id="21_utgax"]
+[ext_resource type="PackedScene" uid="uid://cmnmwg6lph4w0" path="res://scenes/ui/deck_check_button.tscn" id="21_wiphw"]
+[ext_resource type="PackedScene" uid="uid://cv57q1xnq2u5u" path="res://scenes/shop/deck_window.tscn" id="23_wiphw"]
+[ext_resource type="PackedScene" uid="uid://dgvj82han88mq" path="res://scenes/ui/click_stopper.tscn" id="24_qiafk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
 size = Vector2(315, 241)
@@ -76,7 +79,7 @@ texture = ExtResource("7_e2joy")
 script = ExtResource("4_ap21y")
 
 [node name="CardTrashArea" parent="kitchen" instance=ExtResource("7_aqb56")]
-position = Vector2(1753, 895)
+position = Vector2(1753, 914)
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
 position = Vector2(1053, 591)
@@ -139,7 +142,21 @@ visible = false
 z_index = 15
 position = Vector2(425, 150)
 
+[node name="deck_checker" type="Node2D" parent="."]
+position = Vector2(1051, 564)
+
+[node name="DeckCheckButton" parent="deck_checker" instance=ExtResource("21_wiphw")]
+position = Vector2(578, 158)
+
 [node name="common_window" parent="." instance=ExtResource("21_id3bs")]
 visible = false
 z_index = 200
 position = Vector2(1051, 564)
+
+[node name="DeckWindow" parent="." instance=ExtResource("23_wiphw")]
+z_index = 100
+position = Vector2(361, 1275)
+
+[node name="ClickStopper2" parent="DeckWindow" instance=ExtResource("24_qiafk")]
+z_index = -1
+position = Vector2(-361, -182)

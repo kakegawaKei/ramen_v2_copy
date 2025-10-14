@@ -13,41 +13,41 @@ collision_mask = 0
 script = ExtResource("1_4eqeh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(50.5, 60.5)
+position = Vector2(52.5, 71.5)
 shape = SubResource("RectangleShape2D_4eqeh")
 
 [node name="fee" type="Label" parent="."]
 custom_minimum_size = Vector2(124, 48)
-offset_left = -9.0
-offset_top = 94.0
-offset_right = 115.0
-offset_bottom = 193.0
+offset_left = -7.0
+offset_top = 105.0
+offset_right = 117.0
+offset_bottom = 204.0
 theme_override_constants/line_spacing = -17
 text = "$"
 horizontal_alignment = 1
 
 [node name="icon2" type="Label" parent="."]
 custom_minimum_size = Vector2(124, 48)
-offset_left = -11.0
-offset_top = 6.0
-offset_right = 113.0
-offset_bottom = 123.0
+offset_left = -9.0
+offset_top = 17.0
+offset_right = 115.0
+offset_bottom = 134.0
 theme_override_font_sizes/font_size = 56
 text = "[+]"
 horizontal_alignment = 1
 
 [node name="icon3" type="Label" parent="."]
 custom_minimum_size = Vector2(124, 48)
-offset_left = -11.0
-offset_top = 79.0
-offset_right = 113.0
-offset_bottom = 196.0
+offset_left = -9.0
+offset_top = 90.0
+offset_right = 115.0
+offset_bottom = 207.0
 theme = ExtResource("2_w2rfi")
 text = "Update"
 horizontal_alignment = 1
 
 [node name="OverlayWindow" parent="." instance=ExtResource("3_w2rfi")]
-position = Vector2(104, -264)
+position = Vector2(118, -179)
 
 [node name="OverlayWindow2" parent="." instance=ExtResource("3_w2rfi")]
-position = Vector2(104, -73)
+position = Vector2(118, 12)

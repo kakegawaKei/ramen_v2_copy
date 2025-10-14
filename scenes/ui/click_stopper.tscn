@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgvj82han88mq"]
+
+[ext_resource type="Script" uid="uid://c6dok1ypt8te3" path="res://scenes/shop/clickblocker.gd" id="1_38oew"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2o35b"]
+size = Vector2(1627, 915)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_psqse"]
+size = Vector2(1978, 1129.5)
+
+[node name="ClickStopper" type="Node2D"]
+
+[node name="OverlayStopper" type="Area2D" parent="."]
+z_index = -2
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OverlayStopper"]
+position = Vector2(840.5, 483.5)
+shape = SubResource("RectangleShape2D_2o35b")
+
+[node name="clickblocker_close" type="Area2D" parent="."]
+z_index = -1
+position = Vector2(1192, 754)
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_38oew")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="clickblocker_close"]
+position = Vector2(-220, -212.75)
+shape = SubResource("RectangleShape2D_psqse")

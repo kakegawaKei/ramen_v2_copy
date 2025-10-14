@@ -15,10 +15,10 @@ script = ExtResource("1_uksre")
 
 [node name="icon" type="Sprite2D" parent="."]
 position = Vector2(51, 51)
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_7vhdr")
 region_enabled = true
-region_rect = Rect2(10, 237, 253, 268)
+region_rect = Rect2(0, 0, 256, 256)
 
 [node name="activated" type="Sprite2D" parent="."]
 position = Vector2(52.3749, 39.3749)
@@ -37,4 +37,4 @@ position = Vector2(50.5, 49.5)
 shape = SubResource("RectangleShape2D_7vhdr")
 
 [node name="OverlayWindow" parent="." instance=ExtResource("4_0ckqy")]
-position = Vector2(104, 7)
+position = Vector2(114, 7)

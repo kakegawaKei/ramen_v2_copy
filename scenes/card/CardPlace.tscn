@@ -1,8 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://6clhpbfrjub1"]
+[gd_scene load_steps=3 format=3 uid="uid://6clhpbfrjub1"]
 
 [ext_resource type="Script" uid="uid://8g70gi32hqtb" path="res://scenes/card/card_place.gd" id="1_ene70"]
+[ext_resource type="Texture2D" uid="uid://dum170hoclc0p" path="res://assets/my_assets/images/icons/common_window.png" id="2_chjjv"]
 
 [node name="CardPlace" type="Area2D"]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_ene70")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_chjjv")
+region_enabled = true
+region_rect = Rect2(611, 533, 104, 100)

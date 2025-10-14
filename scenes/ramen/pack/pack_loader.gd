@@ -34,6 +34,9 @@ func create_topping_pack(pack_id) -> ToppingPack:
 	pack.pack_name = _fetch(data,"pack_nm",str(pack_id))
 	pack.pack_desc = _fetch(data,"pack_desc","")
 	pack.price = _fetch(data,"price",0)
+	pack.colors = _fetch(data,"color",str(pack_id))
+	pack.rarity = _fetch(data,"rarity",0)
+	
 	
 	
 	for i in [1,2,3]:

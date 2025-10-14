@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmnmwg6lph4w0"]
+
+[ext_resource type="Script" uid="uid://c7pfhrjy8imx3" path="res://scenes/inermission/oopen_deck_view.gd" id="1_o271m"]
+[ext_resource type="Texture2D" uid="uid://bfnh4lxa6ixou" path="res://assets/my_assets/images/card/card_window_frame.png" id="2_hq2qk"]
+[ext_resource type="Texture2D" uid="uid://bg3ok45c5yq1d" path="res://assets/my_assets/images/card/card_window_4.png" id="3_82kdw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2g51"]
+size = Vector2(226.75, 136)
+
+[node name="DeckCheckButton" type="Area2D"]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_o271m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(136, 74)
+shape = SubResource("RectangleShape2D_b2g51")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(145, 73)
+rotation = 1.5708
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hq2qk")
+
+[node name="focused" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(145, 73)
+rotation = 1.5708
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_82kdw")
+
+[node name="title" type="Label" parent="."]
+offset_left = -56.0
+offset_top = 27.0
+offset_right = 325.0
+offset_bottom = 144.0
+text = "入荷チケット
+一覧を見る"
+horizontal_alignment = 1

@@ -9,6 +9,7 @@
 	"effect_id": "give_score_bonus_to_card",
 	"x": 1,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_good_stuff.png"
   },
   "s_mountain": {
@@ -23,6 +24,7 @@
 	"effect_id": "give_score_mult_to_ramen",
 	"x": 15,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_mountain.png"
   },
   "s_fever_bonus": {
@@ -35,7 +37,8 @@
 	"condition_id": "is_fever",
 	"effect_id": "give_score_bonus_to_card",
 	"x": 2,
-	"a": -1,
+	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_fever_bonus.png"
   },
   "s_boost_low_rality": {
@@ -50,6 +53,7 @@
 	"effect_id": "give_score_mult_to_ramen",
 	"x": 15,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_boost_low_rality.png"
   },
   "s_boost_high_rarily": {
@@ -64,6 +68,7 @@
 	"effect_id": "give_score_bonus_to_card",
 	"x": 3,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_boost_high_rarily.png"
   },
   "s_trash_and_bonus": {
@@ -76,6 +81,7 @@
 	"effect_id": "unique_give_score_from_trashed_card",
 	"x": 25,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_trash_and_bonus.png"
   },
   "s_add_chip": {
@@ -88,6 +94,7 @@
 	"effect_id": "get_cash",
 	"x": 40,
 	"a": -20,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_add_chip.png"
   },
   "s_unhappy_recovery": {
@@ -102,6 +109,7 @@
 	"effect_id": "give_score_mult_to_ramen",
 	"x": 50,
 	"a": -25,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_unhappy_recovery.png"
   },
   "s_trash_boost": {
@@ -114,6 +122,7 @@
 	"effect_id": "give_score_mult_to_ramen",
 	"x": 7,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_trash_boost.png"
   },
   "s_noreturn_1": {
@@ -128,6 +137,7 @@
 	"effect_id": "give_score_mult_to_ramen",
 	"x": 25,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_noreturn_1.png"
   },
   "s_noreturn_2": {
@@ -144,6 +154,7 @@
 	"effect_id": "unique_no_trash_card_score_boosting",
 	"x": 1,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_noreturn_2.png"
   },
   "s_quick_draw": {
@@ -158,6 +169,7 @@
 	"effect_id": "draw_card",
 	"x": 1,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_quick_draw.png"
   },
   "s_increace_hand": {
@@ -165,11 +177,12 @@
 	"skill_name": "nm_s_increace_hand",
 	"activate_timing": "start_stage",
 	"min_lv": 1,
-	"max_lv": 3,
+	"max_lv": 1,
 	"desc": "desc_s_increace_hand",
 	"effect_id": "add_hand_limit",
 	"x": 1,
 	"a": 0,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_increace_hand.png"
   },
   "s_firstlook": {
@@ -184,6 +197,61 @@
 	"effect_id": "give_score_mult_to_card",
 	"x": 1,
 	"a": 1,
+	"skill_remove_fee": 0,
 	"skill_icon": "s_firstlook.png"
+  },
+  "s_inc_limit_by_pure_color": {
+	"skill_id": "s_inc_limit_by_pure_color",
+	"skill_name": "nm_s_inc_limit_by_pure_color",
+	"activate_timing": "card_plaied",
+	"min_lv": 1,
+	"max_lv": 1,
+	"desc": "desc_s_inc_limit_by_pure_color",
+	"condition_id": "card_has_playable_color",
+	"effect_id": "inc_topping_limit",
+	"x": 1,
+	"a": 0,
+	"skill_remove_fee": 0,
+	"skill_icon": "s_inc_limit_by_pure_color.png"
+  },
+  "s_resonance": {
+	"skill_id": "s_resonance",
+	"skill_name": "nm_s_resonance",
+	"activate_timing": "card_plaied",
+	"min_lv": 1,
+	"max_lv": 3,
+	"desc": "desc_s_resonance",
+	"effect_id": "unique_give_score_mult_to_ramen_from_a_number_of_same_color_cards",
+	"x": 5,
+	"a": 0,
+	"skill_remove_fee": 0,
+	"skill_icon": "s_resonance.png"
+  },
+  "s_dummy_cqc": {
+	"skill_id": "s_dummy_cqc",
+	"skill_name": "nm_s_dummy_cqc",
+	"min_lv": 1,
+	"max_lv": 10,
+	"desc": "desc_s_dummy_cqc",
+	"skill_remove_fee": 50,
+	"not_for_sale": true
+  },
+  "s_dummy_marksman": {
+	"skill_id": "s_dummy_marksman",
+	"skill_name": "nm_s_dummy_marksman",
+	"min_lv": 1,
+	"max_lv": 10,
+	"desc": "desc_s_dummy_marksman",
+	"skill_remove_fee": 100,
+	"not_for_sale": true
+  },
+  "s_dummy_focus": {
+	"skill_id": "s_dummy_focus",
+	"skill_name": "nm_s_dummy_focus",
+	"min_lv": 1,
+	"max_lv": 10,
+	"desc": "desc_s_dummy_focus",
+	"skill_remove_fee": 200,
+	"not_for_sale": true
   }
 }
