@@ -1,6 +1,7 @@
 # InteractionController.gd
 extends Node2D
 const CLICKABLE_MASK := 1 << 7 # 8-1
+
 var hovered_items = []
 var _hover_cooldown_ms := 100
 var _last_hover_ms := -1
@@ -8,12 +9,19 @@ var _last_hover_ms := -1
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		print_debug("clicked")
+		
 		var top := _pick_topmost_area(e.position, true)
 		print_debug(top)
 		if top:
-			# ここで直接メソッド呼び or EventBus へ
 			if top.has_method("on_clicked"):
 				top.call("on_clicked", e)
+				
+	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
+		print_debug("right_clicked")
+		if e.is_released() and InteractionController.state == InteractionController.State.IDLE:
+			InteractionController.fast_forward()
+		if e.is_released() and InteractionController.state == InteractionController.State.STAGE_RESULT:
+			InteractionController.fast_forward()
 	elif e is InputEventMouseMotion:
 		if InteractionController.grabbing():
 			return
@@ -40,6 +48,8 @@ func _update_hover(global_pos: Vector2) -> void:
 	#
 	var new_array = []
 	for hoverd_item in hovered_items:
+		if not is_instance_valid(hoverd_item):
+			continue
 		if not hoverd_item:
 			continue
 		if hoverd_item.is_ancestor_of(top):

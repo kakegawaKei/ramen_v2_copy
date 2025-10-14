@@ -2,7 +2,7 @@ extends GadgetButton
 
 func _ready():
 	EventBus.ramen_incoming.connect(_on_ramen_incoming)
-	EventBus.connect("ramen_exit", _on_ramen_exit)
+	EventBus.connect("finish_card_play", _on_finish_card_play)
 	visible = false
 	
 func clicked_action():
@@ -15,5 +15,5 @@ func _on_ramen_incoming():
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	visible = true
 
-func _on_ramen_exit():
+func _on_finish_card_play(x):
 	visible = false

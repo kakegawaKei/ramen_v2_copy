@@ -4,11 +4,12 @@ var windows
 func _ready():
 	#
 	#デバッグコード
-	print("setup")
-	var run = Run.new()
-	GameState.set_run(run)
-	run.init()
-	run.add_cash(10000)
+	#print("setup")
+	if not GameState.run and GameSetting.debug_mode:
+		var run = Run.new()
+		GameState.set_run(run)
+		run.init()
+		run.add_cash(10000)
 	#ここまで
 	
 	GameState.set_state(GameState.State.INTERMISSION)

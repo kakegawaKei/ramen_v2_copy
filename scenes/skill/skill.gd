@@ -70,7 +70,7 @@ var mode:
 				else:
 					$CountDown.visible = true
 					update_count_down_indicator()
-				$activated.visible = false
+					
 				lock_for_drag = true
 			Mode.BUY:
 				$CountDown.visible = false
@@ -103,6 +103,7 @@ func init(m = Mode.ACTION):
 	if not count_down_timer:
 		count_down_timer = count_donw_steps
 	mode = m
+	#print(skill_id,activate_timing,"ddddddddddddddddddddddddddddddd")
 		
 func trigger(timing, trigger_card:ToppingCard):
 	
@@ -126,28 +127,43 @@ func trigger(timing, trigger_card:ToppingCard):
 			if not count_up:
 				count_down_timer = count_donw_steps
 			update_count_down_indicator()
+	return
 	
-
+func fire_icon(target):
+	
+	var fly_time = GameSetting.aBeat
+	await get_tree().create_timer(fly_time).timeout
+	var icon = $active.duplicate()
+	add_child(icon)
+	icon.global_position = global_position
+	EventBus.fly_to_position.emit(icon, target.global_position,fly_time)
+	await get_tree().create_timer(fly_time*2).timeout
+	return
+	
 func skill_activate(trigger_card:ToppingCard):
 	if is_halt:
 		return
-	$activated.visible = true
-	await get_tree().create_timer(GameSetting.aBeat/4).timeout
-	$activated.visible = false
+	img_switch("active")
 	match effect_id:
 		"give_score_bonus_to_card":
+			await fire_icon(trigger_card)
 			trigger_card.add_score_bonus(x*lv+a)
 		#"give_score_mult_to_card":
 			#trigger_card.add_score_mult(x*lv/100.0)
 		"give_score_mult_to_ramen":
+			await fire_icon("ramen")
 			GameState.current_ramen.add_score_mult(self, x*lv+a,true)
 		"get_cash":
+			await fire_icon("cash")
 			GameState.run.add_cash(x*lv+a)
 		"draw_card":
+			await fire_icon("deck")
 			InteractionController.drawcard(InteractionController.DrawTiming.SKILL)	
 		"add_hand_limit":
+			await fire_icon("deck")
 			GameState.stage.add_hand_limit(lv*x+a)
 		"give_score_mult_to_card":
+			await fire_icon(trigger_card)
 			trigger_card.mult_score_mult(x*lv+a)
 			
 		"unique_give_score_from_trashed_card":
@@ -158,13 +174,16 @@ func skill_activate(trigger_card:ToppingCard):
 				if c.get_score() > target.get_score():
 					target = c
 			var v = ceil(trigger_card.get_score())
+			await fire_icon(target)
 			target.add_score_bonus( floori(v * get_lv_x_a()/100.0) )
 			print("unique_give_score_from_trashed_card ", v)
 			
 		"unique_no_trash_card_score_boosting":
+			await fire_icon(trigger_card)
 			trigger_card.add_score_bonus(counter)
+	img_switch("normal")
 			
-			
+	return
 
 func skill_halt(v):
 	print_debug(skill_id, " halt ", v)
@@ -174,6 +193,9 @@ func skill_halt(v):
 			GameState.current_ramen.remove_score_mult(self)
 		counter = 0
 		update_count_down_indicator()
+		img_switch("halt")
+	else:
+		img_switch("normal")
 
 func get_lv_x_a(one_lv_up = false):
 	if not one_lv_up:
@@ -268,3 +290,7 @@ func on_clicked(event: InputEvent) -> void:
 		
 func get_skill_remove_fee():
 	return skill_remove_fee
+
+func img_switch(key):
+	for type in ["active","normal","halt"]:
+		find_child(type).visible = key == type

@@ -54,7 +54,7 @@ func pop_cusstomer():
 	EventBus.customer_approaching.emit(cd)
 	var machine = $"/root/Main/boiler"
 	machine.cook_ramen()
-	await get_tree().create_timer(GameSetting.aBeat*7).timeout
+	await get_tree().create_timer(GameSetting.aBeat*4).timeout
 	
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
@@ -71,14 +71,14 @@ func pop_ramen():
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
 	GameState.play_area().set_ramen(ramen)
+	EventBus.ramen_incoming.emit()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	ramen.find_child("hand").visible = false
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 
-	await GameState.skill_manager().customer_incoming()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	EventBus.ramen_incoming.emit()
+	await GameState.skill_manager().customer_incoming()
 	
 	
 	# fever bonus
@@ -121,6 +121,7 @@ func _run_stage_loop() -> void:
 		
 		# 3) 評価
 		#var score := 
+			GameSetting.beat_mult = 1.0
 			await scoreing(GameState.current_customer, GameState.current_ramen)
 			#ui.show_evaluation(score)
 
@@ -128,10 +129,12 @@ func _run_stage_loop() -> void:
 		else:
 			#巻き戻し
 			save_point.back_to_point()
-			GameSetting.beat_mult = 8.0
+			GameSetting.beat_mult = 16
 			EventBus.ramen_exit.emit()
 				
 		exit_custmer()
+		
+	InteractionController.set_state(InteractionController.State.STAGE_RESULT)
 	end_stage()
 	await EventBus.end_stage
 	

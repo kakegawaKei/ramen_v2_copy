@@ -43,28 +43,30 @@ func _ready():
 	#mouse_exited.connect(_on_mouse_exited)
 	cp.visible = false
 	
+	call_deferred("overlay_pos_align")
+	
+	
+	
+func overlay_pos_align():
+	
 	$overlayGuidance/CollisionShape2D.shape = $CollisionShape2D.shape.duplicate()
 	$overlayGuidance/CollisionShape2D.shape.size.x = 5
 	$overlayGuidance/CollisionShape2D.shape.size.y = GameSetting.card_height
 	$overlayGuidance.global_position.y += GameSetting.card_height/2
+	
+	if global_position.y >= GameSetting.world_heigh / 2 * 1:
+		$overlayGuidance.global_position.y -= GameSetting.card_height + 210
+		$CardPlace.global_position.y -= GameSetting.card_height + 250
+		$overlayGuidance/CollisionShape2D.shape.size.y += 55
+	if global_position.x >= GameSetting.world_width / 2 * 1:
+		$overlayGuidance.global_position.x -= GameSetting.card_width *2
+		$CardPlace.global_position.x -= GameSetting.card_width *2
+		
 	cs_size_origin = $overlayGuidance/CollisionShape2D.shape.size
 	cs_position_origin = $overlayGuidance/CollisionShape2D.position
 	
 	saved_layer = $overlayGuidance.collision_layer
 	$overlayGuidance.collision_layer = 0
-	
-	call_deferred("overlay_pos_align")
-	
-func overlay_pos_align():
-	
-	if global_position.y >= GameSetting.world_heigh / 2 * 1:
-		$overlayGuidance.global_position.y -= GameSetting.card_height + 250
-		$CardPlace.global_position.y -= GameSetting.card_height + 250
-		pass
-	if global_position.x >= GameSetting.world_width / 2 * 1:
-		$overlayGuidance.global_position.x -= GameSetting.card_width *2
-		$CardPlace.global_position.x -= GameSetting.card_width *2
-		pass
 	
 func overlay_show():
 	#if not InteractionController.check_overlay_activatable(self):

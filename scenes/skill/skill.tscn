@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://c1r51gco2qk4d"]
+[gd_scene load_steps=5 format=3 uid="uid://c1r51gco2qk4d"]
 
 [ext_resource type="Script" uid="uid://cg2exu4ps05yo" path="res://scenes/skill/skill.gd" id="1_uksre"]
 [ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="2_7vhdr"]
-[ext_resource type="Texture2D" uid="uid://cdl1per2qbp3x" path="res://assets/my_assets/images/ramen/flash.png" id="3_0ckqy"]
 [ext_resource type="PackedScene" uid="uid://bha6awvk1ooca" path="res://scenes/ui/overlay_window.tscn" id="4_0ckqy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhdr"]
@@ -13,24 +12,35 @@ collision_layer = 128
 collision_mask = 64
 script = ExtResource("1_uksre")
 
-[node name="icon" type="Sprite2D" parent="."]
+[node name="normal" type="Sprite2D" parent="."]
 position = Vector2(51, 51)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_7vhdr")
 region_enabled = true
 region_rect = Rect2(0, 0, 256, 256)
 
-[node name="activated" type="Sprite2D" parent="."]
-position = Vector2(52.3749, 39.3749)
-scale = Vector2(0.048462, 0.048462)
-texture = ExtResource("3_0ckqy")
-region_rect = Rect2(768, 0, 256, 256)
+[node name="active" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(51, 51)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_7vhdr")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 256)
+
+[node name="halt" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(51, 51)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_7vhdr")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 256)
 
 [node name="CountDown" type="Label" parent="."]
-offset_left = 24.0
-offset_top = 71.0
-offset_right = 80.0
-offset_bottom = 138.0
+custom_minimum_size = Vector2(100, 0)
+offset_top = 87.0
+offset_right = 100.0
+offset_bottom = 154.0
+horizontal_alignment = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(50.5, 49.5)

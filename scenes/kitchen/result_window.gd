@@ -57,6 +57,7 @@ func pop():
 	$next.visible = true	
 	_result_shown = true
 	collision_layer = saved_layer
+	GameSetting.beat_mult = 1.0
 	
 	if GameState.stage.is_cleared():
 		while(true):

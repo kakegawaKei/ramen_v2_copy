@@ -81,6 +81,7 @@ region_rect = Rect2(1740, 94, 640, 669)
 
 [node name="2" type="Sprite2D" parent="Rarm"]
 visible = false
+z_index = 1
 position = Vector2(-324, 158)
 texture = ExtResource("1_5dbml")
 region_enabled = true
@@ -88,6 +89,7 @@ region_rect = Rect2(2498, 382, 291, 406)
 
 [node name="3" type="Sprite2D" parent="Rarm"]
 visible = false
+z_index = 1
 position = Vector2(-268, -80)
 texture = ExtResource("1_5dbml")
 region_enabled = true
@@ -103,6 +105,7 @@ region_enabled = true
 region_rect = Rect2(1024, 279, 472, 514)
 
 [node name="ramen" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-254, 475)
 texture = ExtResource("1_5dbml")
 region_enabled = true

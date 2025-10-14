@@ -57,6 +57,7 @@ func _ready():
 func on_clicked(event: InputEvent) -> void:
 	if is_moving or lock_for_drag:
 		return
+	overlay_hide()
 	if event is InputEventMouseButton and event.pressed:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知
@@ -254,3 +255,13 @@ func my_copy():
 	d.override_colors = _override_colors
 	d.draw()
 	return d
+
+
+var ovl_orig
+func overlay_show():
+	if not lock_for_drag:
+		ovl_orig = global_position
+		global_position.y = ovl_orig.y - 30
+func overlay_hide():
+	if not lock_for_drag:
+		global_position.y = ovl_orig.y

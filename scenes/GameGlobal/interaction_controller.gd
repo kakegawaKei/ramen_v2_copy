@@ -1,6 +1,6 @@
 extends Node
 
-enum State { IDLE, PLAYING, REMOVE, INTERMISSION }
+enum State { IDLE, PLAYING, STAGE_RESULT, INTERMISSION }
 var state: State = State.IDLE
 
 var kitchen
@@ -80,8 +80,8 @@ func put_draggable_on(draggable:Node2D, destination):
 			return 
 				
 	set_state(State.IDLE)
-	draggable.leave_current_loccation()
-	destination.put_draggable(draggable,gp)
+	await draggable.leave_current_loccation()
+	await destination.put_draggable(draggable,gp)
 	set_state(State.PLAYING)
 		
 	#
@@ -112,6 +112,7 @@ func _on_cooking_start_button_clicked(button):
 	
 
 func set_state(s):
+	GameSetting.beat_mult = 1
 	state = s
 
 
@@ -146,36 +147,11 @@ func _notification(what: int) -> void:
 func grabbing():
 	if dragging_card: return true
 	return false
+	
+func fast_forward():
+	GameSetting.beat_mult = 16
 #
-#func check_overlay_activatable(a:Area2D):
-	#if not overlay_root:
-		#overlay_root = a
-		#return true
-	#
-	#var p = a.get_parent()
-	#while p:
-		#if p == overlay_root:
-			#return true
-			#
-		#p = p.get_parent()
-		#
-	##if a not in overlay_waiting_stack:
-		##overlay_waiting_stack.append(a)
-	#overlay_root._on_mouse_exited()
-	#overlay_root = a
-	#return true
-		#
-#func deactivate_overlay(a:Area2D):
-	#if overlay_root == a:
-		#overlay_root = null
-	##overlay_waiting_stack.erase(a)
-	##
-	##var next_overlay = overlay_waiting_stack.pop_front()
-	##if next_overlay:
-		##if next_overlay.get_tree():
-			##if next_overlay.has_method("_on_mouse_enterd"):
-				##next_overlay._on_mouse_entered()
-	##
 
 func holding(x):
+	print_debug("fast_forward")
 	return dragging_card  == x

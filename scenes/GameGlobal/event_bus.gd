@@ -92,6 +92,7 @@ signal skill_updated(skill_id)
 signal start_fever()
 
 signal fly_to(sprite:Node2D, destination:String, duration:float)
+signal fly_to_position(sprite:Node2D, destination:Vector2, duration:float)
 
 signal ramen_incoming()
 signal ramen_exit()

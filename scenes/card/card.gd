@@ -9,7 +9,6 @@ var is_selectable = true
 var place :CardPlace
 var is_moving = false
 var lock_for_drag = true
-var moving_duration = GameSetting.aBeat
 func _ready():	
 	type = Type.TOPPING
 
@@ -20,7 +19,7 @@ func selectable(v):
 	
 func move_to(v, duration = -1):
 	if duration == -1:
-		duration = moving_duration
+		duration = GameSetting.aBeat
 	is_moving = true
 	if duration != 0:
 		var tween = create_tween() 

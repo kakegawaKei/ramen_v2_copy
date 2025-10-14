@@ -11,7 +11,7 @@ var current_customer_idx:
 	get():
 		return num_customer -  customer_data_queue.size() - 1
 var fever_lv = 0
-var fever_lv_th = 1
+var fever_lv_th = 3
 
 var color_weight = {}	
 var hand_limit_bonus = 0

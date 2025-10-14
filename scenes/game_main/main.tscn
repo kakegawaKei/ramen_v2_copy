@@ -128,7 +128,14 @@ position = Vector2(544, 195)
 [node name="review" type="Node2D" parent="FlyingManager"]
 position = Vector2(1263, 634)
 
+[node name="ramen" type="Node2D" parent="FlyingManager"]
+position = Vector2(657, 538)
+
+[node name="deck" type="Node2D" parent="FlyingManager"]
+position = Vector2(1783, 794)
+
 [node name="stage_indicator" parent="." instance=ExtResource("19_qa5wj")]
+z_index = 100
 position = Vector2(1296, 180)
 
 [node name="RamenFinishingButton" parent="." instance=ExtResource("21_utgax")]
@@ -139,7 +146,7 @@ position = Vector2(914, 225)
 
 [node name="result_window" parent="." instance=ExtResource("21_41qt6")]
 visible = false
-z_index = 15
+z_index = 500
 position = Vector2(425, 150)
 
 [node name="deck_checker" type="Node2D" parent="."]

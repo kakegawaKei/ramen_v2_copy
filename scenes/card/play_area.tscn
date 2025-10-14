@@ -13,11 +13,11 @@ script = ExtResource("2_113eh")
 [node name="ramen_position" type="Node2D" parent="."]
 
 [node name="customer_card_position" type="Node2D" parent="."]
-z_index = 1024
+z_index = 100
 position = Vector2(-547, -308)
 
 [node name="RamenIndicator" parent="." instance=ExtResource("2_e1f3k")]
-z_index = 15
+z_index = 100
 position = Vector2(-399, -24)
 
 [node name="focus" type="Sprite2D" parent="."]

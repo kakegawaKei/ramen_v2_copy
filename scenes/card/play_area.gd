@@ -59,16 +59,7 @@ func put_draggable(new_card, initial_position= global_position):
 		new_card.global_position = $/root/Main/toppingCardConsumePosition.global_position
 		new_card.z_index += 100
 		
-		await new_card.ready_to_opening()
-		
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		for e in stocked_effects:
-			await e.apply_effect_to_card(new_card)
-		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		await new_card.consume()
-		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		await play_card(new_card)
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		#new_card.onoff(false)
 		#new_card.visible = false
@@ -77,15 +68,25 @@ func put_draggable(new_card, initial_position= global_position):
 		add_child(new_card)
 		customer_card = new_card
 		customer_card.global_position = $customer_card_position.global_position
+		customer_card.z_index = $customer_card_position.z_index
 		
 		
 	EventBus.card_plaied.emit(new_card)
+	return
 	
 	
 func play_card(card:ToppingCard):	
 	
-	remove_child(card)
+	await card.ready_to_opening()
+	
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	for e in stocked_effects:
+		await e.apply_effect_to_card(card)
 	await GameState.skill_manager().just_before_card_play(card)
+	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	await card.consume()
+	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	remove_child(card)
 	GameState.current_ramen.apply_topping(card)
 	
 	
@@ -100,7 +101,7 @@ func play_card(card:ToppingCard):
 		
 	EventBus.kitchen__update_ramen.emit(GameState.current_ramen)
 	
-	
+	return
 	
 
 func remove_draggable(card):

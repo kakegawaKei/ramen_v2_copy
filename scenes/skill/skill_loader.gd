@@ -22,7 +22,7 @@ func create_skill(skill_id:String):
 
 	product.skill_id = data["skill_id"]
 	product.skill_name = data["skill_name"]
-	product.halt_timing = _fetch(data,"activate_timing")
+	product.activate_timing = _fetch(data,"activate_timing")
 	
 	product.halt_timing = _fetch(data,"halt_timing")
 	product.halt_reboot_timing = _fetch(data,"halt_reboot_timing")
@@ -44,6 +44,15 @@ func create_skill(skill_id:String):
 	
 	product.lv = 1
 	#product.skill_icon = _fetch(skill_icon,"x")
+
+	#画像
+	var kye  = _fetch(data,"skill_icon_sheet","skill1")
+	var x = _fetch(data,"skill_icon_index_x",0)
+	var y = _fetch(data,"skill_icon_index_y",0)
+	var texs = load_original_texture(kye)
+	for type in ["normal","active","halt"]:
+		product.find_child(type).texture = cut_texture(texs[type],x,y)
+
 	product.init()
 	
 	return product
@@ -56,3 +65,26 @@ func _fetch(data,key, default= null):
 
 func is_not_for_sale(skill_id):
 	return _fetch(data_table[skill_id],"not_for_sale",false)
+
+var _loaded_texture = {}
+func load_original_texture(key):
+	if not key in _loaded_texture:
+		_loaded_texture[key] = {}
+		var path = "res://assets/my_assets/images/skills/" + key
+		
+		for type in ["normal","active","halt"]:
+			var texture = load(path + "_" + type+".png") as Texture2D
+			#print(texture)
+			_loaded_texture[key][type] = texture
+	return _loaded_texture[key]
+		
+func cut_texture(tex:Texture2D,x,y): 
+	var tile := 256
+
+
+	var region := Rect2i(x * tile, y * tile, tile, tile)
+	var atlas := AtlasTexture.new()
+	atlas.atlas = tex
+	atlas.region = region
+	return atlas
+	

@@ -10,7 +10,9 @@
 	"x": 1,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_good_stuff.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 0,
+	"skill_icon_index_y": 0
   },
   "s_mountain": {
 	"skill_id": "s_mountain",
@@ -25,7 +27,9 @@
 	"x": 15,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_mountain.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 1,
+	"skill_icon_index_y": 0
   },
   "s_fever_bonus": {
 	"skill_id": "s_fever_bonus",
@@ -39,7 +43,9 @@
 	"x": 2,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_fever_bonus.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 2,
+	"skill_icon_index_y": 0
   },
   "s_boost_low_rality": {
 	"skill_id": "s_boost_low_rality",
@@ -54,7 +60,9 @@
 	"x": 15,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_boost_low_rality.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 3,
+	"skill_icon_index_y": 0
   },
   "s_boost_high_rarily": {
 	"skill_id": "s_boost_high_rarily",
@@ -69,7 +77,9 @@
 	"x": 3,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_boost_high_rarily.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 0,
+	"skill_icon_index_y": 1
   },
   "s_trash_and_bonus": {
 	"skill_id": "s_trash_and_bonus",
@@ -82,7 +92,9 @@
 	"x": 25,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_trash_and_bonus.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 1,
+	"skill_icon_index_y": 1
   },
   "s_add_chip": {
 	"skill_id": "s_add_chip",
@@ -95,7 +107,10 @@
 	"x": 40,
 	"a": -20,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_add_chip.png"
+	"not_for_sale": true,
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 2,
+	"skill_icon_index_y": 1
   },
   "s_unhappy_recovery": {
 	"skill_id": "s_unhappy_recovery",
@@ -110,7 +125,9 @@
 	"x": 50,
 	"a": -25,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_unhappy_recovery.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 3,
+	"skill_icon_index_y": 1
   },
   "s_trash_boost": {
 	"skill_id": "s_trash_boost",
@@ -123,7 +140,9 @@
 	"x": 7,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_trash_boost.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 0,
+	"skill_icon_index_y": 2
   },
   "s_noreturn_1": {
 	"skill_id": "s_noreturn_1",
@@ -138,7 +157,9 @@
 	"x": 25,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_noreturn_1.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 1,
+	"skill_icon_index_y": 2
   },
   "s_noreturn_2": {
 	"skill_id": "s_noreturn_2",
@@ -155,7 +176,9 @@
 	"x": 1,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_noreturn_2.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 2,
+	"skill_icon_index_y": 2
   },
   "s_quick_draw": {
 	"skill_id": "s_quick_draw",
@@ -170,7 +193,9 @@
 	"x": 1,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_quick_draw.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 3,
+	"skill_icon_index_y": 2
   },
   "s_increace_hand": {
 	"skill_id": "s_increace_hand",
@@ -183,7 +208,9 @@
 	"x": 1,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_increace_hand.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 0,
+	"skill_icon_index_y": 3
   },
   "s_firstlook": {
 	"skill_id": "s_firstlook",
@@ -193,12 +220,14 @@
 	"max_lv": 3,
 	"desc": "desc_s_firstlook",
 	"condition_id": "play_m_or_less",
-	"m": 1,
+	"m": 0,
 	"effect_id": "give_score_mult_to_card",
 	"x": 1,
 	"a": 1,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_firstlook.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 1,
+	"skill_icon_index_y": 3
   },
   "s_inc_limit_by_pure_color": {
 	"skill_id": "s_inc_limit_by_pure_color",
@@ -212,7 +241,9 @@
 	"x": 1,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_inc_limit_by_pure_color.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 2,
+	"skill_icon_index_y": 3
   },
   "s_resonance": {
 	"skill_id": "s_resonance",
@@ -225,7 +256,9 @@
 	"x": 5,
 	"a": 0,
 	"skill_remove_fee": 0,
-	"skill_icon": "s_resonance.png"
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 3,
+	"skill_icon_index_y": 3
   },
   "s_dummy_cqc": {
 	"skill_id": "s_dummy_cqc",
@@ -234,7 +267,10 @@
 	"max_lv": 10,
 	"desc": "desc_s_dummy_cqc",
 	"skill_remove_fee": 50,
-	"not_for_sale": true
+	"not_for_sale": true,
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 0,
+	"skill_icon_index_y": 4
   },
   "s_dummy_marksman": {
 	"skill_id": "s_dummy_marksman",
@@ -243,7 +279,10 @@
 	"max_lv": 10,
 	"desc": "desc_s_dummy_marksman",
 	"skill_remove_fee": 100,
-	"not_for_sale": true
+	"not_for_sale": true,
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 1,
+	"skill_icon_index_y": 4
   },
   "s_dummy_focus": {
 	"skill_id": "s_dummy_focus",
@@ -252,6 +291,9 @@
 	"max_lv": 10,
 	"desc": "desc_s_dummy_focus",
 	"skill_remove_fee": 200,
-	"not_for_sale": true
+	"not_for_sale": true,
+	"skill_icon_sheet": "skill1",
+	"skill_icon_index_x": 2,
+	"skill_icon_index_y": 4
   }
 }

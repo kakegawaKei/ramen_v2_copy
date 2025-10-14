@@ -10,48 +10,49 @@ class_name SkillManager
 	#
 func _trigger(timing, card):
 	for skill in skills:
-		skill.trigger(timing, card)
+		await skill.trigger(timing, card)
 		
+	return
 		
 # TRIGGER
 func after_trash(card):
 	print_debug("after_trash")
 	
-	_trigger("after_trash", card)
+	await _trigger("after_trash", card)
 	#for skill in skills:
 		#hogehoge
 
 
 func play_card(card,n):
 	print_debug("trigger_play_card")
-	_trigger("card_plaied", card)
+	await _trigger("card_plaied", card)
 	
 func just_before_card_play(card):
 	print_debug("just_before_card_play")
-	_trigger("just_before_card_play", card)
-		
+	await _trigger("just_before_card_play", card)
+	return
 		
 
 func customer_incoming():
 	print_debug("customer_incoming")
-	_trigger("customer_incoming", null)
+	await _trigger("customer_incoming", null)
 	
 func customer_happy():
 	print_debug("customer_happy")
-	_trigger("customer_happy", null)
+	await _trigger("customer_happy", null)
 func customer_unhappy():
 	print_debug("customer_unhappy")
-	_trigger("customer_unhappy", null)
+	await _trigger("customer_unhappy", null)
 	
 func after_draw(card):
 	print_debug("after_draw")
-	_trigger("after_draw", card)
+	await _trigger("after_draw", card)
 
 	
 func calc_ramen_score_mult():
 	print_debug("calc_ramen_score_mult")
-	_trigger("calc_ramen_score_mult", null)
+	await _trigger("calc_ramen_score_mult", null)
 	
 func start_stage():
 	print_debug("start_stage")
-	_trigger("start_stage", null)
+	await _trigger("start_stage", null)
