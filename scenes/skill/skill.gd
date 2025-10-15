@@ -75,6 +75,7 @@ var mode:
 			Mode.BUY:
 				$CountDown.visible = false
 				lock_for_drag = false
+				$Price.text = "$" + str(selling_price())
 			Mode.UPDATE:
 				$CountDown.visible = false
 				lock_for_drag = false
@@ -103,6 +104,7 @@ func init(m = Mode.ACTION):
 	if not count_down_timer:
 		count_down_timer = count_donw_steps
 	mode = m
+	$name.text = tr(skill_name)
 	#print(skill_id,activate_timing,"ddddddddddddddddddddddddddddddd")
 		
 func trigger(timing, trigger_card:ToppingCard):
@@ -131,12 +133,15 @@ func trigger(timing, trigger_card:ToppingCard):
 	
 func fire_icon(target):
 	
-	var fly_time = GameSetting.aBeat
+	var fly_time = GameSetting.aBeat/2
 	await get_tree().create_timer(fly_time).timeout
 	var icon = $active.duplicate()
 	add_child(icon)
 	icon.global_position = global_position
-	EventBus.fly_to_position.emit(icon, target.global_position,fly_time)
+	if target is String:
+		EventBus.fly_to.emit(icon, target,fly_time)
+	else:
+		EventBus.fly_to_position.emit(icon, target.global_position,fly_time)
 	await get_tree().create_timer(fly_time*2).timeout
 	return
 	
@@ -181,6 +186,18 @@ func skill_activate(trigger_card:ToppingCard):
 		"unique_no_trash_card_score_boosting":
 			await fire_icon(trigger_card)
 			trigger_card.add_score_bonus(counter)
+		"inc_topping_limit":
+			await fire_icon("domburi")
+			GameState.current_ramen.add_topping_limit(1)
+		"unique_give_score_mult_to_ramen_from_a_number_of_same_color_cards":
+			var card_count = 0 
+			for c in GameState.hands().cards:
+				if c.colors[0] == trigger_card.colors[0]:
+					card_count += 1
+			if card_count > 0:
+				await fire_icon("ramen")
+				GameState.current_ramen.add_score_mult(self, (x*lv+a) * card_count,true)
+			
 	img_switch("normal")
 			
 	return
@@ -219,6 +236,8 @@ func _check_condition(card:ToppingCard,given_m):
 			return card.rarity() >= given_m
 		"card_rarity_equal_to_m":
 			return card.rarity() == given_m
+		"card_has_playable_color":
+			return card.colors[0] == GameState.play_area().get_next_color()[0]
 	return true
 
 func count_down():

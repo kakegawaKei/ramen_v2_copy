@@ -162,8 +162,12 @@ func is_playable(card:ToppingCard):
 		eq = false
 	else:
 		eq =  card.colors[0] in last_colors
+		
 	for ef in card.data.topping_effects: 
-		eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids
+		eq = eq or ef.effect_id in GameSetting.wilid_card_effect_ids 
+	
+	for ef in stocked_effects:
+		eq = eq or (ef.effect_id == "ef_change_next_color" and ef.duration > 0)
 	if last_colors.size() == 0:
 		eq = false
 		

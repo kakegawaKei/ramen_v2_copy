@@ -232,7 +232,7 @@
   "s_inc_limit_by_pure_color": {
 	"skill_id": "s_inc_limit_by_pure_color",
 	"skill_name": "nm_s_inc_limit_by_pure_color",
-	"activate_timing": "card_plaied",
+	"activate_timing": "just_before_card_play",
 	"min_lv": 1,
 	"max_lv": 1,
 	"desc": "desc_s_inc_limit_by_pure_color",

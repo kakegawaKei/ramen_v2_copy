@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://c1r51gco2qk4d"]
+[gd_scene load_steps=6 format=3 uid="uid://c1r51gco2qk4d"]
 
 [ext_resource type="Script" uid="uid://cg2exu4ps05yo" path="res://scenes/skill/skill.gd" id="1_uksre"]
 [ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="2_7vhdr"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="3_0ckqy"]
 [ext_resource type="PackedScene" uid="uid://bha6awvk1ooca" path="res://scenes/ui/overlay_window.tscn" id="4_0ckqy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7vhdr"]
@@ -40,6 +41,22 @@ custom_minimum_size = Vector2(100, 0)
 offset_top = 87.0
 offset_right = 100.0
 offset_bottom = 154.0
+horizontal_alignment = 1
+
+[node name="Price" type="Label" parent="."]
+custom_minimum_size = Vector2(100, 0)
+offset_top = 87.0
+offset_right = 100.0
+offset_bottom = 154.0
+horizontal_alignment = 1
+
+[node name="name" type="Label" parent="."]
+custom_minimum_size = Vector2(100, 0)
+offset_top = -22.0
+offset_right = 100.0
+offset_bottom = 45.0
+theme = ExtResource("3_0ckqy")
+text = "name"
 horizontal_alignment = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

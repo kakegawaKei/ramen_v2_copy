@@ -74,6 +74,8 @@ func draw_score(ramen:Ramen):
 func _allocate_effect_icons():
 	var x = 0
 	for ef in effect_icons:
+		if not effect_icons[ef].visible:
+			continue
 		effect_icons[ef].position = Vector2(x,0)
 		x += effect_icons[ef].width
 	pass

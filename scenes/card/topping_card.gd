@@ -58,6 +58,8 @@ func on_clicked(event: InputEvent) -> void:
 	if is_moving or lock_for_drag:
 		return
 	overlay_hide()
+	for ef in [$ef1,$ef2]:
+		ef.overlay_hide()
 	if event is InputEventMouseButton and event.pressed:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知

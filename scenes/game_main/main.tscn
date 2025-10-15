@@ -111,7 +111,7 @@ position = Vector2(1460, 85)
 position = Vector2(938, 461)
 
 [node name="SkillManager" type="Node2D" parent="."]
-position = Vector2(535, 7)
+position = Vector2(535, 28)
 script = ExtResource("13_hxul6")
 metadata/_custom_type_script = "uid://4wh8b72qdtq1"
 
@@ -121,6 +121,9 @@ script = ExtResource("19_bcbbo")
 
 [node name="cash" type="Node2D" parent="FlyingManager"]
 position = Vector2(1263, 306)
+
+[node name="domburi" type="Node2D" parent="FlyingManager"]
+position = Vector2(1057, 593)
 
 [node name="customer" type="Node2D" parent="FlyingManager"]
 position = Vector2(544, 195)
