@@ -28,6 +28,7 @@ var boss_tip = 100
 
 var trash_cost = 3
 var customer_results = {}
+var latest_result = "EMPTY"
 
 var paid_draw_costs = 0
 var income = 0
@@ -41,13 +42,12 @@ func init(stage_id, stage_level):
 	
 	color_weight = {"newness":2, "volume":2, "taste":2}
 	
-	var mult = 1.35
+	var mult = 1.45
 	first_customer_req_score = ceili(5*pow(mult,stage_level-1))
 	req_score_step_delta = ceili(1*pow(mult,stage_level-1))
-	boss_score = ceili(10*pow(mult,stage_level-1))
+	boss_score = ceili(15*pow(mult,stage_level-1))
 	if stage_level % 3 == 0:
 		boss_score  = ceili(boss_score * 1.3)
-	first_customer_req_score = ceili(3*pow(mult,stage_level-1))
 	tip = (9 + stage_level) * 3
 	boss_tip = tip * 3
 	#
@@ -137,8 +137,12 @@ func is_cleared():
 			
 	return false
 
+func get_latest_customer_result():
+	latest_result
+	
 func remember_result(cd:CustomerData,is_cleared):
 	customer_results[cd] = is_cleared
+	latest_result = is_cleared
 	
 func get_draw_cost() -> int:
 	return trash_cost

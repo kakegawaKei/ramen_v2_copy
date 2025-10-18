@@ -1,15 +1,11 @@
 class_name Run
 
 
-var cash = 30
+var cash:int = 30
 var pack_list:Array[ToppingPack] = []
 var skill_id_list = {}
-var stage_idx = 1
+var stage_idx:int = 1
 var last_stage_idx = 9
-
-func add_cash(v):
-	cash += v
-	EventBus.cash_update.emit(v)
 
 func init():
 	
@@ -20,6 +16,29 @@ func init():
 	skill_id_list["s_dummy_cqc"] = 10
 	skill_id_list["s_dummy_marksman"] = 10
 	skill_id_list["s_dummy_focus"] = 10
+
+func load_save_data(data):
+	cash = data["cash"]
+	stage_idx = data["stage_idx"]
+	skill_id_list = data["skill_id_list"]
+	pack_list = []
+	for id in data["pack_id_list"]:
+		pack_list.append(Loader.pack_loader.create_topping_pack(id))
+func make_save_data():
+	var data = {}
+	data["cash"] = cash
+	data["stage_idx"] = stage_idx
+	data["skill_id_list"] = skill_id_list
+	var pack_id_list = []
+	for p in pack_list:
+		pack_id_list.append(p.pack_id)
+	data["pack_id_list"] = pack_id_list
+	
+	return data
+
+func add_cash(v):
+	cash += v
+	EventBus.cash_update.emit(v)
 			
 
 func make_deck_card_list() -> Array[String]:

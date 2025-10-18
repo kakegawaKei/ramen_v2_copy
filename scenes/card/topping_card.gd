@@ -262,8 +262,10 @@ func my_copy():
 var ovl_orig
 func overlay_show():
 	if not lock_for_drag:
-		ovl_orig = global_position
-		global_position.y = ovl_orig.y - 30
+		if global_position:
+			ovl_orig = global_position
+			global_position.y = ovl_orig.y - 30
 func overlay_hide():
 	if not lock_for_drag:
-		global_position.y = ovl_orig.y
+		if global_position and ovl_orig:
+			global_position.y = ovl_orig.y

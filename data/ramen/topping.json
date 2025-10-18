@@ -16,14 +16,15 @@
 	"score": 1,
 	"effect_id": "ef_additional_play",
 	"scale": 1,
-	"img": "ice_cream.png"
+	"img": "icecream.png"
   },
   "t_banana": {
 	"topping_id": "t_banana",
 	"parts_name": "t_banana",
 	"color": "newness",
 	"rarity": 3,
-	"score": 4
+	"score": 4,
+	"img": "banana.png"
   },
   "t_ebi": {
 	"topping_id": "t_ebi",
@@ -43,7 +44,8 @@
 	"effect_id": "ef_additional_play",
 	"scale": 1,
 	"effect_id_2": "ef_change_next_color",
-	"duration_2": 1
+	"duration_2": 1,
+	"img": "sushi.png"
   },
   "t_kani": {
 	"topping_id": "t_kani",
@@ -54,7 +56,8 @@
 	"effect_id": "ef_additional_play",
 	"scale": 2,
 	"effect_id_2": "ef_change_next_color",
-	"duration_2": 2
+	"duration_2": 2,
+	"img": "kani.png"
   },
   "t_atuage": {
 	"topping_id": "t_atuage",
@@ -70,7 +73,8 @@
 	"color": "taste",
 	"rarity": 2,
 	"score": 2,
-	"effect_id": "ef_wild"
+	"effect_id": "ef_wild",
+	"img": "koumi.png"
   },
   "t_big_mennma": {
 	"topping_id": "t_big_mennma",
@@ -100,7 +104,8 @@
 	"color": "taste",
 	"rarity": 5,
 	"score": 7,
-	"effect_id": "ef_wild"
+	"effect_id": "ef_wild",
+	"img": "yuba.png"
   },
   "t_nasu": {
 	"topping_id": "t_nasu",
@@ -110,7 +115,8 @@
 	"score": 3,
 	"effect_id": "ef_multiply",
 	"scale": 2,
-	"duration": 3
+	"duration": 3,
+	"img": "nasu.png"
   },
   "t_tamago": {
 	"topping_id": "t_tamago",
@@ -151,7 +157,8 @@
 	"color": "volume",
 	"rarity": 5,
 	"score": 10,
-	"effect_id": "ef_wild"
+	"effect_id": "ef_wild",
+	"img": "gyoza.png"
   },
   "t_buta2": {
 	"topping_id": "t_buta2",
@@ -159,6 +166,7 @@
 	"color": "volume",
 	"rarity": 5,
 	"score": 20,
-	"effect_id": "ef_stopper"
+	"effect_id": "ef_stopper",
+	"img": "buta2.png"
   }
 }

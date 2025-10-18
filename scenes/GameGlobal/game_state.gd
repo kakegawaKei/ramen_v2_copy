@@ -14,11 +14,15 @@ enum State {ON_STAGE, INTERMISSION}
 var state = State.ON_STAGE
 
 func _ready() -> void:
-	init_rnd(100)
 	
-	var run = Run.new()
-	set_run(run)
-	run.init()
+	if not load_latest_save():
+		# run initiaailze
+		print_debug("initialize new run")
+		init_rnd(100)
+		
+		var run = Run.new()
+		set_run(run)
+		run.init()
 	
 func init_rnd(seed):
 	rng = RandomNumberGenerator.new()
@@ -73,3 +77,43 @@ func set_state(s:State):
 	if state in map:
 		print_debug(map[state])
 		get_tree().change_scene_to_file(map[state])
+		if state == State.INTERMISSION:
+			save()
+
+
+func save():
+	var data = {"data":{},"metadata":{}}
+	data["data"]["run"] = run.make_save_data()
+	data["data"]["rng_seed"] = rng.seed
+	data["data"]["rng_state"] = rng.state
+	
+	# タイムスタンプ生成（ゼロ埋め）
+	var dt := Time.get_datetime_dict_from_system()
+	var stamp := "%04d%02d%02d%02d%02d%02d" % [dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second]
+	var path := "res://savedata/savedata_%s.json" % stamp
+
+	# JSON化（整形したくなければ第二引数を "" に）
+	var json_text := JSON.stringify(data, "  ")
+
+	# 書き出し
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		push_error("Failed to open file for write: %s (err=%d)" % [path, FileAccess.get_open_error()])
+		return
+	f.store_string(json_text)
+	f.close()
+	print_debug("Saved:", path)
+	
+func load_latest_save() -> bool:
+	var path := "res://savedata/"
+	var data = SaveLoader.load_latest_save(path)
+	if not data:
+		return false
+	
+	init_rnd(data["data"]["rng_seed"])
+	rng.state = data["data"]["rng_state"] 
+	
+	set_run(Run.new())
+	run.load_save_data(data["data"]["run"])
+	return true
+	

@@ -55,6 +55,8 @@ func apply_effect_to_card(card:ToppingCard):
 		_:
 			return
 	duration -= 1
+	if duration <= 0:
+		icon.visible = false
 	icon.draw_dur(duration)
 	
 func apply_effect_to_hand():

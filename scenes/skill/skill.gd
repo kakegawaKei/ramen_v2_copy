@@ -184,8 +184,9 @@ func skill_activate(trigger_card:ToppingCard):
 			print("unique_give_score_from_trashed_card ", v)
 			
 		"unique_no_trash_card_score_boosting":
-			await fire_icon(trigger_card)
-			trigger_card.add_score_bonus(counter)
+			if counter > 0:
+				await fire_icon(trigger_card)
+				trigger_card.add_score_bonus(counter)
 		"inc_topping_limit":
 			await fire_icon("domburi")
 			GameState.current_ramen.add_topping_limit(1)
@@ -238,6 +239,12 @@ func _check_condition(card:ToppingCard,given_m):
 			return card.rarity() == given_m
 		"card_has_playable_color":
 			return card.colors[0] == GameState.play_area().get_next_color()[0]
+		"last_customer_is_unhappy":
+			if GameState.stage.customer_results.size() == 0:
+				return false
+			else:
+				var r = GameState.stage.get_latest_customer_result()
+				return not r 
 	return true
 
 func count_down():
