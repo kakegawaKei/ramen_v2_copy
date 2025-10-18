@@ -75,12 +75,14 @@ func get_base_score():
 	return score
 	
 	
-func apply_topping(topping:ToppingCard):
+func alert_for_apply_topping(topping:ToppingCard):
 	if topping in toppings:
 		push_error(topping," is aleady applied")
 		return
-	add_child(topping)
 	toppings.append(topping)
+	
+func apply_topping(topping:ToppingCard):
+	add_child(topping)
 	hardpoints[toppings.size()-1].add(topping)
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	

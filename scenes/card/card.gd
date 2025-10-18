@@ -18,6 +18,8 @@ func selectable(v):
 		$Selectable.visible = not is_selectable
 	
 func move_to(v, duration = -1):
+	if is_moving:
+		return
 	if duration == -1:
 		duration = GameSetting.aBeat
 	is_moving = true

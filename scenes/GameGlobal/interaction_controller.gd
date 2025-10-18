@@ -1,6 +1,6 @@
 extends Node
 
-enum State { IDLE, PLAYING, STAGE_RESULT, INTERMISSION }
+enum State { IDLE, PLAYING, STAGE_RESULT, INTERMISSION,CARD_PLAIED }
 var state: State = State.IDLE
 
 var kitchen
@@ -35,6 +35,11 @@ func _on_draggable_clicked(draggable: Node, info) -> void:
 		#
 	match state:
 		State.PLAYING:
+			if info.pressed:
+				hold_dragging_card(draggable)
+			else:
+				release_dragging_card()
+		State.CARD_PLAIED:
 			if info.pressed:
 				hold_dragging_card(draggable)
 			else:
@@ -79,10 +84,8 @@ func put_draggable_on(draggable:Node2D, destination):
 			draggable.back_to_origin()
 			return 
 				
-	set_state(State.IDLE)
 	await draggable.leave_current_loccation()
 	await destination.put_draggable(draggable,gp)
-	set_state(State.PLAYING)
 		
 	#
 func _on_card_plaied(card)->void:
@@ -114,6 +117,7 @@ func _on_cooking_start_button_clicked(button):
 func set_state(s):
 	GameSetting.beat_mult = 1
 	state = s
+	EventBus.interaction_state_change.emit(s)
 
 
 func drawcard(timing:DrawTiming):
@@ -126,7 +130,7 @@ func drawcard(timing:DrawTiming):
 	
 	var card = GameState.deck.draw()
 	GameState.hands().add_card(card,$/root/Main/kitchen/Deck.global_position)
-	await EventBus.card_move_finished
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	check_playable_cards()
 	
 	await GameState.skill_manager().after_draw(card)

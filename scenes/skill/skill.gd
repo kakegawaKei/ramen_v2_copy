@@ -101,8 +101,7 @@ func overlay_pos_align():
 		#pass
 	
 func init(m = Mode.ACTION):
-	if not count_down_timer:
-		count_down_timer = count_donw_steps
+	count_down_timer = count_donw_steps
 	mode = m
 	$name.text = tr(skill_name)
 	#print(skill_id,activate_timing,"ddddddddddddddddddddddddddddddd")
@@ -286,7 +285,7 @@ func get_desc(one_lv_up = false):
 	desc_f = desc_f.replace("{skill_remove_fee}",str(skill_remove_fee))
 	return nm_lv + "\n"+desc_f
 	
-func selling_price():
+func selling_price()->int:
 	return 70
 
 func my_copy():

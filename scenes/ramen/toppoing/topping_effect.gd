@@ -39,6 +39,7 @@ func apply_effect_to_ramen(ramen:Ramen):
 			return
 	
 	
+	return 
 func apply_effect_to_card(card:ToppingCard):
 	if duration <= 0: return
 	
@@ -58,7 +59,7 @@ func apply_effect_to_card(card:ToppingCard):
 	if duration <= 0:
 		icon.visible = false
 	icon.draw_dur(duration)
-	
+	return 
 func apply_effect_to_hand():
 	#print_debug("apply_effect_to_hand", duration)
 	#if duration <= 0: 

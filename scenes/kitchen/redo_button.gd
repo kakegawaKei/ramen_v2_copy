@@ -8,11 +8,16 @@ func _ready():
 func clicked_action():
 	#override
 	var go_to_scoreing =false
+	
+	if InteractionController.state == InteractionController.State.CARD_PLAIED:
+		var s = await EventBus.interaction_state_change
+		if not s == InteractionController.State.PLAYING:
+			return
 	EventBus.finish_card_play.emit(go_to_scoreing)
 	visible = false
 
 func _on_ramen_incoming():
-	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	visible = true
 
 func _on_finish_card_play(x):

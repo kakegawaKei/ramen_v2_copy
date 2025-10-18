@@ -49,11 +49,21 @@ func can_add_topping():
 		#pass
 		#for effect in card.data.topping_effects:
 			
+var card_playing_queue = []
 func put_draggable(new_card, initial_position= global_position):
 	new_card.lock_for_drag = true
+	InteractionController.set_state(InteractionController.State.CARD_PLAIED)
 	#calc_effect()
+	card_playing_queue.append(new_card)
+	if card_playing_queue.size() > 1:
+		return
 	
+	while card_playing_queue.size() > 0:
+		await _put_draggable(card_playing_queue.pop_front())
+		
+	InteractionController.set_state(InteractionController.State.PLAYING)
 	
+func _put_draggable(new_card):
 	if new_card is ToppingCard:
 		add_child(new_card)
 		new_card.global_position = $/root/Main/toppingCardConsumePosition.global_position
@@ -63,6 +73,7 @@ func put_draggable(new_card, initial_position= global_position):
 		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		#new_card.onoff(false)
 		#new_card.visible = false
+		
 	
 	elif new_card is CustomerCard:
 		add_child(new_card)
@@ -72,31 +83,34 @@ func put_draggable(new_card, initial_position= global_position):
 		
 		
 	EventBus.card_plaied.emit(new_card)
-	return
+	card_playing_queue.erase(new_card)
+	
 	
 	
 func play_card(card:ToppingCard):	
 	
+	await GameState.skill_manager().just_before_card_play(card)
+	GameState.current_ramen.alert_for_apply_topping(card)
 	await card.ready_to_opening()
 	
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	for e in stocked_effects:
 		await e.apply_effect_to_card(card)
-	await GameState.skill_manager().just_before_card_play(card)
 	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	await card.consume()
 	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	remove_child(card)
-	GameState.current_ramen.apply_topping(card)
+	await GameState.current_ramen.apply_topping(card)
 	
 	
 	for effect in card.data.topping_effects:
 		if effect.duration > 0:
 			stocked_effects.append(effect)
-		effect.apply_effect_to_ramen(ramen)
+			EventBus.ramen_effect_added.emit(ramen)
+		await effect.apply_effect_to_ramen(ramen)
 		
 	for e in stocked_effects:
-		e.apply_effect_to_hand()
+		await e.apply_effect_to_hand()
 	await GameState.skill_manager().play_card(card, num_topping())
 		
 	EventBus.kitchen__update_ramen.emit(GameState.current_ramen)
@@ -142,6 +156,7 @@ func cleanup():
 		e.duration = -100
 		e.apply_effect_to_hand()
 	stocked_effects = []
+	card_playing_queue = []
 
 
 	

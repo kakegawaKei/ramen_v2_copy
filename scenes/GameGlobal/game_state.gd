@@ -10,12 +10,14 @@ var stage:Stage
 var run:Run
 var deck:Deck
 
-enum State {ON_STAGE, INTERMISSION}
-var state = State.ON_STAGE
+enum State {ON_STAGE, INTERMISSION,NONE}
+var state = State.NONE
 
 func _ready() -> void:
 	
-	if not load_latest_save():
+	if load_latest_save():
+		set_state(State.INTERMISSION)
+	else:
 		# run initiaailze
 		print_debug("initialize new run")
 		init_rnd(100)
@@ -23,6 +25,7 @@ func _ready() -> void:
 		var run = Run.new()
 		set_run(run)
 		run.init()
+		set_state(State.ON_STAGE)
 	
 func init_rnd(seed):
 	rng = RandomNumberGenerator.new()

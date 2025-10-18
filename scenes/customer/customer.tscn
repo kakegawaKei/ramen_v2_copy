@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bpqorikjkupnv"]
+[gd_scene load_steps=5 format=3 uid="uid://bpqorikjkupnv"]
 
 [ext_resource type="Script" uid="uid://x8y1suuppwea" path="res://scenes/customer/customer.gd" id="1_8noaa"]
 [ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="2_duem0"]
 [ext_resource type="PackedScene" uid="uid://b216loiugvh62" path="res://scenes/customer/img/01.tscn" id="3_qqtjw"]
+[ext_resource type="Texture2D" uid="uid://bopc672i54dot" path="res://assets/my_assets/images/chara/customer_shilet.png" id="4_fd46v"]
 
 [node name="Customer" type="Node2D"]
 script = ExtResource("1_8noaa")
@@ -29,3 +30,9 @@ region_rect = Rect2(306, 810, 153, 159)
 
 [node name="chara_sample" parent="." instance=ExtResource("3_qqtjw")]
 visible = false
+
+[node name="shilet" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -281)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_fd46v")

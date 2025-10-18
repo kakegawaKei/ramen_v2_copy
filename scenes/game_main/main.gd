@@ -39,9 +39,8 @@ func start_stage() -> void:
 	
 	await refill_hands()
 	await get_tree().create_timer(GameSetting.aBeat*4).timeout
-func pop_cusstomer():
 	
-	
+func pop_cusstomer_and_ramen():
 	
 	#客来店
 	var customer_card = load("res://scenes/card/customer_card.tscn").instantiate()
@@ -54,23 +53,24 @@ func pop_cusstomer():
 	EventBus.customer_approaching.emit(cd)
 	var machine = $"/root/Main/boiler"
 	machine.cook_ramen()
-	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	await get_tree().create_timer(GameSetting.aBeat*6).timeout
 	
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
-	await get_tree().create_timer(GameSetting.aBeat*3).timeout
-	await get_tree().create_timer(GameSetting.aBeat).timeout
-	GameState.play_area().put_draggable(customer_card)
-	EventBus.customer_incoming.emit(cd)
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	
-func pop_ramen():
-	var machine = $"/root/Main/boiler"
-	#await get_tree().create_timer(GameSetting.aBeat).timeout
+	machine.door_open(true)
+	
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	await machine.remove_ramen()
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
 	GameState.play_area().set_ramen(ramen)
+	
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
+	GameState.play_area().put_draggable(customer_card)
+	EventBus.customer_incoming.emit(cd)
 	EventBus.ramen_incoming.emit()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	ramen.find_child("hand").visible = false
@@ -95,8 +95,7 @@ func _run_stage_loop() -> void:
 		print_debug("make_save_point")
 		await refill_hands()
 
-		await pop_cusstomer()
-		await pop_ramen()
+		await pop_cusstomer_and_ramen()
 		GameSetting.beat_mult = 1.0
 		InteractionController.set_state(InteractionController.State.PLAYING)
 		#調理終了を待つ
@@ -217,7 +216,11 @@ func refill_hands():
 			
 		InteractionController.drawcard(timing)
 		#await get_tree().create_timer(GameSetting.aBeat/4).timeout
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+		
+		if i < a -1:
+			await get_tree().create_timer(GameSetting.aBeat/4).timeout
+		else:
+			await get_tree().create_timer(GameSetting.aBeat).timeout
 	return
 		
 	

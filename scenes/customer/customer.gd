@@ -3,6 +3,15 @@ extends Node2D
 
 var data:CustomerData
 
+func _ready():
+	call_deferred("switch_img")
+	
+func switch_img():
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	$shilet.visible = false
+	
+	$chara.visible = true
+	
 func set_data(d):
 	data = d
 	create_img()
@@ -43,6 +52,7 @@ func create_img():
 		chara.find_child(r).find_child(str(x)).visible = true
 	
 	add_child(chara)
+	chara.visible = false
 
 func show_ramen():
 	show_idle_for_eat()

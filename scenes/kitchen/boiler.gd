@@ -13,17 +13,16 @@ func cook_ramen():
 	for i in range(1,4):
 		$led.find_child(str(i)).visible = false
 		
-	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	for i in range(1,4):
-		await get_tree().create_timer(GameSetting.aBeat*0.5).timeout
-		$led.find_child(str(i)).visible = true
-	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	#for i in range(1,4):
+		#await get_tree().create_timer(GameSetting.aBeat*0.5).timeout
+		#$led.find_child(str(i)).visible = true
+	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		
-
-	for i in range(1,4):
-		$led.find_child(str(i)).visible = false
-	$ramen.visible = true
-	door_open(true)
+#
+	#for i in range(1,4):
+		#$led.find_child(str(i)).visible = false
+	#$ramen.visible = true
 	
 	#ramen
 	

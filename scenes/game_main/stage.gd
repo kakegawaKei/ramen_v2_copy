@@ -42,10 +42,12 @@ func init(stage_id, stage_level):
 	
 	color_weight = {"newness":2, "volume":2, "taste":2}
 	
-	var mult = 1.45
-	first_customer_req_score = ceili(5*pow(mult,stage_level-1))
-	req_score_step_delta = ceili(1*pow(mult,stage_level-1))
-	boss_score = ceili(15*pow(mult,stage_level-1))
+	var mult_a = 1.45
+	var mult_b = 1.3
+	var mult_c = 1.4
+	first_customer_req_score = ceili(5*pow(mult_a,stage_level-1))
+	req_score_step_delta = ceili(1*pow(mult_b,stage_level-1))
+	boss_score = ceili(12*pow(mult_c,stage_level-1))
 	if stage_level % 3 == 0:
 		boss_score  = ceili(boss_score * 1.3)
 	tip = (9 + stage_level) * 3
@@ -119,7 +121,7 @@ func start_fever():
 	for cd in customer_data_queue:
 		cd.colors = GameSetting.topping_colors.duplicate()
 	EventBus.start_fever.emit()
-	await GameState.get_tree().create_timer(GameSetting.aBeat*9).timeout
+	await GameState.get_tree().create_timer(GameSetting.aBeat*8).timeout
 	
 func is_fever():
 	#return true

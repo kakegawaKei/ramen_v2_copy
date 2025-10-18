@@ -85,12 +85,13 @@ func _on_customer_incoming(cd):
 		cfi_array.erase(remove_target)
 		
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		EventBus.fly_to.emit(remove_target,"customer", GameSetting.aBeat*2)
+		EventBus.fly_to.emit(remove_target,"customer", GameSetting.aBeat)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	await _align_cfi()
-	
+	await get_tree().create_timer(GameSetting.aBeat*4).timeout
 	if cfi_array.size()>= 1:
 		cfi_array[0].show_color()
+	
 	
 			
 func _align_cfi(imdiate=false):

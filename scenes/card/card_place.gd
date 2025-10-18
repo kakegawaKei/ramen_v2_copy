@@ -45,7 +45,8 @@ func _add_card(card:Card, initial_position):
 func remove_card(card:Card):
 	cards.erase(card)
 	remove_child(card)  
-	_align_cards(false)
+	#await  get_tree().create_timer(GameSetting.aBeat*2).timeout
+	_align_cards(true)
 	
 func _align_cards(align_instant):
 	var w
