@@ -35,6 +35,8 @@ func create_topping_data(topping_id:String):
 	
 	product.topping_id = topping_id
 	product.topping_name = topping_data[topping_id]["parts_name"]
+	product.prefix = topping_data[topping_id]["prefix"]
+	product.short_name = topping_data[topping_id]["short_name"]
 
 	if "img" not in topping_data[topping_id]:
 		#product.texture = textures["nori.png"] 

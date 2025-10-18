@@ -18,6 +18,7 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	
 	lock = true
 	get_parent().lock()
+	$/root/Intermission.remove_holding_pack_view(get_parent().pack_view_source)
 	
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	var x = 30
@@ -28,7 +29,6 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		
 	GameState.run.replace_pack(get_parent().pack_view.pack, item.pack, get_parent().find_pack_view_idx(item))
-	$/root/Intermission.remove_holding_pack_view(get_parent().pack_view_source)
 	
 	var price = get_parent().pack_view.selling_price()
 	get_parent().deck_update()

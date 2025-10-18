@@ -2,6 +2,8 @@ class_name ToppingData
 
 var topping_id:String
 var topping_name:String
+var prefix:String
+var short_name:String
 
 var texture:Texture2D
 

@@ -173,3 +173,69 @@ func finishing():
 	$"negi_machine/1".visible = false
 	$"negi_machine/2".visible = false
 	
+
+func get_ramen_name():
+	var prefixes = {}
+	for topping in toppings:
+		var p = topping.data.prefix
+		if p not in prefixes:
+			prefixes[p] = [1,topping.get_score()]
+		else:
+			prefixes[p][0] += 1
+			prefixes[p][1] += topping.get_score()
+	var prefix = tr(_choose_naming_element(prefixes))
+	
+	var topping_name = ""
+	
+	var short_names = {}
+	for topping in toppings:
+		var n = topping.data.short_name
+		if n not in short_names:
+			short_names[n] = [topping.get_score(),1]
+		else:
+			short_names[n][0] += topping.get_score()
+			short_names[n][1] += 1
+			
+	var topping_name1 = _choose_naming_element(short_names)
+	var topping_name2 = ""
+	if topping_name1 in short_names:
+		if short_names[topping_name1][1] == 2:
+			topping_name2 = "prefix_same_toppingg_2"
+		elif short_names[topping_name1][1] >= 3:
+			topping_name2 = "prefix_same_toppingg_3"
+		else:
+			short_names.erase(topping_name1)
+			topping_name2 = _choose_naming_element(short_names)
+	topping_name1 = tr(topping_name1)
+	topping_name2 = tr(topping_name2)
+	
+	return prefix +"\n"+ topping_name1 +topping_name2 +"\n"+ tr("nm_ramen")
+	
+func _choose_naming_element(naming_list)->String:
+	var max1 = 0
+	var max2 = 0
+	var ans = ""
+	for p in naming_list:
+		if max1 <= naming_list[p][0]:
+			if max2 <= naming_list[p][1]:
+				ans = p
+				max1 = naming_list[p][0]
+				max2 = naming_list[p][1]
+					
+	return ans
+	
+func finazile():
+	#scale = scale * Vector2(1.3,1.3)
+	global_position.y += - 100 
+	$name.visible = true
+	$name.text = get_ramen_name()
+	z_index += 1000
+	
+	$finalize_ve.visible = true
+	$finalize_ve/a.visible = true
+	$finalize_ve/b.visible = false
+	for i in range(6):
+		$finalize_ve/a.visible = not $finalize_ve/a.visible
+		$finalize_ve/b.visible = not $finalize_ve/b.visible
+		
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout

@@ -10,17 +10,23 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		print_debug("clicked")
 		
-		var top := _pick_topmost_area(e.position, true)
-		print_debug(top)
-		if top:
-			if top.has_method("on_clicked"):
-				top.call("on_clicked", e)
+		if  InteractionController.state in [ InteractionController.State.PLAYING, InteractionController.State.INTERMISSION, InteractionController.State.CARD_PLAIED]:
+			var top := _pick_topmost_area(e.position, true)
+			print_debug(top)
+			if top:
+				if top.has_method("on_clicked"):
+					top.call("on_clicked", e)
+		
+		elif e.pressed and InteractionController.state == InteractionController.State.IDLE:
+			InteractionController.fast_forward()
+		elif e.pressed and InteractionController.state == InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE:
+			EventBus.click_somewhere.emit()
 				
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
 		print_debug("right_clicked")
-		if e.is_released() and InteractionController.state == InteractionController.State.IDLE:
+		if e.pressed and InteractionController.state == InteractionController.State.IDLE:
 			InteractionController.fast_forward()
-		if e.is_released() and InteractionController.state == InteractionController.State.STAGE_RESULT:
+		if e.pressed and InteractionController.state == InteractionController.State.STAGE_RESULT:
 			InteractionController.fast_forward()
 	elif e is InputEventMouseMotion:
 		if InteractionController.grabbing():

@@ -50,18 +50,22 @@ func can_add_topping():
 		#for effect in card.data.topping_effects:
 			
 var card_playing_queue = []
+var put_draggable_is_running = false
 func put_draggable(new_card, initial_position= global_position):
 	new_card.lock_for_drag = true
+	var aleardy_put_draggable_is_running = put_draggable_is_running
+	put_draggable_is_running  = true
 	InteractionController.set_state(InteractionController.State.CARD_PLAIED)
 	#calc_effect()
 	card_playing_queue.append(new_card)
-	if card_playing_queue.size() > 1:
+	if aleardy_put_draggable_is_running:
 		return
 	
 	while card_playing_queue.size() > 0:
 		await _put_draggable(card_playing_queue.pop_front())
 		
 	InteractionController.set_state(InteractionController.State.PLAYING)
+	put_draggable_is_running = false
 	
 func _put_draggable(new_card):
 	if new_card is ToppingCard:

@@ -100,7 +100,7 @@ func set_data(_data: ToppingData):
 		if idx > 2:
 			break
 	
-	$Name.text = data.topping_name
+	$Name.text = tr(data.topping_name)
 	
 	var color
 	if data.colors.size() == 0:

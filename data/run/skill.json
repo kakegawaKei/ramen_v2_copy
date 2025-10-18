@@ -1,5 +1,4 @@
-{
-  "s_good_stuff": {
+{  "s_good_stuff": {
 	"skill_id": "s_good_stuff",
 	"skill_name": "nm_s_good_stuff",
 	"activate_timing": "after_draw",
@@ -40,7 +39,7 @@
 	"desc": "desc_s_fever_bonus",
 	"condition_id": "is_fever",
 	"effect_id": "give_score_bonus_to_card",
-	"x": 2,
+	"x": 4,
 	"a": 0,
 	"skill_remove_fee": 0,
 	"skill_icon_sheet": "skill1",
@@ -67,7 +66,7 @@
   "s_boost_high_rarily": {
 	"skill_id": "s_boost_high_rarily",
 	"skill_name": "nm_s_boost_high_rarily",
-	"activate_timing": "card_plaied",
+	"activate_timing": "after_draw",
 	"min_lv": 1,
 	"max_lv": 3,
 	"desc": "desc_s_boost_high_rarily",
@@ -89,7 +88,7 @@
 	"max_lv": 3,
 	"desc": "desc_s_trash_and_bonus",
 	"effect_id": "unique_give_score_from_trashed_card",
-	"x": 25,
+	"x": 50,
 	"a": 0,
 	"skill_remove_fee": 0,
 	"skill_icon_sheet": "skill1",
@@ -166,7 +165,7 @@
 	"activate_timing": "after_draw",
 	"halt_timing": "after_trash",
 	"halt_reboot_timing": "customer_incoming",
-	"count_down_timing": "calc_ramen_score_mult",
+	"count_down_timing": "customer_happy",
 	"count_donw_steps": "COUNT_UP",
 	"min_lv": 1,
 	"max_lv": 3,

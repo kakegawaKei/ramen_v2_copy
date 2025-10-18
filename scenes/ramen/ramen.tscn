@@ -1,9 +1,13 @@
-[gd_scene load_steps=12 format=3 uid="uid://bd73vdmojbcja"]
+[gd_scene load_steps=16 format=3 uid="uid://bd73vdmojbcja"]
 
 [ext_resource type="Script" uid="uid://d3yvwxhllm1jv" path="res://scenes/ramen/ramen.gd" id="1_8q6kl"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="2_63tj2"]
 [ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_ag06d"]
+[ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="2_h3p7h"]
 [ext_resource type="Texture2D" uid="uid://d2f4pfx2xpnf4" path="res://assets/my_assets/images/kitchen/donburi_base.png" id="2_nm87d"]
+[ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="2_w8gsw"]
 [ext_resource type="Texture2D" uid="uid://cdl1per2qbp3x" path="res://assets/my_assets/images/ramen/flash.png" id="3_0g3pw"]
+[ext_resource type="Theme" uid="uid://b2jlk4m2bdv8q" path="res://resources/ja/theme_h1.tres" id="5_os3xr"]
 [ext_resource type="Texture2D" uid="uid://b7jskviy7jh45" path="res://assets/my_assets/images/kitchen/negi.png" id="6_0ct64"]
 [ext_resource type="Texture2D" uid="uid://u1jev4dy2ryq" path="res://assets/my_assets/images/kitchen/negi_machine_2.png" id="6_3514d"]
 [ext_resource type="Texture2D" uid="uid://4ilw75yoswlq" path="res://assets/my_assets/images/kitchen/hand.png" id="6_s2f7b"]
@@ -14,6 +18,118 @@
 
 [node name="Ramen" type="Node2D"]
 script = ExtResource("1_8q6kl")
+
+[node name="finalize_ve" type="Node2D" parent="."]
+visible = false
+position = Vector2(-233, -365)
+
+[node name="name2" type="Label" parent="finalize_ve"]
+z_index = 300
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 435.0
+offset_top = -95.0
+offset_right = 495.0
+offset_bottom = -71.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_63tj2")
+theme_override_constants/line_spacing = -16
+text = ">>click"
+
+[node name="arrow" type="Sprite2D" parent="finalize_ve"]
+position = Vector2(233, 382)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_h3p7h")
+region_enabled = true
+region_rect = Rect2(20, 23, 1172, 741)
+
+[node name="arrow2" type="Sprite2D" parent="finalize_ve"]
+position = Vector2(233, 182)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_h3p7h")
+region_enabled = true
+region_rect = Rect2(20, 704, 1172, 60)
+
+[node name="arrow3" type="Sprite2D" parent="finalize_ve"]
+position = Vector2(233, 27)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_h3p7h")
+region_enabled = true
+region_rect = Rect2(20, 0, 1172, 576)
+
+[node name="a" type="Node2D" parent="finalize_ve"]
+visible = false
+
+[node name="arrow" type="Sprite2D" parent="finalize_ve/a"]
+position = Vector2(-36, 208)
+rotation = 0.282949
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8gsw")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow2" type="Sprite2D" parent="finalize_ve/a"]
+position = Vector2(-45, 493)
+rotation = -0.643372
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8gsw")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow3" type="Sprite2D" parent="finalize_ve/a"]
+position = Vector2(513, 451)
+rotation = -2.80546
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8gsw")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow4" type="Sprite2D" parent="finalize_ve/a"]
+position = Vector2(518, 227)
+rotation = -3.42692
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8gsw")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="b" type="Node2D" parent="finalize_ve"]
+visible = false
+
+[node name="arrow" type="Sprite2D" parent="finalize_ve/b"]
+position = Vector2(-86, 284)
+rotation = 0.0828444
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8gsw")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow2" type="Sprite2D" parent="finalize_ve/b"]
+position = Vector2(-87, 405)
+rotation = -0.242107
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8gsw")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow3" type="Sprite2D" parent="finalize_ve/b"]
+position = Vector2(447, 527)
+rotation = -2.4693
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8gsw")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
+
+[node name="arrow4" type="Sprite2D" parent="finalize_ve/b"]
+position = Vector2(542, 302)
+rotation = -3.30369
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8gsw")
+region_enabled = true
+region_rect = Rect2(1009, 2308, 548, 131)
 
 [node name="donburi" type="Sprite2D" parent="."]
 position = Vector2(-8, -30)
@@ -52,6 +168,29 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 96
 text = "100"
 horizontal_alignment = 1
+
+[node name="name" type="Label" parent="."]
+visible = false
+z_index = 300
+custom_minimum_size = Vector2(768, 283)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -465.0
+offset_right = 388.0
+offset_bottom = -182.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_os3xr")
+theme_override_constants/line_spacing = -16
+text = "洗練された
+アジタママシマシ
+ラーメン"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="topping_hardpoint1" parent="." instance=ExtResource("11_os3xr")]
 position = Vector2(-75, -94)

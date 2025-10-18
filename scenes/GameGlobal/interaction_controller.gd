@@ -1,6 +1,6 @@
 extends Node
 
-enum State { IDLE, PLAYING, STAGE_RESULT, INTERMISSION,CARD_PLAIED }
+enum State { IDLE, PLAYING, STAGE_RESULT, INTERMISSION,CARD_PLAIED,WAIT_FOR_CLICK_SOMEWHERE }
 var state: State = State.IDLE
 
 var kitchen
@@ -155,6 +155,8 @@ func grabbing():
 func fast_forward():
 	GameSetting.beat_mult = 16
 #
+func is_fast_forward():
+	return GameSetting.beat_mult > 1
 
 func holding(x):
 	print_debug("fast_forward")

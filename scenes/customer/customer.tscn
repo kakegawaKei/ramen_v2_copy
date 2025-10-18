@@ -31,8 +31,16 @@ region_rect = Rect2(306, 810, 153, 159)
 [node name="chara_sample" parent="." instance=ExtResource("3_qqtjw")]
 visible = false
 
-[node name="shilet" type="Sprite2D" parent="."]
+[node name="shilet" type="Node2D" parent="."]
+
+[node name="shilet" type="Sprite2D" parent="shilet"]
 z_index = -1
 position = Vector2(0, -281)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_fd46v")
+
+[node name="shilet2" type="Sprite2D" parent="shilet"]
+z_index = -1
+position = Vector2(144, -281)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_fd46v")

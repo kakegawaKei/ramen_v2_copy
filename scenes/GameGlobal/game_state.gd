@@ -20,16 +20,19 @@ func _ready() -> void:
 	else:
 		# run initiaailze
 		print_debug("initialize new run")
-		init_rnd(100)
+		init_rnd()
 		
 		var run = Run.new()
 		set_run(run)
 		run.init()
 		set_state(State.ON_STAGE)
 	
-func init_rnd(seed):
+func init_rnd(seed=null):
 	rng = RandomNumberGenerator.new()
-	#rng.seed = seed
+	if not seed:
+		rng.seed = Time.get_unix_time_from_system()
+	else:
+		rng.seed = seed
 	# stateを保存する
 
 func new_customer(cd:Customer):
@@ -69,6 +72,7 @@ func skill_manager()->SkillManager:
 	return null
 
 func set_state(s:State):
+	var prev_state = state
 	if state == s:
 		return
 	var map = {
@@ -80,7 +84,7 @@ func set_state(s:State):
 	if state in map:
 		print_debug(map[state])
 		get_tree().change_scene_to_file(map[state])
-		if state == State.INTERMISSION:
+		if state == State.INTERMISSION and prev_state == State.ON_STAGE:
 			save()
 
 
@@ -113,10 +117,11 @@ func load_latest_save() -> bool:
 	if not data:
 		return false
 	
+	set_run(Run.new())
+	run.load_save_data(data["data"]["run"])
+	
 	init_rnd(data["data"]["rng_seed"])
 	rng.state = data["data"]["rng_state"] 
 	
-	set_run(Run.new())
-	run.load_save_data(data["data"]["run"])
 	return true
 	

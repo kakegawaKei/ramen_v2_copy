@@ -109,18 +109,23 @@ func _run_stage_loop() -> void:
 			#await get_tree().create_timer(GameSetting.aBeat).timeout
 			$/root/Main/negi_machine.visible = true
 			await get_tree().create_timer(GameSetting.aBeat*1).timeout
-			GameState.current_ramen.find_child("hand").visible = true	
+			#GameState.current_ramen.find_child("hand").visible = true	
+			GameState.current_ramen.finazile()
 			await get_tree().create_timer(GameSetting.aBeat*1).timeout
-			GameState.current_ramen.visible = false
-			EventBus.ramen_exit.emit()
 			#await get_tree().create_timer(GameSetting.aBeat*2).timeout
 			GameState.current_customer.show_ramen()
 			await get_tree().create_timer(GameSetting.aBeat*2).timeout
 			await GameState.current_customer.eat()
+			
+			if not InteractionController.is_fast_forward():
+				InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
+				await EventBus.click_somewhere
+			InteractionController.set_state(InteractionController.State.IDLE)
+			GameState.current_ramen.visible = false
+			EventBus.ramen_exit.emit()
 		
 		# 3) 評価
 		#var score := 
-			GameSetting.beat_mult = 1.0
 			await scoreing(GameState.current_customer, GameState.current_ramen)
 			#ui.show_evaluation(score)
 

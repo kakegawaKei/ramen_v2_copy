@@ -107,3 +107,5 @@ signal open_pack_swap_window()
 signal open_click_stopper(source,is_open:bool)
 signal ramen_effect_added(ramen)
 signal interaction_state_change(state)
+
+signal click_somewhere()
