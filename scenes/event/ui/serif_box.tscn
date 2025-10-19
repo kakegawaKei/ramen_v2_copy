@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://24xgw7ylys7g"]
+
+[ext_resource type="Theme" uid="uid://cvlvamwy8rqmh" path="res://resources/ja/theme_serif_box.tres" id="1_dp3jv"]
+[ext_resource type="Script" uid="uid://f8cqp7msumug" path="res://scenes/event/ui/serif_box.gd" id="2_gmogm"]
+[ext_resource type="Texture2D" uid="uid://uvsq5pqcay8p" path="res://assets/my_assets/images/intermission/intermission_window.png" id="2_wepi2"]
+
+[node name="SerifBox" type="Node2D"]
+script = ExtResource("2_gmogm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(361, 142)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_wepi2")
+region_enabled = true
+region_rect = Rect2(1140, 64, 1786, 786)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(360, 355)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_wepi2")
+region_enabled = true
+region_rect = Rect2(1140, 1336, 1786, 69)
+
+[node name="vb" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(700, 300)
+offset_right = 700.0
+offset_bottom = 300.0
+theme = ExtResource("1_dp3jv")
+
+[node name="click" type="Label" parent="."]
+offset_left = 634.0
+offset_top = 285.0
+offset_right = 758.0
+offset_bottom = 333.0
+text = ">>Click"

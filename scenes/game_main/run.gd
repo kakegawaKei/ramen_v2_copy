@@ -5,7 +5,8 @@ var cash:int = 30
 var pack_list:Array[ToppingPack] = []
 var skill_id_list = {}
 var stage_idx:int = 1
-var last_stage_idx = 9
+var last_stage_idx = 10
+var stage_colors = {}
 
 func init():
 	
@@ -16,6 +17,13 @@ func init():
 	skill_id_list["s_dummy_cqc"] = 10
 	skill_id_list["s_dummy_marksman"] = 10
 	skill_id_list["s_dummy_focus"] = 10
+	
+	for i in range(1, last_stage_idx+1):
+		if i <= 2:
+			stage_colors[i] = "all"
+		else:
+			stage_colors[i] = Util.random_choice_array(GameSetting.topping_colors + ["all"])
+		
 
 func load_save_data(data):
 	cash = data["cash"]
@@ -24,6 +32,8 @@ func load_save_data(data):
 	pack_list = []
 	for id in data["pack_id_list"]:
 		pack_list.append(Loader.pack_loader.create_topping_pack(id))
+	stage_colors = data["stage_colors"]
+		
 func make_save_data():
 	var data = {}
 	data["cash"] = cash
@@ -33,6 +43,7 @@ func make_save_data():
 	for p in pack_list:
 		pack_id_list.append(p.pack_id)
 	data["pack_id_list"] = pack_id_list
+	data["stage_colors"] = stage_colors
 	
 	return data
 

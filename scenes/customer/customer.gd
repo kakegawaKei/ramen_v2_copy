@@ -2,6 +2,7 @@ class_name Customer
 extends Node2D
 
 var data:CustomerData
+var img
 
 func _ready():
 	call_deferred("switch_img")
@@ -12,9 +13,9 @@ func switch_img():
 	
 	$chara.visible = true
 	
-func set_data(d):
+func set_data(d:CustomerData):
 	data = d
-	create_img()
+	create_img(d.img_idx)
 
 func show_happy():
 	await(_show_react($eval/smile))
@@ -36,58 +37,23 @@ func tip_sprite():
 	return $eval/jd
 
 
-func create_img():
-	var list = {"01":10,"02":10}
+func create_img(img_idx):
+	#var list = {"01":10,"02":30,"03":20}
 	
-	var img_idx = Util.random_choice(list,GameState.rng)
-	
-	var chara = load("res://scenes/customer/img/"+img_idx+".tscn").instantiate()
-	
-	var randomaize_list = {"01":{"a":3,"b":3}, "02":{"a":3,"b":3}}
-	
-	for r in randomaize_list[img_idx]:
-		for c in chara.find_child(r).get_children():
-			c.visible = false
-		var x = Util.random_choice_array(Array(range(1,randomaize_list[img_idx][r]+1)),GameState.rng)
-		chara.find_child(r).find_child(str(x)).visible = true
+	var path = img_idx
+	if img_idx == "yura_glass_on":
+		path = "yura"
+	var chara = load("res://scenes/customer/img/"+path+".tscn").instantiate()
+	chara.setup(img_idx)
+			
 	
 	add_child(chara)
 	chara.visible = false
+	img = chara
 
 func show_ramen():
-	show_idle_for_eat()
+	img.show_idle_for_eat()
 
-func show_idle_for_eat():
-	if $chara/ramen:
-		$chara/ramen.visible = true
-	if $chara/ramen_tmp:
-		$chara/ramen_tmp.visible = true
-	show_element("Larm","1")
-	show_element("Rarm","1")
-	
 	
 func eat():
-	
-	if $chara/ramen_tmp:
-		$chara/ramen_tmp.visible = false
-	show_element("Larm","2")
-	show_element("Rarm","2")
-	for i in range(3):
-		show_element("Rarm","3")
-		$chara/mouth.visible = true
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		show_element("Rarm","2")
-		$chara/mouth.visible = false
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	show_idle_for_eat()
-	
-	
-func show_element(x1,x2):
-	var tgt = $chara.find_child(x1).find_child(x2)
-	
-	if not tgt:
-		return
-	
-	for c in $chara.find_child(x1).get_children():
-		c.visible = false
-	tgt.visible = true
+	await img.eat()

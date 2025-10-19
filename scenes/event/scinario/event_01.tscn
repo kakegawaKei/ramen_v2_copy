@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://yfkdfmkcqsph"]
+
+[ext_resource type="Script" uid="uid://breu3j8b10uga" path="res://scenes/event/scinario/event_01.gd" id="1_6oovq"]
+[ext_resource type="Texture2D" uid="uid://bl20s1s2eu6be" path="res://assets/my_assets/images/event/01_01.png" id="2_pxcgn"]
+[ext_resource type="Texture2D" uid="uid://capwhhmuxcx22" path="res://assets/my_assets/images/event/01_02.png" id="3_32lr2"]
+[ext_resource type="PackedScene" uid="uid://24xgw7ylys7g" path="res://scenes/event/ui/serif_box.tscn" id="3_vjls2"]
+[ext_resource type="Texture2D" uid="uid://bh8naxsra8l41" path="res://assets/my_assets/images/event/01_03.png" id="4_qdhlk"]
+
+[node name="Event01" type="Node2D"]
+script = ExtResource("1_6oovq")
+
+[node name="illust" type="Node2D" parent="."]
+
+[node name="01" type="Sprite2D" parent="illust"]
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_pxcgn")
+
+[node name="02" type="Sprite2D" parent="illust"]
+visible = false
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_32lr2")
+
+[node name="03" type="Sprite2D" parent="illust"]
+visible = false
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_qdhlk")
+
+[node name="SerifBox" parent="." instance=ExtResource("3_vjls2")]
+position = Vector2(1064, 140)

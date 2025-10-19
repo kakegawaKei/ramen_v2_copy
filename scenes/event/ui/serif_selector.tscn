@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ck2r35omg77ly"]
+
+[ext_resource type="Script" uid="uid://clv7qog2mo6s0" path="res://scenes/event/ui/serif_selector.gd" id="1_tlfcv"]
+
+[node name="SerifSelector" type="Button"]
+text = "あいうえお"
+alignment = 0
+script = ExtResource("1_tlfcv")

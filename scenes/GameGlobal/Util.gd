@@ -27,3 +27,17 @@ static func random_choice_array(items:Array, rng=null):
 		d[i] = 10
 	#print(d)
 	return random_choice(d,rng)
+
+
+static func shuffle(_array, rng, n = 100):
+	var array = _array.duplicate()
+	
+	for i in n:
+		var x = rng.randi_range(0,_array.size()-1)
+		var y = rng.randi_range(0,_array.size()-1)
+		var tmp = array[x]
+		array[x] = array[y]
+		array[y] = tmp
+		
+	return array
+		

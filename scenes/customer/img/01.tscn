@@ -1,9 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://b216loiugvh62"]
+[gd_scene load_steps=3 format=3 uid="uid://b216loiugvh62"]
 
+[ext_resource type="Script" uid="uid://dmvk5wid5pfex" path="res://scenes/customer/img/common_chara.gd" id="1_astj4"]
 [ext_resource type="Texture2D" uid="uid://cg7001vsfqv3x" path="res://assets/my_assets/images/chara/01.png" id="1_fl7e5"]
 
 [node name="chara" type="Node2D"]
 scale = Vector2(0.5, 0.5)
+script = ExtResource("1_astj4")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = -1

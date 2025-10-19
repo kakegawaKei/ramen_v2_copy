@@ -139,8 +139,9 @@ func _run_stage_loop() -> void:
 		exit_custmer()
 		
 	InteractionController.set_state(InteractionController.State.STAGE_RESULT)
-	end_stage()
-	await EventBus.end_stage
+	await end_stage()
+	InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
+	await EventBus.click_somewhere
 	
 	if not GameState.stage.is_cleared():
 		print_debug("Game Over")

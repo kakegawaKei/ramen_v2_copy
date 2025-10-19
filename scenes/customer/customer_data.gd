@@ -5,6 +5,7 @@ var target_score = 0
 var reward_fever_lv = 1
 var is_boss = false
 var tip
+var img_idx
 
 func init():
 	#var tb = {}

@@ -32,24 +32,33 @@ var latest_result = "EMPTY"
 
 var paid_draw_costs = 0
 var income = 0
+var featured_color
+var stage_level
+
 
 func init(stage_id, stage_level):
 	#target_score = 50
 	#current_score = 0
 	num_customer = 5
+	self.stage_level = stage_level
 	#current_customer_idx = 0
 	
+	featured_color = GameState.run.stage_colors[stage_level]
 	
-	color_weight = {"newness":2, "volume":2, "taste":2}
-	
-	var mult_a = 1.45
-	var mult_b = 1.3
-	var mult_c = 1.4
-	first_customer_req_score = ceili(5*pow(mult_a,stage_level-1))
-	req_score_step_delta = ceili(1*pow(mult_b,stage_level-1))
-	boss_score = ceili(12*pow(mult_c,stage_level-1))
-	if stage_level % 3 == 0:
-		boss_score  = ceili(boss_score * 1.3)
+	if stage_level == 1:
+		first_customer_req_score = 1
+		req_score_step_delta = 2
+		boss_score = 7
+		num_customer = 3
+	else:
+		var mult_a = 1.45
+		var mult_b = 1.3
+		var mult_c = 1.4
+		first_customer_req_score = ceili(5*pow(mult_a,stage_level-2))
+		req_score_step_delta = ceili(1*pow(mult_b,stage_level-2))
+		boss_score = ceili(12*pow(mult_c,stage_level-2))
+		if stage_level % 3 == 1 and stage_level > 1:
+			boss_score  = ceili(boss_score * 1.3)
 	tip = (9 + stage_level) * 3
 	boss_tip = tip * 3
 	#
@@ -63,38 +72,62 @@ func init(stage_id, stage_level):
 	
 	create_customer_data_queue()
 	
+	
 func create_customer_data_queue():
-	var color_array = []
+	customer_data_queue = []
+	var chara_im_list = {"01":10,"02":30,"03":20}
 	
-	var color_catalogue = []
-	
+	var colors = get_customer_colors()
+	print_debug("CustomerColors ",colors)
 	# normal customer
 	for i in num_customer-1:
-		if color_catalogue.size() == 0:
-			for c in color_weight:
-				for n in color_weight[c]:
-					color_catalogue.append(c)
 		
 		var cd= CustomerData.new()
-		var idx = GameState.rng.randi_range(0,color_catalogue.size()-1)
-		cd.colors = [color_catalogue.pop_at(idx)]
+		cd.colors = [colors[i]]
 		cd.target_score = first_customer_req_score + floori(float(i) / req_score_step_span) * req_score_step_delta
 		customer_data_queue.append(cd)
 		cd.tip = tip
+		cd.img_idx = Util.random_choice(chara_im_list,GameState.rng)
+		
 		
 	# boss)
 	
 	var cd= CustomerData.new()
-	if boss_color == "random":
-		cd.colors = [Util.random_choice(color_weight,GameState.rng)]
-	else:
-		cd.colors = [boss_color]
+	cd.colors = [colors[num_customer - 1]]
 	cd.target_score = boss_score
 	cd.tip = boss_tip
 	customer_data_queue.append(cd)
 	cd.is_boss = true
 	
+	if stage_level == 1:
+		cd.img_idx = "yura_glass_on"
+	elif stage_level == [4,7,10]:
+		cd.img_idx = "yura"
+	else:
+		cd.img_idx = Util.random_choice(chara_im_list,GameState.rng)
+		
+	
 
+func get_customer_colors():
+	if featured_color == "all":
+		var colors = GameSetting.topping_colors
+		var ans = []
+		while ans.size() < num_customer:
+			ans += Util.shuffle(colors, GameState.rng,5)
+		
+		return ans
+	else: # customer_num = 5に死か対応していない処理のため、拡張時注意
+		var cat = GameSetting.topping_colors
+		cat.erase(featured_color)
+		var c1 = Util.random_choice_array(cat)
+		cat.erase(c1)
+		var c2 = cat[0]
+		var ans = Util.shuffle([c1,featured_color,featured_color],GameState.rng)
+		ans += [c2,featured_color]
+		return ans
+		
+		
+		
 func pop_customer_data() -> CustomerData:
 	current_customer_idx += 1
 		

@@ -58,7 +58,10 @@ func pop():
 	_result_shown = true
 	collision_layer = saved_layer
 	GameSetting.beat_mult = 1.0
+	loop_cat()
+	return
 	
+func loop_cat():
 	if GameState.stage.is_cleared():
 		while(true):
 			$neko1.visible = true
@@ -83,4 +86,3 @@ func pop():
 func on_clicked(event: InputEvent) -> void:
 	if event is InputEventMouseButton and not event.pressed and _result_shown:
 		print_debug("released")
-		EventBus.end_stage.emit()

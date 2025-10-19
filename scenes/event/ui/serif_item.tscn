@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://debjno03owdo0"]
+
+[ext_resource type="Theme" uid="uid://cvlvamwy8rqmh" path="res://resources/ja/theme_serif_box.tres" id="1_4lcw5"]
+
+[node name="SerifItem" type="Label"]
+theme = ExtResource("1_4lcw5")

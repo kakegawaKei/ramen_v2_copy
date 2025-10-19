@@ -109,3 +109,6 @@ signal ramen_effect_added(ramen)
 signal interaction_state_change(state)
 
 signal click_somewhere()
+
+signal serif_selected(selection_id, serif_idx)
+signal click_for_event()

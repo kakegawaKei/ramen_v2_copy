@@ -12,9 +12,10 @@ var deck:Deck
 
 enum State {ON_STAGE, INTERMISSION,NONE}
 var state = State.NONE
+#
+#func _ready() -> void:
 
-func _ready() -> void:
-	
+func start_game():	#
 	if load_latest_save():
 		set_state(State.INTERMISSION)
 	else:
