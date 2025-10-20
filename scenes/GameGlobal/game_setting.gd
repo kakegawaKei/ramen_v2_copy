@@ -25,6 +25,8 @@ var effect_duration = aBeat
 var world_heigh = 1080
 var world_width = 1920
 
+var img_idx_yura_glass_on = "yura_glass_on"
+
 var colors = {
 	"newness":Color(60/256.0, 202/256.0, 216/256.0),
 	"taste":Color(179/256.0, 216/256.0, 60/256.0),

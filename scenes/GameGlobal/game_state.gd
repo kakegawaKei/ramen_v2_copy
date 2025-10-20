@@ -87,6 +87,8 @@ func set_state(s:State):
 		get_tree().change_scene_to_file(map[state])
 		if state == State.INTERMISSION and prev_state == State.ON_STAGE:
 			save()
+	await get_tree().create_timer(1).timeout
+	EventBus.game_state_change.emit(state)
 
 
 func save():

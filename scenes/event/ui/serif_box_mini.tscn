@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwwo3d0dikffo"]
+
+[ext_resource type="Script" uid="uid://f8cqp7msumug" path="res://scenes/event/ui/serif_box.gd" id="1_tlxrf"]
+[ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="2_tlxrf"]
+[ext_resource type="Theme" uid="uid://cvlvamwy8rqmh" path="res://resources/ja/theme_serif_box.tres" id="3_acq4q"]
+
+[node name="SerifBox" type="Node2D"]
+script = ExtResource("1_tlxrf")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -45.0
+offset_top = -26.0
+offset_right = -5.0
+offset_bottom = 14.0
+scale = Vector2(11.1295, 7.15477)
+mouse_filter = 2
+color = Color(0.28, 0.28, 0.28, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(181, 116)
+scale = Vector2(0.401678, 0.401678)
+texture = ExtResource("2_tlxrf")
+region_enabled = true
+region_rect = Rect2(20, 23, 1172, 741)
+
+[node name="vb" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(350, 200)
+theme = ExtResource("3_acq4q")
+
+[node name="click" type="Label" parent="."]
+offset_left = 270.0
+offset_top = 203.0
+offset_right = 394.0
+offset_bottom = 251.0
+text = ">>Click"

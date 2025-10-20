@@ -4,3 +4,4 @@
 
 [node name="SerifItem" type="Label"]
 theme = ExtResource("1_4lcw5")
+autowrap_mode = 2

@@ -80,6 +80,13 @@ texture = ExtResource("1_jm05u")
 region_enabled = true
 region_rect = Rect2(1285, 578, 384, 155)
 
+[node name="eye_smile" type="Sprite2D" parent="waiting"]
+visible = false
+position = Vector2(-22, -644)
+texture = ExtResource("1_jm05u")
+region_enabled = true
+region_rect = Rect2(2560, 279, 320, 91)
+
 [node name="eating" type="Node2D" parent="."]
 visible = false
 position = Vector2(0, -186)

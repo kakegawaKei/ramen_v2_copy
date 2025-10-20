@@ -24,6 +24,7 @@ GameSetting="*res://scenes/GameGlobal/game_setting.gd"
 Loader="*res://scenes/GameGlobal/loader.gd"
 GameState="*res://scenes/GameGlobal/game_state.gd"
 PointerController="*res://scenes/GameGlobal/pointer_controller.gd"
+EventManager="*res://scenes/GameGlobal/event_manager.gd"
 
 [display]
 

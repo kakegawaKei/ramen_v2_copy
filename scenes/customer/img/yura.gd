@@ -2,7 +2,7 @@ extends Node2D
 
 var img_idx
 func setup(img_idx):
-	if img_idx == "yura_glass_on":
+	if img_idx == GameSetting.img_idx_yura_glass_on:
 		$"eating/glass/2".visible = true
 		$"eating/glass/1".visible = false
 		$"waiting/glass/2".visible = true
@@ -45,17 +45,20 @@ func eat():
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	show_idle_for_eat()
 	
+	
 func surprice():
-	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	$eating/eye_below.visible = false
+	$waiting.visible = true
+	$eating.visible = false
 	$waiting/eye_below.visible = false
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	$surprice.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	$"eating/glass/1".visible = true
-	$"eating/glass/2".visible = false
+	show_element("waiting","Larm","2")
+	$waiting/eye_smile.visible = true
 	$"waiting/glass/1".visible = true
 	$"waiting/glass/2".visible = false
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	show_element("waiting","Larm","1")
 
 	
 func show_element(x0,x1,x2):

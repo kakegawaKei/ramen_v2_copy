@@ -151,6 +151,9 @@ func show_score():
 	#$indicator/Score.text = text
 
 func finishing():
+	if toppings.size()< 2:
+		$"negi".global_position.y +=80
+	
 	$"negi_machine/1".visible = true
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	
@@ -231,6 +234,9 @@ func finazile():
 	$name.text = get_ramen_name()
 	z_index += 1000
 	
+	for hp in hardpoints:
+		hp.finalize()
+		
 	$finalize_ve.visible = true
 	$finalize_ve/a.visible = true
 	$finalize_ve/b.visible = false

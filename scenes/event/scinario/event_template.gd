@@ -1,0 +1,26 @@
+class_name EventTemplate
+extends Node2D
+
+var prev_state
+func _ready():
+	prev_state = InteractionController.state
+	InteractionController.set_state(InteractionController.State.EVENT)
+	call_deferred("main")
+	
+func end():
+	InteractionController.set_state(prev_state)
+	queue_free()
+	
+func say(speaker,serif):
+	$SerifBox.add_serif(speaker)
+	$SerifBox.add_serif("",true)
+	$SerifBox.add_serif(serif,true)
+	await EventBus.click_for_event
+
+func select(selectins):
+	$SerifBox.add_serif("[you]")
+	for selection in selectins:
+		$SerifBox.add_selection("dummy",selection)
+		
+	var a = await EventBus.serif_selected
+	return a[1]

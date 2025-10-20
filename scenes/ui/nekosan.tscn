@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://cgsgxjt3pclnx"]
+
+[ext_resource type="Texture2D" uid="uid://beb3qv3ma13fx" path="res://assets/my_assets/images/event/nekosan.png" id="1_5xif0"]
+[ext_resource type="Script" uid="uid://fwoikwdjqxpk" path="res://scenes/ui/nekosan.gd" id="1_7qljk"]
+[ext_resource type="PackedScene" uid="uid://24xgw7ylys7g" path="res://scenes/event/ui/serif_box.tscn" id="3_frmq3"]
+[ext_resource type="PackedScene" uid="uid://bwwo3d0dikffo" path="res://scenes/event/ui/serif_box_mini.tscn" id="4_frmq3"]
+
+[node name="nekosan" type="Node2D"]
+z_index = 1000
+script = ExtResource("1_7qljk")
+
+[node name="gj" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(654, 355)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5xif0")
+region_enabled = true
+region_rect = Rect2(1334, 69, 726, 538)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(293, 635)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5xif0")
+region_enabled = true
+region_rect = Rect2(0, 171, 1230, 1821)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(368, 1172)
+rotation = 0.261502
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5xif0")
+region_enabled = true
+region_rect = Rect2(1652, 894, 452, 744)
+
+[node name="SerifBox" parent="." instance=ExtResource("3_frmq3")]
+position = Vector2(681, 256)
+
+[node name="SerifBoxMini" parent="." instance=ExtResource("4_frmq3")]
+position = Vector2(80, 55)

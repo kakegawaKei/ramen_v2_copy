@@ -41,7 +41,7 @@ func create_img(img_idx):
 	#var list = {"01":10,"02":30,"03":20}
 	
 	var path = img_idx
-	if img_idx == "yura_glass_on":
+	if img_idx == GameSetting.img_idx_yura_glass_on:
 		path = "yura"
 	var chara = load("res://scenes/customer/img/"+path+".tscn").instantiate()
 	chara.setup(img_idx)

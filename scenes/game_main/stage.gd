@@ -57,7 +57,7 @@ func init(stage_id, stage_level):
 		first_customer_req_score = ceili(5*pow(mult_a,stage_level-2))
 		req_score_step_delta = ceili(1*pow(mult_b,stage_level-2))
 		boss_score = ceili(12*pow(mult_c,stage_level-2))
-		if stage_level % 3 == 1 and stage_level > 1:
+		if stage_level in GameState.run.yura_days:
 			boss_score  = ceili(boss_score * 1.3)
 	tip = (9 + stage_level) * 3
 	boss_tip = tip * 3
@@ -101,7 +101,7 @@ func create_customer_data_queue():
 	
 	if stage_level == 1:
 		cd.img_idx = "yura_glass_on"
-	elif stage_level == [4,7,10]:
+	elif stage_level in GameState.run.yura_days:
 		cd.img_idx = "yura"
 	else:
 		cd.img_idx = Util.random_choice(chara_im_list,GameState.rng)

@@ -2,6 +2,12 @@ extends Node2D
 
 var windows 
 func _ready():
+	
+	EventBus.game_state_change.connect(_on_game_state_change)
+	EventBus.try_to_buy.connect(_on_try_to_buy)
+	windows = [$shop_windows/Status,$shop_windows/shop,$shop_windows/calender,$shop_windows/next_stage]
+	for w in windows:
+		w.visible = false
 	#
 	#デバッグコード
 	#print("setup")
@@ -11,20 +17,17 @@ func _ready():
 		run.init()
 		run.add_cash(10000)
 	#ここまで
-	
-	GameState.set_state(GameState.State.INTERMISSION)
+		
+func _on_game_state_change(state):
 	InteractionController.set_state(InteractionController.State.INTERMISSION)
 	
-	EventBus.try_to_buy.connect(_on_try_to_buy)
-	windows = [$shop_windows/shop,$shop_windows/Status,$shop_windows/calender,$shop_windows/next_stage]
-	for w in windows:
-		w.visible = false
 		
 	init()
 	
 func init():
-	
+	init_next_stage()
 	init_shop()
+	init_calender()
 	GameState.skill_manager().init()
 	
 	for w in windows:
@@ -37,6 +40,22 @@ func init():
 		tween.tween_property(w, "global_position",v, GameSetting.aBeat/4)
 		await tween.finished
 
+func init_calender():
+	var text = $shop_windows/calender/yura.text
+	text = text.replace("{x}",str(GameState.run.get_next_yura_day()))
+	$shop_windows/calender/yura.text = text
+	
+	text = $shop_windows/calender/game.text
+	text = text.replace("{x}",str(GameState.run.stage_idx))
+	text = text.replace("{y}",str(GameState.run.last_stage_idx))
+	$shop_windows/calender/game.text = text
+	
+func init_next_stage():
+	var color = GameState.run.stage_colors[GameState.run.stage_idx]
+	if color in GameSetting.topping_colors:
+		$shop_windows/next_stage/ColorIcon.colors =[color]
+		$shop_windows/next_stage/ColorIcon.visible =true
+		$shop_windows/next_stage/no_specified_color.visible = false
 func init_shop():
 	
 	

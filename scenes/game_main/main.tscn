@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=28 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_23prw"]
@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://cmnmwg6lph4w0" path="res://scenes/ui/deck_check_button.tscn" id="21_wiphw"]
 [ext_resource type="PackedScene" uid="uid://cv57q1xnq2u5u" path="res://scenes/shop/deck_window.tscn" id="23_wiphw"]
 [ext_resource type="PackedScene" uid="uid://dgvj82han88mq" path="res://scenes/ui/click_stopper.tscn" id="24_qiafk"]
+[ext_resource type="PackedScene" uid="uid://cgsgxjt3pclnx" path="res://scenes/ui/nekosan.tscn" id="25_qiafk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
 size = Vector2(315, 241)
@@ -170,3 +171,5 @@ position = Vector2(361, 1275)
 [node name="ClickStopper2" parent="DeckWindow" instance=ExtResource("24_qiafk")]
 z_index = -1
 position = Vector2(-361, -182)
+
+[node name="nekosan" parent="." instance=ExtResource("25_qiafk")]

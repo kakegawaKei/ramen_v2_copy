@@ -1,11 +1,6 @@
-extends Node2D
+extends EventTemplate
 
-func _ready():
-	call_deferred("main")
-	
-	
 func main():
-	InteractionController.set_state(InteractionController.State.EVENT)
 	
 	show_illust("02")
 	await say("[yura]", "e1_yura1")
@@ -48,19 +43,7 @@ func main():
 	show_illust("03")
 	await say("[yura]", "e1_yura10")
 	await say("[yura]", "e1_yura11")
-	
-func say(speaker,serif):
-	$SerifBox.add_serif(speaker)
-	$SerifBox.add_serif(serif,true)
-	await EventBus.click_for_event
-
-func select(selectins):
-	$SerifBox.add_serif("[you]")
-	for selection in selectins:
-		$SerifBox.add_selection("dummy",selection)
-		
-	var a = await EventBus.serif_selected
-	return a[1]
+	end()
 
 func show_illust(idx):
 	for c in $illust.get_children():

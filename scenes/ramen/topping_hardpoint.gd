@@ -36,3 +36,7 @@ func activate(v):
 			tween.tween_property($ind, "modulate:a", 1, GameSetting.aBeat*1)	
 			await tween.finished
 		#loop()
+		
+func finalize():
+	if not has_topping:
+		visible = false

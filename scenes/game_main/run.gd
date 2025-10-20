@@ -7,7 +7,7 @@ var skill_id_list = {}
 var stage_idx:int = 1
 var last_stage_idx = 10
 var stage_colors = {}
-
+var yura_days = [4,7,10]
 func init():
 	
 	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_common","p_balance_common"]:
@@ -32,7 +32,11 @@ func load_save_data(data):
 	pack_list = []
 	for id in data["pack_id_list"]:
 		pack_list.append(Loader.pack_loader.create_topping_pack(id))
-	stage_colors = data["stage_colors"]
+		
+	stage_colors = {}
+	for key in  data["stage_colors"]:
+		stage_colors[int(key)] = data["stage_colors"][key]
+	
 		
 func make_save_data():
 	var data = {}
@@ -139,3 +143,17 @@ func inc_stage():
 	
 func run_cleared():
 	return stage_idx == 10
+
+func remain_date_for_yura():
+	var tgt = 0
+	for d in yura_days:
+		if d >= stage_idx:
+			tgt = d
+			break
+	return tgt - stage_idx
+	
+func get_next_yura_day():
+	for d in yura_days:
+		if d >= stage_idx:
+			return d
+	

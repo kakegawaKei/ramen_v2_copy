@@ -7,6 +7,15 @@
 [node name="SerifBox" type="Node2D"]
 script = ExtResource("2_gmogm")
 
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -72.0
+offset_top = -44.0
+offset_right = -32.0
+offset_bottom = -4.0
+scale = Vector2(21.5688, 9.9935)
+mouse_filter = 2
+color = Color(0.28, 0.28, 0.28, 1)
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(361, 142)
 scale = Vector2(0.5, 0.5)
