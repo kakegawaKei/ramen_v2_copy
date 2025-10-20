@@ -24,7 +24,11 @@ region_enabled = true
 region_rect = Rect2(20, 23, 1172, 741)
 
 [node name="vb" type="VBoxContainer" parent="."]
-custom_minimum_size = Vector2(350, 200)
+custom_minimum_size = Vector2(380, 200)
+offset_left = -14.0
+offset_top = 6.0
+offset_right = 366.0
+offset_bottom = 206.0
 theme = ExtResource("3_acq4q")
 
 [node name="click" type="Label" parent="."]

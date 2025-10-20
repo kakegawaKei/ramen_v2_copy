@@ -106,22 +106,22 @@ region_enabled = true
 region_rect = Rect2(1132, 1428, 2693, 693)
 
 [node name="sub" type="Label" parent="shop_windows/Status"]
-offset_left = 749.0
+offset_left = 654.0
 offset_top = -39.0
-offset_right = 1197.0
+offset_right = 1102.0
 offset_bottom = 9.0
 text = "インストール済みサブルーチン"
 
 [node name="sl_count" type="Label" parent="shop_windows/Status"]
-offset_left = 1206.0
+offset_left = 1111.0
 offset_top = -42.0
-offset_right = 1430.0
+offset_right = 1335.0
 offset_bottom = 6.0
 text = "{x}/{y}"
 script = ExtResource("6_itvjo")
 
 [node name="SkillUpdateList" type="Node2D" parent="shop_windows/Status"]
-position = Vector2(778, 24)
+position = Vector2(683, 24)
 script = ExtResource("4_7rdw0")
 
 [node name="cash" type="Label" parent="shop_windows/Status"]

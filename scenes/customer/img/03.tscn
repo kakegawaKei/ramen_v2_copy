@@ -73,7 +73,7 @@ position = Vector2(84.5, 476.5)
 [node name="1" type="Sprite2D" parent="Rarm"]
 z_index = -1
 position = Vector2(-540.5, -275.25)
-scale = Vector2(1, 1.21763)
+scale = Vector2(0.97754, 1.35768)
 texture = ExtResource("1_uucn0")
 region_enabled = true
 region_rect = Rect2(1265, 2441, 277, 448)

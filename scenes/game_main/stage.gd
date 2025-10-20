@@ -46,19 +46,13 @@ func init(stage_id, stage_level):
 	featured_color = GameState.run.stage_colors[stage_level]
 	
 	if stage_level == 1:
-		first_customer_req_score = 1
-		req_score_step_delta = 2
-		boss_score = 7
 		num_customer = 3
-	else:
-		var mult_a = 1.45
-		var mult_b = 1.3
-		var mult_c = 1.4
-		first_customer_req_score = ceili(5*pow(mult_a,stage_level-2))
-		req_score_step_delta = ceili(1*pow(mult_b,stage_level-2))
-		boss_score = ceili(12*pow(mult_c,stage_level-2))
-		if stage_level in GameState.run.yura_days:
-			boss_score  = ceili(boss_score * 1.3)
+		
+	first_customer_req_score = GameSetting.first_customer_req_score[stage_level-1]
+	req_score_step_delta = GameSetting.req_score_step_delta[stage_level-1]
+	boss_score = ceili( 1.5 * (first_customer_req_score + req_score_step_delta * (num_customer-2)))
+	if stage_level in GameState.run.yura_days:
+		boss_score  = ceili(boss_score * 1.3)
 	tip = (9 + stage_level) * 3
 	boss_tip = tip * 3
 	#
@@ -66,7 +60,7 @@ func init(stage_id, stage_level):
 	#num_customer = 1
 	#first_customer_req_score = 1
 	if stage_level == 1 and GameSetting.cheat_skip_first_stage:
-		boss_tip = (num_customer -1) * tip + boss_tip
+		boss_tip = 0 #(num_customer -1) * tip + boss_tip
 		boss_score = 1
 		num_customer = 1
 	
@@ -87,7 +81,11 @@ func create_customer_data_queue():
 		cd.target_score = first_customer_req_score + floori(float(i) / req_score_step_span) * req_score_step_delta
 		customer_data_queue.append(cd)
 		cd.tip = tip
-		cd.img_idx = Util.random_choice(chara_im_list,GameState.rng)
+		var img_idx = Util.random_choice(chara_im_list,GameState.rng)
+		if i >= 1:
+			if customer_data_queue[i-1].img_idx == img_idx:
+				img_idx = Util.random_choice(chara_im_list,GameState.rng)
+		cd.img_idx = img_idx
 		
 		
 	# boss)

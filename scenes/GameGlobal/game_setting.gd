@@ -27,6 +27,9 @@ var world_width = 1920
 
 var img_idx_yura_glass_on = "yura_glass_on"
 
+var first_customer_req_score = [1,5,9,16,27,42,55,70,85,100]
+var req_score_step_delta = [2,1,2,2,3,3,4,5,7,9]
+
 var colors = {
 	"newness":Color(60/256.0, 202/256.0, 216/256.0),
 	"taste":Color(179/256.0, 216/256.0, 60/256.0),

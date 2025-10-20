@@ -12,6 +12,8 @@ func setup(img_idx):
 		$"eating/glass/2".visible = false
 		$"waiting/glass/1".visible = true
 		$"waiting/glass/2".visible = false
+		
+		$waiting/eye_smile.visible = true
 	self.img_idx = img_idx
 		
 
