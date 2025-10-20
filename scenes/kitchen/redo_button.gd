@@ -9,6 +9,8 @@ func clicked_action():
 	#override
 	var go_to_scoreing =false
 	
+	if not InteractionController.state in [InteractionController.State.CARD_PLAIED,InteractionController.State.PLAYING]:
+		return
 	if InteractionController.state == InteractionController.State.CARD_PLAIED:
 		var s = await EventBus.interaction_state_change
 		if not s == InteractionController.State.PLAYING:

@@ -152,7 +152,8 @@ func start_fever():
 	for cd in customer_data_queue:
 		cd.colors = GameSetting.topping_colors.duplicate()
 	EventBus.start_fever.emit()
-	await GameState.get_tree().create_timer(GameSetting.aBeat*8).timeout
+	for i in range(8):
+		await GameState.get_tree().create_timer(GameSetting.aBeat).timeout
 	
 func is_fever():
 	#return true

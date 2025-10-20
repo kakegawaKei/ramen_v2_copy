@@ -17,17 +17,21 @@ func selectable(v):
 	if $Selectable:
 		$Selectable.visible = not is_selectable
 	
-func move_to(v, duration = -1):
+func move_to(v, duration = -1, rotation = 0):
 	if is_moving:
 		return
 	if duration == -1:
 		duration = GameSetting.aBeat
 	is_moving = true
+	
 	if duration != 0:
+		
+		var a = (v-global_position).length()/ 1000 
 		var tween = create_tween() 
 		tween.set_parallel()
-		tween.tween_property(self, "global_position", v, duration)
+		tween.tween_property(self, "global_position", v, duration*a)
+		await get_tree().create_timer(duration*a).timeout
 	else:
 		global_position = v
-	await get_tree().create_timer(duration).timeout
+	self.rotation = rotation
 	is_moving = false

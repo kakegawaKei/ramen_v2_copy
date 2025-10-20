@@ -37,7 +37,7 @@ texture = ExtResource("2_a2c30")
 position = Vector2(333, -19)
 
 [node name="shop" type="Node2D" parent="shop_windows"]
-position = Vector2(236, 408)
+position = Vector2(222, 44)
 
 [node name="window" type="Sprite2D" parent="shop_windows/shop"]
 position = Vector2(441, 332)
@@ -46,57 +46,66 @@ texture = ExtResource("3_t0kuk")
 region_enabled = true
 region_rect = Rect2(1140, 64, 1786, 1341)
 
+[node name="cash" type="Label" parent="shop_windows/shop"]
+offset_left = 38.0
+offset_top = 13.0
+offset_right = 452.0
+offset_bottom = 101.0
+theme = ExtResource("8_q26ef")
+text = "所持金:JP${x}"
+script = ExtResource("5_as64t")
+
 [node name="title" type="Label" parent="shop_windows/shop"]
-offset_left = 22.0
-offset_top = 10.0
-offset_right = 403.0
-offset_bottom = 127.0
+offset_left = 42.0
+offset_top = 91.0
+offset_right = 423.0
+offset_bottom = 208.0
 theme = ExtResource("4_t0kuk")
 text = "N3CO-3's ショップ"
 
 [node name="title2" type="Label" parent="shop_windows/shop"]
 offset_left = 51.0
-offset_top = 338.0
+offset_top = 153.0
 offset_right = 432.0
-offset_bottom = 455.0
+offset_bottom = 270.0
 text = "入荷チケットの購入"
 
 [node name="pack1" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(62, 431)
+position = Vector2(62, 246)
 
 [node name="pack2" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(286, 431)
+position = Vector2(286, 246)
 
 [node name="pack3" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(499, 432)
+position = Vector2(499, 247)
 
 [node name="title3" type="Label" parent="shop_windows/shop"]
 offset_left = 51.0
-offset_top = 126.0
+offset_top = 430.0
 offset_right = 432.0
-offset_bottom = 243.0
+offset_bottom = 547.0
 text = "サブルーチンの購入"
 
 [node name="skill1" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(59, 194)
+position = Vector2(59, 498)
 
 [node name="skill2" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(209, 191)
+position = Vector2(210, 498)
 
 [node name="skill3" type="Node2D" parent="shop_windows/shop"]
 z_index = 20
-position = Vector2(354, 188)
+position = Vector2(352, 498)
 
 [node name="SkillEraseArea" parent="shop_windows/shop" instance=ExtResource("6_f2d1m")]
-position = Vector2(700, 183)
+position = Vector2(700, 474)
 
 [node name="Status" type="Node2D" parent="shop_windows"]
-position = Vector2(88, 125)
+position = Vector2(93, 795)
 
 [node name="window" type="Sprite2D" parent="shop_windows/Status"]
 position = Vector2(794, 96)
@@ -106,39 +115,30 @@ region_enabled = true
 region_rect = Rect2(1132, 1428, 2693, 693)
 
 [node name="sub" type="Label" parent="shop_windows/Status"]
-offset_left = 654.0
+offset_left = 177.0
 offset_top = -39.0
-offset_right = 1102.0
+offset_right = 625.0
 offset_bottom = 9.0
 text = "インストール済みサブルーチン"
 
 [node name="sl_count" type="Label" parent="shop_windows/Status"]
-offset_left = 1111.0
+offset_left = 634.0
 offset_top = -42.0
-offset_right = 1335.0
+offset_right = 858.0
 offset_bottom = 6.0
 text = "{x}/{y}"
 script = ExtResource("6_itvjo")
 
 [node name="SkillUpdateList" type="Node2D" parent="shop_windows/Status"]
-position = Vector2(683, 24)
+position = Vector2(206, 24)
 script = ExtResource("4_7rdw0")
 
-[node name="cash" type="Label" parent="shop_windows/Status"]
-offset_left = 159.0
-offset_top = -55.0
-offset_right = 573.0
-offset_bottom = 33.0
-theme = ExtResource("8_q26ef")
-text = "所持金:JP${x}"
-script = ExtResource("5_as64t")
-
 [node name="DeckCheckButton" parent="shop_windows/Status" instance=ExtResource("10_chnby")]
-position = Vector2(338, 73)
+position = Vector2(1124, 63)
 
 [node name="next_stage" type="Area2D" parent="shop_windows"]
-position = Vector2(1134, 866)
-collision_layer = 128
+position = Vector2(1123, 46)
+collision_layer = 160
 collision_mask = 0
 script = ExtResource("9_8kgmk")
 
@@ -199,7 +199,7 @@ theme = ExtResource("4_t0kuk")
 text = "なし"
 
 [node name="calender" type="Node2D" parent="shop_windows"]
-position = Vector2(1341, 632)
+position = Vector2(1340, 476)
 
 [node name="window" type="Sprite2D" parent="shop_windows/calender"]
 scale = Vector2(0.5, 0.5)
@@ -236,7 +236,7 @@ text = "*次の出店日
 
 [node name="BuyArea" type="Area2D" parent="shop_windows"]
 visible = false
-position = Vector2(244, 70)
+position = Vector2(244, 742)
 collision_layer = 64
 collision_mask = 64
 script = ExtResource("2_y4wdt")
@@ -270,7 +270,7 @@ text = "購入する"
 horizontal_alignment = 1
 
 [node name="PackSwapWindow" parent="." instance=ExtResource("3_do3d2")]
-z_index = 100
+z_index = 700
 position = Vector2(374, 1152)
 
 [node name="ClickStopper" parent="PackSwapWindow" instance=ExtResource("15_itvjo")]
@@ -279,12 +279,14 @@ position = Vector2(-468, -59)
 scale = Vector2(0.992026, 0.992026)
 
 [node name="DeckWindow" parent="." instance=ExtResource("16_f2d1m")]
-z_index = 100
-position = Vector2(371, 1211)
+z_index = 700
+position = Vector2(371, 1540)
 
 [node name="ClickStopper2" parent="DeckWindow" instance=ExtResource("15_itvjo")]
 z_index = -1
-position = Vector2(-458, -129)
+position = Vector2(-458, -464)
+block_overlay = false
 
 [node name="nekosan" parent="." instance=ExtResource("17_6po0q")]
 visible = false
+z_index = 500

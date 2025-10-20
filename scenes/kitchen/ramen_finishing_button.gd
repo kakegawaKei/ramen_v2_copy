@@ -8,6 +8,8 @@ func _ready():
 func clicked_action():
 	#override
 	
+	if not InteractionController.state in [InteractionController.State.CARD_PLAIED,InteractionController.State.PLAYING]:
+		return
 	if InteractionController.state == InteractionController.State.CARD_PLAIED:
 		var s = await EventBus.interaction_state_change
 		if not s == InteractionController.State.PLAYING:

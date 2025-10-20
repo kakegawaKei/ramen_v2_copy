@@ -63,7 +63,7 @@ func loop() -> void:
 			GameSetting.beat_mult = 16
 			EventBus.ramen_exit.emit()
 				
-		await exit_custmer()
+		await exit_custmer(go_to_scoreing)
 		
 	InteractionController.set_state(InteractionController.State.STAGE_RESULT)
 	await end_stage()
@@ -108,10 +108,12 @@ func start_stage() -> void:
 	
 	
 	EventBus.stage_ui_setup.emit()
-	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	for i in range(4):
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 	await refill_hands()
-	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	for i in range(4):
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 func pop_cusstomer_and_ramen():
 	
@@ -126,7 +128,8 @@ func pop_cusstomer_and_ramen():
 	EventBus.customer_approaching.emit(cd)
 	var machine = $"/root/Main/boiler"
 	machine.cook_ramen()
-	await get_tree().create_timer(GameSetting.aBeat*6).timeout
+	for i in range(6):
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	$"/root/Main/CustomerLocation".add_child(customer)
@@ -135,7 +138,8 @@ func pop_cusstomer_and_ramen():
 	
 	machine.door_open(true)
 	
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	for i in range(2):
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 	await machine.remove_ramen()
 	#ラーメンをセット
 	var ramen = load("res://scenes/ramen/ramen.tscn").instantiate()
@@ -189,13 +193,15 @@ func scoreing(customer:Customer,ramen:Ramen):
 		await get_tree().create_timer(GameSetting.aBeat).timeout	
 
 		EventBus.fly_to.emit(customer.happy_sprite(),"review",GameSetting.aBeat)
-		await get_tree().create_timer(GameSetting.aBeat*2).timeout	
+		for i in range(2):
+			await get_tree().create_timer(GameSetting.aBeat).timeout
 		await GameState.stage.add_fever_lv(customer.data.reward_fever_lv)
 		await GameState.skill_manager().customer_happy()
 
 		await get_tree().create_timer(GameSetting.aBeat).timeout	
 		EventBus.fly_to.emit(customer.tip_sprite(),"cash",GameSetting.aBeat)
-		await get_tree().create_timer(GameSetting.aBeat*2).timeout	
+		for i in range(2):
+			await get_tree().create_timer(GameSetting.aBeat).timeout
 		GameState.stage.get_tip(customer.data.tip)
 	else:
 		await GameState.skill_manager().customer_unhappy()
@@ -204,11 +210,12 @@ func scoreing(customer:Customer,ramen:Ramen):
 #func check_clear(score: Dictionary) -> bool:
 	#return score.ok
 
-func exit_custmer():
+func exit_custmer(go_to_scoreing):
 	GameState.play_area().cleanup()
 	GameState.cleanup_ramen()
 	
-	await EventManager.trigger_before_exit_custmer(GameState.stage.stage_level,GameState.current_customer.data.img_idx)
+	if go_to_scoreing:
+		await EventManager.trigger_before_exit_custmer(GameState.stage.stage_level,GameState.current_customer.data.img_idx)
 	
 	GameState.cleanup_customer()
 	#refill_hands()

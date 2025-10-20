@@ -215,13 +215,6 @@ position = Vector2(115, -25)
 z_index = 6
 position = Vector2(0, -74)
 
-[node name="hand" type="Sprite2D" parent="."]
-z_index = 10
-position = Vector2(221, 112)
-rotation = 0.70959
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("6_s2f7b")
-
 [node name="negi_machine" type="Node2D" parent="."]
 z_index = 10
 position = Vector2(261, -279)
@@ -283,3 +276,10 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("10_tqghr")
 region_enabled = true
 region_rect = Rect2(1111, 0, 999, 983)
+
+[node name="hand" type="Sprite2D" parent="."]
+z_index = 10
+position = Vector2(221, 112)
+rotation = 0.70959
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("6_s2f7b")

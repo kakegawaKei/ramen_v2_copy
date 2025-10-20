@@ -7,7 +7,7 @@
 size = Vector2(167.5, 149.5)
 
 [node name="RamenFinishingButton" type="Area2D"]
-collision_layer = 128
+collision_layer = 160
 script = ExtResource("1_kxe3f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

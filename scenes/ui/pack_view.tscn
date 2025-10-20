@@ -11,7 +11,7 @@
 size = Vector2(196, 191)
 
 [node name="PackView" type="Area2D"]
-collision_layer = 128
+collision_layer = 160
 collision_mask = 64
 script = ExtResource("1_5p8y6")
 
@@ -44,13 +44,13 @@ horizontal_alignment = 1
 [node name="overlayGuidance" type="Area2D" parent="."]
 z_index = 10
 position = Vector2(18, 183)
-collision_layer = 128
+collision_layer = 160
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="overlayGuidance"]
 
 [node name="CardPlace" parent="." instance=ExtResource("2_uh8y7")]
-z_index = 15
+z_index = 1000
 position = Vector2(20, 196)
 fixed_span = true
 

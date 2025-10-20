@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://dy61etsma0ou4"]
+
+[ext_resource type="Script" uid="uid://biqabc3x5vgjq" path="res://scenes/skill/debug.gd" id="1_7isto"]
+
+[node name="Debug" type="Node2D"]
+position = Vector2(57, 66)
+script = ExtResource("1_7isto")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 37.0
+offset_top = 292.0
+offset_right = 77.0
+offset_bottom = 340.0

@@ -130,6 +130,7 @@ func drawcard(timing:DrawTiming):
 	
 	var card = GameState.deck.draw()
 	GameState.hands().add_card(card,$/root/Main/kitchen/Deck.global_position)
+	card.rotation = -15.0/180*PI
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	check_playable_cards()
 	

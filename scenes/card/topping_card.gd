@@ -5,6 +5,7 @@ extends Card
 var data:ToppingData
 var destination
 var origin
+var origin_rotation = 0
 
 var score_mult = 1
 
@@ -64,6 +65,7 @@ func on_clicked(event: InputEvent) -> void:
 		#if is_selectable:
 		# クリック情報を作ってEventBus経由で通知
 		var local_pos := to_local(event.position)
+		origin_rotation = rotation
 		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 		print_debug("clicked")
 	elif event is InputEventMouseButton and not event.pressed:
@@ -177,7 +179,7 @@ func add_score_bonus(bonus):
 
 
 func back_to_origin():
-	move_to(origin, GameSetting.aBeat/4)
+	move_to(origin, GameSetting.aBeat/4,origin_rotation)
 
 func leave_current_loccation():
 	get_parent().remove_card(self)		
@@ -239,9 +241,9 @@ func off_ar():
 	return
 	
 
-func move_to(v, duration = -1):
+func move_to(v, duration = -1,rotation = 0):
 	
-	await super.move_to(v,duration)
+	await super.move_to(v,duration,rotation)
 	if not ar_on:
 		await setup_ar()
 

@@ -9,7 +9,7 @@
 size = Vector2(99, 93)
 
 [node name="Skill" type="Area2D"]
-collision_layer = 128
+collision_layer = 160
 collision_mask = 64
 script = ExtResource("1_uksre")
 

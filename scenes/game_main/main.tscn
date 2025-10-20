@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=29 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_23prw"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bns7ibsrenv5a" path="res://scenes/ui/stage_indicator.tscn" id="19_qa5wj"]
 [ext_resource type="PackedScene" uid="uid://d1fl6re8loia3" path="res://scenes/kitchen/RedoButton.tscn" id="20_bcbbo"]
 [ext_resource type="PackedScene" uid="uid://d4ioglidb0t1n" path="res://scenes/kitchen/result_window.tscn" id="21_41qt6"]
+[ext_resource type="Texture2D" uid="uid://bnb0gaq65vjno" path="res://assets/my_assets/images/kitchen/deck.png" id="21_bg3xo"]
 [ext_resource type="PackedScene" uid="uid://cbta54v4f58df" path="res://scenes/ui/common_window.tscn" id="21_id3bs"]
 [ext_resource type="PackedScene" uid="uid://c6iqy0yel40ea" path="res://scenes/kitchen/RamenFinishingButton.tscn" id="21_utgax"]
 [ext_resource type="PackedScene" uid="uid://cmnmwg6lph4w0" path="res://scenes/ui/deck_check_button.tscn" id="21_wiphw"]
@@ -80,6 +81,7 @@ texture = ExtResource("7_e2joy")
 script = ExtResource("4_ap21y")
 
 [node name="CardTrashArea" parent="kitchen" instance=ExtResource("7_aqb56")]
+z_index = 1
 position = Vector2(1753, 914)
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
@@ -102,7 +104,7 @@ position = Vector2(754, 205)
 shape = SubResource("RectangleShape2D_bm8ic")
 
 [node name="Deck" type="Node2D" parent="kitchen"]
-position = Vector2(1762, 622)
+position = Vector2(1660, 828)
 
 [node name="ScoreIndicator" parent="." instance=ExtResource("9_1oqiu")]
 visible = false
@@ -156,6 +158,11 @@ position = Vector2(425, 150)
 [node name="deck_checker" type="Node2D" parent="."]
 position = Vector2(1051, 577)
 
+[node name="Sprite2D" type="Sprite2D" parent="deck_checker"]
+position = Vector2(686, 120)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_bg3xo")
+
 [node name="DeckCheckButton" parent="deck_checker" instance=ExtResource("21_wiphw")]
 position = Vector2(578, 158)
 
@@ -173,3 +180,4 @@ z_index = -1
 position = Vector2(-361, -182)
 
 [node name="nekosan" parent="." instance=ExtResource("25_qiafk")]
+visible = false

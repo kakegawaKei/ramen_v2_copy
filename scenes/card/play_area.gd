@@ -129,11 +129,11 @@ func can_put_draggable(card, warning = true):
 	
 	if not check_play_limit():
 		if warning:
-			EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",3)
+			EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",1)
 		return false
 	if not is_playable(card):
 		if warning:
-			EventBus.send_system_message.emit("THE_CARD_IS_UNPLAYABLE",3)
+			EventBus.send_system_message.emit("THE_CARD_IS_UNPLAYABLE",1)
 		return false
 	return true
 	#

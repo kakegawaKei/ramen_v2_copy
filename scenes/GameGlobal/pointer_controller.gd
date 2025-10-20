@@ -1,6 +1,7 @@
 # InteractionController.gd
 extends Node2D
 const CLICKABLE_MASK := 1 << 7 # 8-1
+const OVERLAY_MASK := 1 << 5 # 6-1
 
 var hovered_items = []
 var _hover_cooldown_ms := 100
@@ -82,7 +83,11 @@ func _pick_topmost_area(global_pos: Vector2, for_click) -> Area2D:
 	p.position = global_pos
 	p.collide_with_areas = true
 	p.collide_with_bodies = false
-	p.collision_mask = CLICKABLE_MASK
+	
+	if for_click:
+		p.collision_mask = CLICKABLE_MASK
+	else:
+		p.collision_mask = OVERLAY_MASK
 	#p.max_results = 64
 
 	var hits := get_world_2d().direct_space_state.intersect_point(p,16)
