@@ -1,6 +1,98 @@
-[gd_scene load_steps=2 format=3 uid="uid://f6v3buou6arr"]
+[gd_scene load_steps=16 format=3 uid="uid://f6v3buou6arr"]
 
 [ext_resource type="Script" uid="uid://bqb3dx3dn5i04" path="res://scenes/title/title.gd" id="1_5vtrw"]
+[ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_awdk6"]
+[ext_resource type="PackedScene" uid="uid://bsiphea66abw8" path="res://scenes/bg/walker/walker_manager.tscn" id="3_7uqqr"]
+[ext_resource type="Texture2D" uid="uid://bscudnl4mjc0o" path="res://assets/my_assets/images/kitchen/bg/main_noren_off.png" id="4_784tc"]
+[ext_resource type="Texture2D" uid="uid://bgkpgke003bdu" path="res://assets/my_assets/images/kitchen/bg/main_table.png" id="5_rtgr4"]
+[ext_resource type="Texture2D" uid="uid://kqraqoj8qk33" path="res://assets/my_assets/images/kitchen/bg/main_kitchen.png" id="6_agu86"]
+[ext_resource type="PackedScene" uid="uid://dub3qgu05cwmc" path="res://scenes/kitchen/boiler.tscn" id="7_bjs8b"]
+[ext_resource type="Texture2D" uid="uid://cih3rad4kfia" path="res://assets/my_assets/images/kitchen/negi_machine_1.png" id="8_dawno"]
+[ext_resource type="Texture2D" uid="uid://bnb0gaq65vjno" path="res://assets/my_assets/images/kitchen/deck.png" id="10_1cwff"]
+[ext_resource type="PackedScene" uid="uid://cbta54v4f58df" path="res://scenes/ui/common_window.tscn" id="11_hgyff"]
+[ext_resource type="Texture2D" uid="uid://c6c4fhtx5b1ip" path="res://assets/my_assets/images/kitchen/trash.png" id="12_awdk6"]
+[ext_resource type="PackedScene" uid="uid://cgsgxjt3pclnx" path="res://scenes/ui/nekosan.tscn" id="12_ucj5f"]
+[ext_resource type="Texture2D" uid="uid://fy0dd3ntoj84" path="res://assets/my_assets/images/title/logo.png" id="13_7uqqr"]
+[ext_resource type="PackedScene" uid="uid://be02ow7wosnqu" path="res://scenes/ui/easy_button_large.tscn" id="14_784tc"]
+[ext_resource type="Script" uid="uid://b0n8nyr0tuntd" path="res://scenes/ui/easy_button_large.gd" id="15_rtgr4"]
 
 [node name="Title" type="Node2D"]
 script = ExtResource("1_5vtrw")
+
+[node name="bg_back" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_awdk6")
+
+[node name="walker_manager" parent="." instance=ExtResource("3_7uqqr")]
+z_index = -9
+position = Vector2(3, -187)
+
+[node name="bg_noren" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_784tc")
+
+[node name="bg_customer_table" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_rtgr4")
+
+[node name="bg_kitchen_table" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_agu86")
+
+[node name="boiler" parent="." instance=ExtResource("7_bjs8b")]
+position = Vector2(1670, 384)
+
+[node name="negi_machine" type="Sprite2D" parent="."]
+position = Vector2(1391, 704)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_dawno")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1737, 697)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_1cwff")
+
+[node name="common_window" parent="." instance=ExtResource("11_hgyff")]
+visible = false
+z_index = 200
+position = Vector2(1051, 564)
+
+[node name="nekosan" parent="." instance=ExtResource("12_ucj5f")]
+visible = false
+
+[node name="trash" type="Node2D" parent="."]
+position = Vector2(1770, 906)
+
+[node name="Sprite2D2" type="Sprite2D" parent="trash"]
+position = Vector2(83, 105)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_awdk6")
+region_enabled = true
+region_rect = Rect2(447, 254, 321, 329)
+
+[node name="close" type="Node2D" parent="trash"]
+position = Vector2(47, 66)
+scale = Vector2(0.5, 0.5)
+
+[node name="c" type="Sprite2D" parent="trash/close"]
+position = Vector2(78, 38)
+texture = ExtResource("12_awdk6")
+region_enabled = true
+region_rect = Rect2(24, 159, 331, 424)
+
+[node name="title" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(531, 295)
+texture = ExtResource("13_7uqqr")
+
+[node name="GameStartButton" parent="." instance=ExtResource("14_784tc")]
+visible = false
+position = Vector2(1071, 818)
+script = ExtResource("15_rtgr4")
+lable = "ニューゲーム"

@@ -14,7 +14,7 @@ offset_right = -32.0
 offset_bottom = -4.0
 scale = Vector2(21.5688, 9.9935)
 mouse_filter = 2
-color = Color(0.28, 0.28, 0.28, 1)
+color = Color(0.28, 0.28, 0.28, 0.819608)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(361, 142)
@@ -31,7 +31,7 @@ region_enabled = true
 region_rect = Rect2(1140, 1336, 1786, 69)
 
 [node name="vb" type="VBoxContainer" parent="."]
-custom_minimum_size = Vector2(700, 300)
+custom_minimum_size = Vector2(720, 300)
 offset_right = 700.0
 offset_bottom = 300.0
 theme = ExtResource("1_dp3jv")

@@ -5,10 +5,10 @@ var acting_walkers = []
 
 func _ready():
 	call_deferred("loop")
-	readied_walkers = [$walker,$walker2,$walker3]
+	readied_walkers = [$walker]#,$walker2,$walker3]
 	
 func loop():
-	var next_timing = randi_range(8,16)
+	var next_timing = randi_range(2,4)
 	var counter = 0
 	var dir_arr = [true,true,false,false]
 	var idx = 0
@@ -22,7 +22,7 @@ func loop():
 		if counter >= next_timing and readied_walkers.size() > 0:
 			launch_walker(dir_arr[idx])
 			counter = 0
-			next_timing = randi_range(4,24)
+			next_timing = randi_range(8,16)
 			idx += 1
 			if idx >= dir_arr.size():
 				idx = 0

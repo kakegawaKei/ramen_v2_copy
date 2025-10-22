@@ -13,7 +13,7 @@ func setup(img_idx):
 		$"waiting/glass/1".visible = true
 		$"waiting/glass/2".visible = false
 		
-		$waiting/eye_smile.visible = true
+		$waiting/face_serious.visible = true
 	self.img_idx = img_idx
 		
 
@@ -56,7 +56,7 @@ func surprice():
 	$surprice.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	show_element("waiting","Larm","2")
-	$waiting/eye_smile.visible = true
+	$waiting/face_serious.visible = true
 	$"waiting/glass/1".visible = true
 	$"waiting/glass/2".visible = false
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout

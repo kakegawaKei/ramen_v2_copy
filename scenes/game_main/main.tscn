@@ -53,6 +53,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_e2joy")
 
 [node name="FpsIndicator" parent="." instance=ExtResource("3_7vl8c")]
+visible = false
 offset_right = 51.0
 offset_bottom = 23.0
 

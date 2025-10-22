@@ -70,6 +70,7 @@ func init(stage_id, stage_level):
 func create_customer_data_queue():
 	customer_data_queue = []
 	var chara_im_list = {"01":10,"02":30,"03":20}
+	#chara_im_list = {"02":30}
 	
 	var colors = get_customer_colors()
 	print_debug("CustomerColors ",colors)

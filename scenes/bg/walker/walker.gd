@@ -12,18 +12,24 @@ var dir_left:
 var is_walking = false
 
 func loop():
-	var idx = 0
-
+	var idx = randi()%4
+	if is_walking:
+		return
 	is_walking = true
+	
+	for i in range(4):
+		get_child(i).visible = false
+	get_child(idx).visible = false
 	for i in range(10):
-		await get_tree().create_timer(GameSetting.aBeat*2).timeout
+		await get_tree().create_timer(GameSetting.aBeat).timeout
+			
 		#if (idx % 2) == 0:
 			#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		get_child(idx).visible = false
 		#d = -550
 		idx = (idx + 1) % 4
 		
-		var d = -350
+		var d = -250
 		if not dir_left:
 			d *= -1
 		get_child(idx).visible = true

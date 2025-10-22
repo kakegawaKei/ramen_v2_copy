@@ -1,38 +1,47 @@
 [gd_scene load_steps=3 format=3 uid="uid://cw6btmkxs2ro3"]
 
 [ext_resource type="Script" uid="uid://briphx13m6a1m" path="res://scenes/bg/walker/walker.gd" id="1_3nvk8"]
-[ext_resource type="Texture2D" uid="uid://cad4ynhw0tjmo" path="res://assets/my_assets/images/chara/walker01.png" id="1_lxo3o"]
+[ext_resource type="Texture2D" uid="uid://b2euv06hn4wos" path="res://assets/my_assets/images/chara/walker03.png" id="2_neane"]
 
 [node name="walker" type="Node2D"]
 script = ExtResource("1_3nvk8")
 
 [node name="1" type="Sprite2D" parent="."]
 position = Vector2(51, 0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_lxo3o")
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("2_neane")
 region_enabled = true
-region_rect = Rect2(3055, 167, 690, 1497)
-
-[node name="4" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(27, 0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_lxo3o")
-region_enabled = true
-region_rect = Rect2(135, 184, 1087, 1484)
-
-[node name="3" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(54, 0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_lxo3o")
-region_enabled = true
-region_rect = Rect2(1233, 175, 630, 1486)
+region_rect = Rect2(167, 184, 642, 907)
 
 [node name="2" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(3.75, 0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_lxo3o")
+position = Vector2(51, 23)
+rotation = 3.14159
+scale = Vector2(0.5, -0.5)
+texture = ExtResource("2_neane")
 region_enabled = true
-region_rect = Rect2(1978, 175, 1055, 1460)
+region_rect = Rect2(914, 199, 1013, 864)
+
+[node name="3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(66, 29)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("2_neane")
+region_enabled = true
+region_rect = Rect2(2117, 163, 732, 892)
+
+[node name="4" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(51, 30)
+rotation = 3.14159
+scale = Vector2(0.5, -0.5)
+texture = ExtResource("2_neane")
+region_enabled = true
+region_rect = Rect2(2969, 247, 1098, 834)
+
+[node name="5" type="Sprite2D" parent="."]
+position = Vector2(97, -341)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("2_neane")
+region_enabled = true
+region_rect = Rect2(262, 1329, 587, 771)

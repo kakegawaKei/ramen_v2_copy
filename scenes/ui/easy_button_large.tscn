@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://be02ow7wosnqu"]
+
+[ext_resource type="Script" uid="uid://cdm8bdt4l8vl7" path="res://scenes/ui/easy_button.gd" id="1_vn0hp"]
+[ext_resource type="Texture2D" uid="uid://cfo0rrlxw2tuj" path="res://assets/my_assets/images/title/title_parts.png" id="2_vn0hp"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="3_wmvy3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q862p"]
+size = Vector2(439, 73)
+
+[node name="EasyButton" type="Area2D"]
+collision_layer = 160
+collision_mask = 0
+script = ExtResource("1_vn0hp")
+
+[node name="focused" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -0.25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vn0hp")
+region_enabled = true
+region_rect = Rect2(57, 21, 919, 198)
+
+[node name="frame" type="Sprite2D" parent="."]
+position = Vector2(0, -0.25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vn0hp")
+region_enabled = true
+region_rect = Rect2(57, 21, 919, 198)
+
+[node name="Label" type="Label" parent="."]
+custom_minimum_size = Vector2(380, 50)
+offset_left = -191.0
+offset_top = -31.0
+offset_right = 189.0
+offset_bottom = 31.0
+theme = ExtResource("3_wmvy3")
+text = "サンプル"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, 0.5)
+shape = SubResource("RectangleShape2D_q862p")
