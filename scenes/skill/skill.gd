@@ -242,8 +242,8 @@ func _check_condition(card:ToppingCard,given_m):
 			if GameState.stage.customer_results.size() == 0:
 				return false
 			else:
-				var r = GameState.stage.get_latest_customer_result()
-				return not r 
+				var r = GameState.stage.get_latest_customer_result().is_cleard
+				return not r
 	return true
 
 func count_down():

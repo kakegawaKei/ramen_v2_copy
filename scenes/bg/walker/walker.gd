@@ -21,6 +21,8 @@ func loop():
 		get_child(i).visible = false
 	get_child(idx).visible = false
 	for i in range(10):
+		if not get_tree():
+			return
 		await get_tree().create_timer(GameSetting.aBeat).timeout
 			
 		#if (idx % 2) == 0:

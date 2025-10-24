@@ -16,17 +16,21 @@ func pop():
 	
 	# INCOME
 	
-	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	for i in range(4):
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 	$income/Label.visible = true
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	$income/vb/tip/val.text = "+JP$" + str(GameState.stage.income)
 	$income/vb/tip.visible = true
 	
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	$income/vb/trash/val.text = "-JP$" + str(GameState.stage.paid_draw_costs)
 	$income/vb/trash.visible = true
 	
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	var delta = GameState.stage.income - GameState.stage.paid_draw_costs
 	if  delta >= 0:		
 		$income/vb/total/val.text = "+JP$" + str(delta)
@@ -35,24 +39,28 @@ func pop():
 	$income/vb/total.visible = true
 	
 	# REVIEW
-	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	for i in range(4):
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 	$review.visible = true
 	var pos = $review/fci_sample.global_position
 	$review/fci_sample.queue_free()
 	
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	for i in range(2):
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 	for c in GameState.stage.customer_results:
 		var ind = cfi.instantiate()
 		ind.set_data(c)
-		ind.set_review(GameState.stage.customer_results[c])
+		ind.set_review(GameState.stage.customer_results[c].is_cleard)
 		$review.add_child(ind)
 		ind.global_position = pos
 		pos += Vector2(75,0)
-		await get_tree().create_timer(GameSetting.aBeat*2).timeout
+		for i in range(2):
+			await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 	
-	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	for i in range(2):
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 
 	$next.visible = true	
 	_result_shown = true
@@ -63,23 +71,21 @@ func pop():
 	
 func loop_cat():
 	if GameState.stage.is_cleared():
-		while(true):
-			$neko1.visible = true
-			$neko2.visible = false	
+		$neko1.visible = true
+		$neko2.visible = false	
+		while(get_tree()):
+			$neko1.visible = not $neko1.visible
+			$neko2.visible = not $neko2.visible	
 			await get_tree().create_timer(GameSetting.aBeat*1).timeout
 			
-			$neko2.visible = true
-			$neko1.visible = false	
-			await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	else:		
-		while(true):
-			$neko3.visible = true
-			$neko4.visible = false	
+		$neko3.visible = true
+		$neko4.visible = false	
+		while(get_tree()):
+			$neko3.visible = not $neko3.visible
+			$neko4.visible = not $neko4.visible	
 			await get_tree().create_timer(GameSetting.aBeat*1).timeout
 			
-			$neko4.visible = true
-			$neko3.visible = false	
-			await get_tree().create_timer(GameSetting.aBeat*1).timeout
 
 	
 	

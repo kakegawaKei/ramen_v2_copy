@@ -7,6 +7,7 @@ var is_boss = false
 var tip
 var img_idx
 
+var protect_for_exit = false
 func init():
 	#var tb = {}
 	#for c in GameSetting.topping_colors:

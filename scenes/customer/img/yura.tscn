@@ -81,6 +81,7 @@ region_enabled = true
 region_rect = Rect2(1285, 578, 384, 155)
 
 [node name="face_serious" type="Node2D" parent="waiting"]
+visible = false
 position = Vector2(-8, -770)
 
 [node name="eye_smile2" type="Sprite2D" parent="waiting/face_serious"]

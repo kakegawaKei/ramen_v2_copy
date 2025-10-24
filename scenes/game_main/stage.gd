@@ -27,8 +27,8 @@ var boss_score = 12
 var boss_tip = 100
 
 var trash_cost = 3
-var customer_results = {}
-var latest_result = "EMPTY"
+var customer_results:Dictionary[CustomerData,CustomerResult] = {}
+var latest_result:CustomerResult = null
 
 var paid_draw_costs = 0
 var income = 0
@@ -63,6 +63,9 @@ func init(stage_id, stage_level):
 		boss_tip = 0 #(num_customer -1) * tip + boss_tip
 		boss_score = 1
 		num_customer = 1
+	if GameSetting.debug_mode and GameSetting.cheat_one_customer_per_stagge:
+		num_customer = 1
+		
 	
 	create_customer_data_queue()
 	
@@ -88,6 +91,8 @@ func create_customer_data_queue():
 				img_idx = Util.random_choice(chara_im_list,GameState.rng)
 		cd.img_idx = img_idx
 		
+		if GameSetting.debug_mode and GameSetting.cheat_all_target_score_is_one:
+			cd.target_score = 1
 		
 	# boss)
 	
@@ -97,11 +102,14 @@ func create_customer_data_queue():
 	cd.tip = boss_tip
 	customer_data_queue.append(cd)
 	cd.is_boss = true
+	if GameSetting.debug_mode and GameSetting.cheat_all_target_score_is_one:
+		cd.target_score = 1
 	
 	if stage_level == 1:
 		cd.img_idx = "yura_glass_on"
 	elif stage_level in GameState.run.yura_days:
 		cd.img_idx = "yura"
+		cd.protect_for_exit = true
 	else:
 		cd.img_idx = Util.random_choice(chara_im_list,GameState.rng)
 		
@@ -118,7 +126,7 @@ func get_customer_colors():
 	else: # customer_num = 5に死か対応していない処理のため、拡張時注意
 		var cat = GameSetting.topping_colors
 		cat.erase(featured_color)
-		var c1 = Util.random_choice_array(cat)
+		var c1 = Util.random_choice_array(cat,GameState.rng)
 		cat.erase(c1)
 		var c2 = cat[0]
 		var ans = Util.shuffle([c1,featured_color,featured_color],GameState.rng)
@@ -168,16 +176,16 @@ func is_fever():
 func is_cleared():
 	for c in customer_results:
 		if c.is_boss:
-			return customer_results[c]
+			return customer_results[c].is_cleard
 			
 	return false
 
-func get_latest_customer_result():
-	latest_result
+func get_latest_customer_result()->CustomerResult:
+	return latest_result
 	
-func remember_result(cd:CustomerData,is_cleared):
-	customer_results[cd] = is_cleared
-	latest_result = is_cleared
+func remember_result(cd:CustomerData,customer_result:CustomerResult):
+	customer_results[cd] = customer_result
+	latest_result = customer_result
 	
 func get_draw_cost() -> int:
 	return trash_cost

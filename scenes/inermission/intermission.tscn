@@ -171,7 +171,7 @@ text = ">次の出店場所へ"
 
 [node name="ColorIcon" parent="shop_windows/next_stage" instance=ExtResource("11_8kgmk")]
 visible = false
-position = Vector2(80.25, 132)
+position = Vector2(81, 142)
 scale = Vector2(0.35, 0.35)
 
 [node name="title2" type="Label" parent="shop_windows/next_stage"]

@@ -1,29 +1,41 @@
 extends Node
 
 
-func launch_event(event_name):
-	var ev = load("res://scenes/event/scinario/"+event_name+".tscn").instantiate()
+func launch_event(event_name, script_name = null):
+	print_debug("launch_event ",event_name," ",script_name)
+	var ev:Node2D = load("res://scenes/event/scinario/"+event_name+".tscn").instantiate()
+	if script_name:
+		ev.set_script(load("res://scenes/event/scinario/"+script_name+".gd"))
+		
 	get_tree().get_root().add_child(ev)
 	ev.z_index += 2000
-	await wait_for_event_ending(ev)
+	await ev.end_event
+	ev.z_index -= 100
 	return
 	
-func wait_for_event_ending(node):
-	while true:
-		var n = await get_tree().node_removed
-		
-		if n == node:
-			return
 	
 func trigger_stage_setup_ended(stage_lv):
 	match stage_lv:
 		1:
 			await launch_event("event_tutorial")
 	
-func trigger_before_exit_custmer(stage_level,img_idx):
-	match stage_level:
-		1:
-			if img_idx == GameSetting.img_idx_yura_glass_on:
-				await GameState.current_customer.img.surprice()
-				await get_tree().create_timer(GameSetting.aBeat*4).timeout
-				await launch_event("event_01")
+func trigger_before_exit_custmer(stage_level,customer_result:CustomerResult, img_idx):
+	if stage_level == 1:
+		if img_idx == GameSetting.img_idx_yura_glass_on and customer_result.is_cleard:
+			await GameState.current_customer.img.surprice()
+			await get_tree().create_timer(GameSetting.aBeat*4).timeout
+			await launch_event("event_yura","event_yura_01")
+
+func trigger_end_stage():
+	if GameState.run.is_game_over:
+		if GameState.run.stage_idx in GameState.run.yura_days:
+			await launch_event("event_yura","event_go1_yura")
+			
+		
+	elif GameState.stage.is_cleared():
+		if  GameState.run.stage_idx == GameState.run.yura_days[0]:
+			await launch_event("event_yura","event_yura_02")
+
+
+	if GameState.run.is_cleared or GameState.run.is_game_over:
+		await launch_event("thank_you_for_playing")

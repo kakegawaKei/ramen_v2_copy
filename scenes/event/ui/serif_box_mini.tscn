@@ -13,7 +13,6 @@ offset_top = -26.0
 offset_right = -5.0
 offset_bottom = 14.0
 scale = Vector2(11.1295, 7.15477)
-mouse_filter = 2
 color = Color(0.28, 0.28, 0.28, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

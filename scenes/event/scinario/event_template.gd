@@ -1,6 +1,8 @@
 class_name EventTemplate
 extends Node2D
 
+signal end_event()
+
 var prev_state
 func _ready():
 	prev_state = InteractionController.state
@@ -9,6 +11,8 @@ func _ready():
 	
 func end():
 	InteractionController.set_state(prev_state)
+	end_event.emit()
+	await get_tree().create_timer(0.1).timeout
 	queue_free()
 	
 func say(speaker,serif):
@@ -19,6 +23,7 @@ func say(speaker,serif):
 
 func select(selectins):
 	$SerifBox.add_serif("[you]")
+	$SerifBox.add_serif("",true)
 	for selection in selectins:
 		$SerifBox.add_selection("dummy",selection)
 		

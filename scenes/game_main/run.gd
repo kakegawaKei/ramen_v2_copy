@@ -1,13 +1,20 @@
 class_name Run
 
 
+var timestamp_str
 var cash:int = 30
 var pack_list:Array[ToppingPack] = []
 var skill_id_list = {}
 var stage_idx:int = 1
-var last_stage_idx = 10
+var last_stage_idx = 4
 var stage_colors = {}
 var yura_days = [4,7,10]
+var is_stopped = false
+var is_game_over = false
+var is_cleared = false
+
+var latest_stage_result
+
 func init():
 	
 	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_common","p_balance_common"]:
@@ -26,6 +33,7 @@ func init():
 		
 
 func load_save_data(data):
+	timestamp_str = data["timestamp_str"]
 	cash = data["cash"]
 	stage_idx = data["stage_idx"]
 	skill_id_list = data["skill_id_list"]
@@ -48,6 +56,7 @@ func make_save_data():
 		pack_id_list.append(p.pack_id)
 	data["pack_id_list"] = pack_id_list
 	data["stage_colors"] = stage_colors
+	data["timestamp_str"] = timestamp_str
 	
 	return data
 
@@ -141,8 +150,6 @@ func pick_skill_for_shop(n):
 func inc_stage():
 	stage_idx += 1
 	
-func run_cleared():
-	return stage_idx == 10
 
 func remain_date_for_yura():
 	var tgt = 0
@@ -157,3 +164,5 @@ func get_next_yura_day():
 		if d >= stage_idx:
 			return d
 	
+func is_last_stage():
+	return stage_idx == last_stage_idx

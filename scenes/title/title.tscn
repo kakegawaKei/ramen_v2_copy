@@ -92,7 +92,6 @@ position = Vector2(531, 295)
 texture = ExtResource("13_7uqqr")
 
 [node name="GameStartButton" parent="." instance=ExtResource("14_784tc")]
-visible = false
 position = Vector2(1071, 818)
 script = ExtResource("15_rtgr4")
 lable = "ニューゲーム"

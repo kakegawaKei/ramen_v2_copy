@@ -16,6 +16,7 @@ func loop() -> void:
 	
 	await EventManager.trigger_stage_setup_ended(GameState.stage.stage_level)
 	
+	var redo_count = 0
 	while not GameState.stage.is_finished():
 		save_point = StageSavePoint.new()
 		save_point.make()
@@ -29,55 +30,67 @@ func loop() -> void:
 		var go_to_scoreing = await EventBus.finish_card_play
 		InteractionController.set_state(InteractionController.State.IDLE)
 		
+		var customer_result = null
 		if go_to_scoreing:
 			#調理演出の終了を待つ
 			$/root/Main/negi_machine.visible = false
 			await GameState.current_ramen.finishing()
 			#await get_tree().create_timer(GameSetting.aBeat).timeout
-			$/root/Main/negi_machine.visible = true
-			await get_tree().create_timer(GameSetting.aBeat*1).timeout
-			#GameState.current_ramen.find_child("hand").visible = true	
-			GameState.current_ramen.finazile()
-			await get_tree().create_timer(GameSetting.aBeat*1).timeout
-			#await get_tree().create_timer(GameSetting.aBeat*2).timeout
-			GameState.current_customer.show_ramen()
-			await get_tree().create_timer(GameSetting.aBeat*2).timeout
-			await GameState.current_customer.eat()
-			
-			if not InteractionController.is_fast_forward():
-				InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
-				await EventBus.click_somewhere
-			InteractionController.set_state(InteractionController.State.IDLE)
-			GameState.current_ramen.visible = false
-			EventBus.ramen_exit.emit()
+			await serve_ramen()
 		
 		# 3) 評価
 		#var score := 
-			await scoreing(GameState.current_customer, GameState.current_ramen)
+			customer_result = await scoreing(GameState.current_customer, GameState.current_ramen)
 			#ui.show_evaluation(score)
 
-			await get_tree().create_timer(GameSetting.aBeat*4).timeout
+			await get_tree().create_timer(GameSetting.aBeat).timeout
+			await get_tree().create_timer(GameSetting.aBeat).timeout
+			await get_tree().create_timer(GameSetting.aBeat).timeout
+			await get_tree().create_timer(GameSetting.aBeat).timeout
+			
 		else:
 			#巻き戻し
 			save_point.back_to_point()
 			GameSetting.beat_mult = 16
 			EventBus.ramen_exit.emit()
+			redo_count += 1
 				
-		await exit_custmer(go_to_scoreing)
+		await exit_custmer(customer_result)
 		
+	
+	#ステージクリア判定
+	if GameState.stage.is_cleared():
+		if GameState.run.stage_idx == GameState.run.last_stage_idx:
+			GameState.run.is_cleared = true
+	else:
+		GameState.run.is_game_over = true
+		
+	#リザルト画面
 	InteractionController.set_state(InteractionController.State.STAGE_RESULT)
 	await end_stage()
 	InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
 	await EventBus.click_somewhere
 	
-	if not GameState.stage.is_cleared():
-		print_debug("Game Over")
-		return
-		
-	#ステージクリア時の処理
+	await EventManager.trigger_end_stage()
+	
+	# stage resultの格納
+	GameState.run.latest_stage_result = {}
+	GameState.run.latest_stage_result["stage_lv"] = GameState.stage.stage_level
+	GameState.run.latest_stage_result["redo_count"] = redo_count
+	GameState.run.latest_stage_result["paid_draw_costs"] = GameState.stage.paid_draw_costs
+	GameState.run.latest_stage_result["income"] = GameState.stage.income
+	GameState.run.latest_stage_result["customer_results"] = []
+	for cr in GameState.stage.customer_results:
+		GameState.run.latest_stage_result["customer_results"].append(GameState.stage.customer_results[cr].create_savedata())
+	
+	#遷移先の判断
 	GameState.run.inc_stage()
-	if GameState.run.run_cleared():
-		EventBus.send_system_message.emit("GAME CLEARED",1000)
+	if GameState.run.is_game_over:
+		print_debug("game over")
+		GameState.set_state(GameState.State.GAME_OVER)
+	elif GameState.run.is_cleared:
+		print_debug("game cleared")
+		GameState.set_state(GameState.State.GAME_CLEARED)
 	else:	
 		print_debug("Stage cleared")
 		GameState.set_state(GameState.State.INTERMISSION)
@@ -163,17 +176,28 @@ func pop_cusstomer_and_ramen():
 		#await ramen.add_score_mult("fever", GameState.stage.get_fever_bonus())
 		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	
-
+func serve_ramen():
+	$/root/Main/negi_machine.visible = true
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	#GameState.current_ramen.find_child("hand").visible = true	
+	GameState.current_ramen.finazile()
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	#await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	GameState.current_customer.show_ramen()
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	await GameState.current_customer.eat()
+	
+	if not InteractionController.is_fast_forward():
+		InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
+		await EventBus.click_somewhere
+	InteractionController.set_state(InteractionController.State.IDLE)
+	GameState.current_ramen.visible = false
+	EventBus.ramen_exit.emit()
+	return
+		
 func scoreing(customer:Customer,ramen:Ramen):
 	
-	#await get_tree().create_timer(GameSetting.aBeat*2).timeout
-	#for card in GameState.play_area().get_toppings():
-		#await card.move_to($/root/Main/toppingCardConsumePosition.global_position)
-		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		#card.consume()
-		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
-		#ramen.apply_topping(card)
-		#await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	
 	await GameState.skill_manager().calc_ramen_score_mult()
 
@@ -205,19 +229,33 @@ func scoreing(customer:Customer,ramen:Ramen):
 		GameState.stage.get_tip(customer.data.tip)
 	else:
 		await GameState.skill_manager().customer_unhappy()
-	GameState.stage.remember_result(customer.data,is_clear)
 #
+	var customer_result = CustomerResult.new()
+	customer_result.is_cleard = is_clear
+	customer_result.score = ramen.get_score()
+	customer_result.target_score = customer.data.target_score
+	customer_result.tip = customer.data.tip
+	customer_result.ramen_mult = ramen.score_mult
+	customer_result.toppings = []
+	for topping in ramen.toppings:
+		customer_result.toppings.append([topping.data.topping_id,topping.get_score()])
+	
+	GameState.stage.remember_result(customer.data,customer_result)
+	return customer_result
 #func check_clear(score: Dictionary) -> bool:
 	#return score.ok
 
-func exit_custmer(go_to_scoreing):
+func exit_custmer(customer_result):
 	GameState.play_area().cleanup()
 	GameState.cleanup_ramen()
 	
-	if go_to_scoreing:
-		await EventManager.trigger_before_exit_custmer(GameState.stage.stage_level,GameState.current_customer.data.img_idx)
+	if customer_result:
+		await EventManager.trigger_before_exit_custmer(GameState.run.stage_idx,customer_result, GameState.current_customer.data.img_idx)
 	
-	GameState.cleanup_customer()
+	if not customer_result:
+		GameState.cleanup_customer()
+	elif not GameState.current_customer.data.protect_for_exit:
+		GameState.cleanup_customer()
 	#refill_hands()
 	return
 	

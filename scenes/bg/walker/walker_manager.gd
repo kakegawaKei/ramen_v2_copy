@@ -14,7 +14,7 @@ func loop():
 	var idx = 0
 	dir_arr = shuffle(dir_arr)
 	
-	while true:
+	while get_tree():
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 
 		salvage_walkers()

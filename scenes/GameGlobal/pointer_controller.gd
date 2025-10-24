@@ -24,8 +24,8 @@ func _unhandled_input(e: InputEvent) -> void:
 			InteractionController.fast_forward()
 		elif e.pressed and InteractionController.state == InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE:
 			EventBus.click_somewhere.emit()
-		elif not e.pressed and InteractionController.state == InteractionController.State.EVENT:
-			EventBus.click_for_event.emit()
+		elif InteractionController.state == InteractionController.State.EVENT:
+			pass
 				
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
 		print_debug("right_clicked")

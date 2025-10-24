@@ -10,14 +10,17 @@ var stage:Stage
 var run:Run
 var deck:Deck
 
-enum State {ON_STAGE, INTERMISSION,NONE}
+enum State {ON_STAGE, INTERMISSION,NONE,GAME_OVER,GAME_CLEARED}
 var state = State.NONE
 #
 #func _ready() -> void:
 
 func start_game():	#
 	if load_latest_save():
-		set_state(State.INTERMISSION)
+		if run.stage_idx == 1:
+			set_state(State.ON_STAGE)
+		else:
+			set_state(State.INTERMISSION)
 	else:
 		# run initiaailze
 		print_debug("initialize new run")
@@ -26,6 +29,8 @@ func start_game():	#
 		var run = Run.new()
 		set_run(run)
 		run.init()
+		run.timestamp_str = Util.get_timestamp_str()
+		SaveLoader.save()
 		set_state(State.ON_STAGE)
 	
 func init_rnd(seed=null):
@@ -41,7 +46,7 @@ func new_customer(cd:Customer):
 	
 
 func cleanup_customer():
-	EventBus.customer_incoming.emit(current_customer.data)
+	EventBus.customer_exit.emit(current_customer.data)
 	current_customer.free()
 	current_customer = null
 	
@@ -78,45 +83,29 @@ func set_state(s:State):
 		return
 	var map = {
 		State.ON_STAGE:"res://scenes/game_main/main.tscn",
-		State.INTERMISSION:"res://scenes/inermission/intermission.tscn"
+		State.INTERMISSION:"res://scenes/inermission/intermission.tscn",
+		State.GAME_OVER:"res://scenes/title/title.tscn",
+		State.GAME_CLEARED:"res://scenes/title/title.tscn"
 	}
-		
 	state = s
 	if state in map:
 		print_debug(map[state])
 		get_tree().change_scene_to_file(map[state])
-		if state == State.INTERMISSION and prev_state == State.ON_STAGE:
-			save()
+		if prev_state == State.ON_STAGE and state in [State.INTERMISSION,State.GAME_OVER,State.GAME_CLEARED]:
+			SaveLoader.save()
 	await get_tree().create_timer(1).timeout
 	EventBus.game_state_change.emit(state)
 
 
-func save():
+func create_save_data():
 	var data = {"data":{},"metadata":{}}
 	data["data"]["run"] = run.make_save_data()
 	data["data"]["rng_seed"] = rng.seed
 	data["data"]["rng_state"] = rng.state
-	
-	# タイムスタンプ生成（ゼロ埋め）
-	var dt := Time.get_datetime_dict_from_system()
-	var stamp := "%04d%02d%02d%02d%02d%02d" % [dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second]
-	var path := "res://savedata/savedata_%s.json" % stamp
-
-	# JSON化（整形したくなければ第二引数を "" に）
-	var json_text := JSON.stringify(data, "  ")
-
-	# 書き出し
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f == null:
-		push_error("Failed to open file for write: %s (err=%d)" % [path, FileAccess.get_open_error()])
-		return
-	f.store_string(json_text)
-	f.close()
-	print_debug("Saved:", path)
+	return data
 	
 func load_latest_save() -> bool:
-	var path := "res://savedata/"
-	var data = SaveLoader.load_latest_save(path)
+	var data = SaveLoader.load_latest_save()
 	if not data:
 		return false
 	

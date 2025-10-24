@@ -41,3 +41,6 @@ static func shuffle(_array, rng, n = 100):
 		
 	return array
 		
+static func get_timestamp_str():
+	var dt := Time.get_datetime_dict_from_system()
+	return "%04d%02d%02d%02d%02d%02d" % [dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second]

@@ -19,7 +19,6 @@ func _ready():
 	EventBus.stage_ui_setup.connect(_on_stage_ui_setup)
 	EventBus.stage_score_updated.connect(_on_stage_score_updated)
 	EventBus.cash_update.connect(_on_cash_update)
-	EventBus.cash_update.connect(_on_cash_update)
 #
 	EventBus.customer_approaching.connect(_on_customer_incoming)
 	EventBus.start_fever.connect(_on_start_fever)

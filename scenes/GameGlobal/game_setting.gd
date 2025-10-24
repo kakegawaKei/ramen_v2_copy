@@ -26,6 +26,7 @@ var world_heigh = 1080
 var world_width = 1920
 
 var img_idx_yura_glass_on = "yura_glass_on"
+var img_idx_yura = "yura"
 
 var first_customer_req_score = [1,5,9,16,27,42,55,70,85,100]
 var req_score_step_delta = [2,1,2,2,3,3,4,5,7,9]
@@ -53,3 +54,5 @@ var cheat_initial_skill = {} #= {"s_resonance":1}#{"s_unhappy_recovery":1}#{"s_t
 var cheat_skip_first_stage = true
 var cheat_always_fever = false
 var debug_mode  = true
+var cheat_all_target_score_is_one = true
+var cheat_one_customer_per_stagge = true
