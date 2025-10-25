@@ -1,15 +1,17 @@
 extends Node
 
-
+var current_event
 func launch_event(event_name, script_name = null):
 	print_debug("launch_event ",event_name," ",script_name)
 	var ev:Node2D = load("res://scenes/event/scinario/"+event_name+".tscn").instantiate()
+	current_event = ev
 	if script_name:
 		ev.set_script(load("res://scenes/event/scinario/"+script_name+".gd"))
 		
 	get_tree().get_root().add_child(ev)
 	ev.z_index += 2000
 	await ev.end_event
+	current_event = null
 	ev.z_index -= 100
 	return
 	
@@ -39,3 +41,7 @@ func trigger_end_stage():
 
 	if GameState.run.is_cleared or GameState.run.is_game_over:
 		await launch_event("thank_you_for_playing")
+
+func cleanup():
+	if current_event:
+		current_event.queue_free()

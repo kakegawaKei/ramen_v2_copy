@@ -4,8 +4,47 @@ const CLICKABLE_MASK := 1 << 7 # 8-1
 const OVERLAY_MASK := 1 << 5 # 6-1
 
 var hovered_items = []
-var _hover_cooldown_ms := 100
+var _hover_cooldown_ms := 30
 var _last_hover_ms := -1
+
+var _esc_pressed_at_ms: int = -1
+
+
+# Load the custom images for the mouse cursor.
+var pointer_normal = load("res://assets/my_assets/images/ui/pointer_normal.png")
+var pointer_grab = load("res://assets/my_assets/images/ui/pointer_grab.png")
+var pointer_gn = load("res://assets/my_assets/images/ui/pointer_go_next.png")
+var pointer_ff = load("res://assets/my_assets/images/ui/pointer_fast_foward.png")
+
+
+func _ready():
+	_set_pointer(pointer_normal,0)
+	EventBus.interaction_state_change.connect(_on_interaction_state_change)
+	
+var _set_pointer_priority= 0
+func _set_pointer(img:Texture,priority):
+	if priority < _set_pointer_priority:
+		return
+	Input.set_custom_mouse_cursor(img ,0,img.get_size()/2)
+	
+func _on_interaction_state_change(state):
+	match state:
+		InteractionController.State.IDLE:
+			_set_pointer(pointer_ff,0)
+		InteractionController.State.STAGE_RESULT:
+			_set_pointer(pointer_ff,0)
+		InteractionController.State.INTERMISSION:
+			_set_pointer(pointer_normal,0)
+		InteractionController.State.CARD_PLAIED:
+			_set_pointer(pointer_normal,0)
+		InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE:
+			_set_pointer(pointer_normal,0)
+		InteractionController.State.EVENT:
+			_set_pointer(pointer_normal,0)
+		InteractionController.State.PLAYING:
+			_set_pointer(pointer_normal,0)
+			
+	pass
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
@@ -34,12 +73,23 @@ func _unhandled_input(e: InputEvent) -> void:
 		if e.pressed and InteractionController.state == InteractionController.State.STAGE_RESULT:
 			InteractionController.fast_forward()
 	elif e is InputEventMouseMotion:
-		if InteractionController.grabbing():
-			return
-		var now := Time.get_ticks_msec()
-		if now - _last_hover_ms >= _hover_cooldown_ms:
-			_last_hover_ms = now
-			_update_hover(e.position)
+		if not InteractionController.grabbing():
+				
+			var now := Time.get_ticks_msec()
+			if now - _last_hover_ms >= _hover_cooldown_ms:
+				_last_hover_ms = now
+				_update_hover(e.position)
+			
+	# ESC長押し
+	elif e is InputEventKey and e.keycode == KEY_ESCAPE:
+		if e.pressed and not e.echo:
+			_esc_pressed_at_ms = Time.get_ticks_msec()
+		elif not e.pressed and _esc_pressed_at_ms > 0:
+			if Time.get_ticks_msec() - _esc_pressed_at_ms >= 2000:
+				print_debug("long press esc")
+				GameState.halt_run()
+				
+			_esc_pressed_at_ms = -1
 
 func _update_hover(global_pos: Vector2) -> void:
 	var top := _pick_topmost_area(global_pos,false)

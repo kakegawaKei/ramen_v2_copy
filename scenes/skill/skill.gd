@@ -286,7 +286,7 @@ func get_desc(one_lv_up = false):
 	return nm_lv + "\n"+desc_f
 	
 func selling_price()->int:
-	return 70
+	return 50
 
 func my_copy():
 	var d = Loader.skill_loader.create_skill(skill_id)

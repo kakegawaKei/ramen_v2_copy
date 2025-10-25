@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bb7oj6s262pny"]
+[gd_scene load_steps=16 format=3 uid="uid://bb7oj6s262pny"]
 
 [ext_resource type="Script" uid="uid://coty6hspxi45i" path="res://scenes/card/topping_card.gd" id="1_5bdnv"]
 [ext_resource type="Texture2D" uid="uid://dsqaygjmpetsh" path="res://assets/my_assets/images/kitchen/topping_card_base.png" id="2_a8jj8"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://f0isstuu1sc6" path="res://scenes/card/effect_icon.tscn" id="8_5jai5"]
 [ext_resource type="Texture2D" uid="uid://bc8eppwq31sdg" path="res://assets/my_assets/images/card/card_window_3.png" id="8_33lve"]
 [ext_resource type="Texture2D" uid="uid://bg3ok45c5yq1d" path="res://assets/my_assets/images/card/card_window_4.png" id="9_vaas0"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="10_33lve"]
 [ext_resource type="Texture2D" uid="uid://b2idegprcrtx4" path="res://assets/my_assets/images/card/card_window_acc.png" id="13_xvrfv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdnv"]
@@ -104,8 +105,17 @@ offset_bottom = -86.0
 scale = Vector2(0.55, 0.578)
 text = "焼豚"
 
+[node name="Name2" type="Label" parent="."]
+offset_left = 42.0
+offset_top = -100.0
+offset_right = 106.0
+offset_bottom = -52.0
+scale = Vector2(0.55, 0.578)
+theme = ExtResource("10_33lve")
+text = "レア度"
+
 [node name="RarityIcon" parent="." instance=ExtResource("6_m7m2g")]
-position = Vector2(53, -80)
+position = Vector2(54, -71)
 scale = Vector2(0.4, 0.4)
 
 [node name="ColorIcon" parent="." instance=ExtResource("7_5jai5")]
@@ -115,9 +125,9 @@ scale = Vector2(0.3, 0.3)
 [node name="Score" type="Label" parent="."]
 custom_minimum_size = Vector2(150, 0)
 offset_left = -55.0
-offset_top = -83.0
+offset_top = -78.0
 offset_right = 95.0
-offset_bottom = 22.0
+offset_bottom = 27.0
 theme_override_font_sizes/font_size = 72
 text = "1"
 horizontal_alignment = 1

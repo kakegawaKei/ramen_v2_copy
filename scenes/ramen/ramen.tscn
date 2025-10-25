@@ -1,7 +1,6 @@
-[gd_scene load_steps=16 format=3 uid="uid://bd73vdmojbcja"]
+[gd_scene load_steps=15 format=3 uid="uid://bd73vdmojbcja"]
 
 [ext_resource type="Script" uid="uid://d3yvwxhllm1jv" path="res://scenes/ramen/ramen.gd" id="1_8q6kl"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="2_63tj2"]
 [ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_ag06d"]
 [ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="2_h3p7h"]
 [ext_resource type="Texture2D" uid="uid://d2f4pfx2xpnf4" path="res://assets/my_assets/images/kitchen/donburi_base.png" id="2_nm87d"]
@@ -23,22 +22,25 @@ script = ExtResource("1_8q6kl")
 visible = false
 position = Vector2(-233, -365)
 
-[node name="name2" type="Label" parent="finalize_ve"]
+[node name="click" type="Label" parent="finalize_ve"]
+visible = false
 z_index = 300
+custom_minimum_size = Vector2(500, 0)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 435.0
-offset_top = -95.0
-offset_right = 495.0
-offset_bottom = -71.0
+offset_left = -18.0
+offset_top = 477.0
+offset_right = 482.0
+offset_bottom = 565.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_63tj2")
+theme = ExtResource("5_os3xr")
 theme_override_constants/line_spacing = -16
-text = ">>click"
+text = ">>click<<"
+horizontal_alignment = 1
 
 [node name="arrow" type="Sprite2D" parent="finalize_ve"]
 position = Vector2(233, 382)

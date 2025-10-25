@@ -120,6 +120,7 @@ func set_state(s):
 	EventBus.interaction_state_change.emit(s)
 
 
+
 func drawcard(timing:DrawTiming):
 	
 	if not GameState.hands().can_draw():

@@ -186,7 +186,10 @@ func get_ramen_name():
 		else:
 			prefixes[p][0] += 1
 			prefixes[p][1] += topping.get_score()
-	var prefix = tr(_choose_naming_element(prefixes))
+	var prefix = _choose_naming_element(prefixes)
+	if prefixes[prefix][0] == 1:
+		prefix = ""
+	prefix = tr(prefix)
 	
 	var topping_name = ""
 	
@@ -202,9 +205,9 @@ func get_ramen_name():
 	var topping_name1 = _choose_naming_element(short_names)
 	var topping_name2 = ""
 	if topping_name1 in short_names:
-		if short_names[topping_name1][1] == 2:
+		if short_names[topping_name1][1] == 3:
 			topping_name2 = "prefix_same_toppingg_2"
-		elif short_names[topping_name1][1] >= 3:
+		elif short_names[topping_name1][1] >= 4:
 			topping_name2 = "prefix_same_toppingg_3"
 		else:
 			short_names.erase(topping_name1)
@@ -245,3 +248,10 @@ func finazile():
 		$finalize_ve/b.visible = not $finalize_ve/b.visible
 		
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+
+	$finalize_ve/click.visible = true
+	$finalize_ve/click.text = ">>  click  <<"
+	await get_tree().create_timer(GameSetting.aBeat/8).timeout
+	$finalize_ve/click.text = ">> click <<"
+	await get_tree().create_timer(GameSetting.aBeat/8).timeout
+	$finalize_ve/click.text = ">>click<<"

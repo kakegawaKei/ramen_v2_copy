@@ -1,0 +1,318 @@
+[gd_scene load_steps=15 format=3 uid="uid://byw703jmu1quy"]
+
+[ext_resource type="Texture2D" uid="uid://uvsq5pqcay8p" path="res://assets/my_assets/images/intermission/intermission_window.png" id="1_3ll6v"]
+[ext_resource type="Script" uid="uid://dte1nlhdxmnry" path="res://scenes/inermission/cashIndicator.gd" id="3_1ou3e"]
+[ext_resource type="Theme" uid="uid://bmbcl4wyogg7a" path="res://resources/ja/theme_small.tres" id="4_3ll6v"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_qsrf6"]
+[ext_resource type="PackedScene" uid="uid://cwbj6hce2qnm5" path="res://scenes/skill/skill_erase_area.tscn" id="5_rtkrs"]
+[ext_resource type="Script" uid="uid://cq42wq2656hos" path="res://scenes/inermission/sl_count.gd" id="6_jbexq"]
+[ext_resource type="Script" uid="uid://c8i3v8qsqebgh" path="res://scenes/skill/skill_update_list.gd" id="7_43amh"]
+[ext_resource type="PackedScene" uid="uid://cmnmwg6lph4w0" path="res://scenes/ui/deck_check_button.tscn" id="8_y0yw2"]
+[ext_resource type="Script" uid="uid://cvcdhcp6u3ea0" path="res://scenes/inermission/goto_next_stage.gd" id="9_epmmm"]
+[ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="10_qg7um"]
+[ext_resource type="Theme" uid="uid://du26ctq4u0v5x" path="res://resources/ja/theme_overlay_content.tres" id="11_3m16t"]
+[ext_resource type="Script" uid="uid://tqxy4dkomvol" path="res://scenes/inermission/buy_area.gd" id="12_bg27m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_as64t"]
+size = Vector2(390.5, 166)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqgbp"]
+size = Vector2(1305, 319)
+
+[node name="shop_windows" type="Node2D"]
+
+[node name="shop" type="Node2D" parent="."]
+position = Vector2(222, 44)
+
+[node name="ColorRect" type="ColorRect" parent="shop"]
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 48.0
+offset_bottom = 47.0
+scale = Vector2(21.6143, 16.0835)
+mouse_filter = 2
+color = Color(0.19, 0.19, 0.19, 0.796078)
+
+[node name="window" type="Sprite2D" parent="shop"]
+position = Vector2(441, 332)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(1140, 64, 1786, 1341)
+
+[node name="line" type="Sprite2D" parent="shop"]
+position = Vector2(428, 86)
+scale = Vector2(0.986729, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(81, 1921, 852, 117)
+
+[node name="line2" type="Sprite2D" parent="shop"]
+position = Vector2(226, 422)
+scale = Vector2(0.546729, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(75, 1749, 661, 127)
+
+[node name="line3" type="Sprite2D" parent="shop"]
+position = Vector2(604, 424)
+scale = Vector2(0.546729, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(81, 1921, 852, 117)
+
+[node name="cash" type="Label" parent="shop"]
+offset_left = 38.0
+offset_top = 13.0
+offset_right = 452.0
+offset_bottom = 101.0
+theme = ExtResource("4_qsrf6")
+text = "所持金:JP${x}"
+script = ExtResource("3_1ou3e")
+
+[node name="title" type="Label" parent="shop"]
+offset_left = 38.0
+offset_top = 87.0
+offset_right = 419.0
+offset_bottom = 204.0
+text = "N3CO-3's ショップ"
+
+[node name="title2" type="Label" parent="shop"]
+offset_left = 68.0
+offset_top = 138.0
+offset_right = 449.0
+offset_bottom = 255.0
+theme = ExtResource("4_3ll6v")
+text = "入荷チケットの購入"
+
+[node name="pack1" type="Node2D" parent="shop"]
+z_index = 20
+position = Vector2(98, 178)
+
+[node name="pack2" type="Node2D" parent="shop"]
+z_index = 20
+position = Vector2(322, 178)
+
+[node name="pack3" type="Node2D" parent="shop"]
+z_index = 20
+position = Vector2(546, 178)
+
+[node name="title3" type="Label" parent="shop"]
+offset_left = 66.0
+offset_top = 440.0
+offset_right = 447.0
+offset_bottom = 557.0
+theme = ExtResource("4_3ll6v")
+text = "サブルーチンの購入"
+
+[node name="skill1" type="Node2D" parent="shop"]
+z_index = 20
+position = Vector2(106, 502)
+
+[node name="skill2" type="Node2D" parent="shop"]
+z_index = 20
+position = Vector2(257, 502)
+
+[node name="skill3" type="Node2D" parent="shop"]
+z_index = 20
+position = Vector2(408, 502)
+
+[node name="SkillEraseArea" parent="shop" instance=ExtResource("5_rtkrs")]
+position = Vector2(700, 474)
+
+[node name="Status" type="Node2D" parent="."]
+position = Vector2(93, 795)
+
+[node name="ColorRect" type="ColorRect" parent="Status"]
+offset_left = 146.0
+offset_top = -73.0
+offset_right = 186.0
+offset_bottom = -33.0
+scale = Vector2(32.5108, 8.20954)
+mouse_filter = 2
+color = Color(0.19, 0.19, 0.19, 0.796078)
+
+[node name="window" type="Sprite2D" parent="Status"]
+position = Vector2(794, 96)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(1132, 1428, 2693, 693)
+
+[node name="sub" type="Label" parent="Status"]
+offset_left = 174.0
+offset_top = -58.0
+offset_right = 622.0
+offset_bottom = -10.0
+theme = ExtResource("4_3ll6v")
+text = "インストール済みサブルーチン"
+
+[node name="sl_count" type="Label" parent="Status"]
+offset_left = 555.0
+offset_top = -59.0
+offset_right = 779.0
+offset_bottom = -11.0
+theme = ExtResource("4_3ll6v")
+text = "{x}/{y}"
+script = ExtResource("6_jbexq")
+
+[node name="SkillUpdateList" type="Node2D" parent="Status"]
+position = Vector2(235, 24)
+script = ExtResource("7_43amh")
+
+[node name="DeckCheckButton" parent="Status" instance=ExtResource("8_y0yw2")]
+position = Vector2(1124, 63)
+
+[node name="next_stage" type="Area2D" parent="."]
+position = Vector2(1123, 46)
+collision_layer = 160
+collision_mask = 0
+script = ExtResource("9_epmmm")
+
+[node name="ColorRect" type="ColorRect" parent="next_stage"]
+z_index = -1
+offset_left = 6.0
+offset_top = 11.0
+offset_right = 46.0
+offset_bottom = 51.0
+scale = Vector2(10.2892, 4.3878)
+mouse_filter = 2
+color = Color(0.19, 0.19, 0.19, 0.796078)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="next_stage"]
+position = Vector2(214.75, 96)
+shape = SubResource("RectangleShape2D_as64t")
+
+[node name="focused" type="Sprite2D" parent="next_stage"]
+visible = false
+position = Vector2(214.25, 94)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(2950, 39, 873, 433)
+
+[node name="window" type="Sprite2D" parent="next_stage"]
+position = Vector2(214.25, 94)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(2950, 39, 873, 433)
+
+[node name="title" type="Label" parent="next_stage"]
+offset_left = 23.25
+offset_top = 9.0
+offset_right = 404.25
+offset_bottom = 126.0
+theme = ExtResource("4_qsrf6")
+text = ">次の出店場所へ"
+
+[node name="ColorIcon" parent="next_stage" instance=ExtResource("10_qg7um")]
+visible = false
+position = Vector2(81, 142)
+scale = Vector2(0.35, 0.35)
+
+[node name="title2" type="Label" parent="next_stage"]
+offset_left = 28.25
+offset_top = 74.0
+offset_right = 140.25
+offset_bottom = 98.0
+theme = ExtResource("11_3m16t")
+text = "人気のある属性"
+
+[node name="title3" type="Label" parent="next_stage"]
+offset_left = 257.0
+offset_top = 138.0
+offset_right = 409.0
+offset_bottom = 168.0
+theme = ExtResource("11_3m16t")
+text = ">>clickして出店"
+
+[node name="no_specified_color" type="Label" parent="next_stage"]
+offset_left = 49.0
+offset_top = 98.0
+offset_right = 430.0
+offset_bottom = 215.0
+theme = ExtResource("4_qsrf6")
+text = "なし"
+
+[node name="calender" type="Node2D" parent="."]
+position = Vector2(1340, 476)
+
+[node name="ColorRect" type="ColorRect" parent="calender"]
+z_index = -1
+offset_left = -206.0
+offset_top = -215.0
+offset_right = -166.0
+offset_bottom = -175.0
+scale = Vector2(10.2892, 11.0804)
+mouse_filter = 2
+color = Color(0.19, 0.19, 0.19, 0.796078)
+
+[node name="window" type="Sprite2D" parent="calender"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(2950, 472, 873, 930)
+
+[node name="title" type="Label" parent="calender"]
+offset_left = -191.0
+offset_top = -217.0
+offset_right = 190.0
+offset_bottom = -100.0
+text = "カレンダー"
+
+[node name="yura" type="Label" parent="calender"]
+offset_left = -166.0
+offset_top = 14.0
+offset_right = 215.0
+offset_bottom = 131.0
+theme = ExtResource("4_3ll6v")
+theme_override_constants/line_spacing = -7
+text = "*次のユーラ来訪日
+     {x}日目"
+
+[node name="game" type="Label" parent="calender"]
+offset_left = -167.0
+offset_top = -133.0
+offset_right = 214.0
+offset_bottom = -3.0
+theme = ExtResource("4_3ll6v")
+theme_override_constants/line_spacing = -7
+text = "*次の出店日
+     {x}日目 
+     ({y}日中)"
+
+[node name="BuyArea" type="Area2D" parent="."]
+visible = false
+position = Vector2(244, 742)
+collision_layer = 64
+collision_mask = 64
+script = ExtResource("12_bg27m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuyArea"]
+position = Vector2(642.5, 149.5)
+shape = SubResource("RectangleShape2D_yqgbp")
+
+[node name="window" type="Sprite2D" parent="BuyArea"]
+position = Vector2(638, 150)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(1132, 1428, 2693, 693)
+
+[node name="focused" type="Sprite2D" parent="BuyArea"]
+visible = false
+position = Vector2(638, 150)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(1132, 1428, 2693, 693)
+
+[node name="title" type="Label" parent="BuyArea"]
+offset_left = 395.0
+offset_top = 106.0
+offset_right = 776.0
+offset_bottom = 223.0
+theme = ExtResource("4_qsrf6")
+text = "購入する"
+horizontal_alignment = 1

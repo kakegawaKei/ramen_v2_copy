@@ -35,10 +35,11 @@ position = Vector2(102, 94.5)
 shape = SubResource("RectangleShape2D_kldnf")
 
 [node name="Price" type="Label" parent="."]
+visible = false
 offset_left = 13.0
-offset_top = -40.0
+offset_top = 173.0
 offset_right = 187.0
-offset_bottom = 92.0
+offset_bottom = 305.0
 horizontal_alignment = 1
 
 [node name="overlayGuidance" type="Area2D" parent="."]

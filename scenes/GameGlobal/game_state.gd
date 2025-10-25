@@ -88,6 +88,7 @@ func set_state(s:State):
 		State.GAME_CLEARED:"res://scenes/title/title.tscn"
 	}
 	state = s
+	EventManager.cleanup()
 	if state in map:
 		print_debug(map[state])
 		get_tree().change_scene_to_file(map[state])
@@ -95,7 +96,6 @@ func set_state(s:State):
 			SaveLoader.save()
 	await get_tree().create_timer(1).timeout
 	EventBus.game_state_change.emit(state)
-
 
 func create_save_data():
 	var data = {"data":{},"metadata":{}}
@@ -117,3 +117,10 @@ func load_latest_save() -> bool:
 	
 	return true
 	
+func halt_run():
+	if not run:
+		return
+		
+	run.is_stopped = true
+	SaveLoader.save()
+	set_state(State.GAME_OVER)

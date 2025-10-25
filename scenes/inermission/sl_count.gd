@@ -6,7 +6,8 @@ func _ready():
 	EventBus.skill_removed.connect(_on_skill_removed)
 	EventBus.skill_updated.connect(_on_skill_updated)
 	orig = text
-	upd()
+	
+	call_deferred("upd")
 	
 func _on_skill_added(skill_id):
 	upd()

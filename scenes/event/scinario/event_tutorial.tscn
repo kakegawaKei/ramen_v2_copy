@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://hh2sles10783"]
 
 [ext_resource type="Script" uid="uid://ccyaqotyxvgj" path="res://scenes/event/scinario/event_tutorial.gd" id="1_aiqyh"]
-[ext_resource type="Texture2D" uid="uid://beb3qv3ma13fx" path="res://assets/my_assets/images/event/nekosan.png" id="2_pg7ss"]
+[ext_resource type="Texture2D" uid="uid://me1nnq58yq2d" path="res://assets/my_assets/images/event/nekosan_01.png" id="2_pi6am"]
 [ext_resource type="PackedScene" uid="uid://24xgw7ylys7g" path="res://scenes/event/ui/serif_box.tscn" id="3_pi6am"]
 
 [node name="EventTutorial" type="Node2D"]
@@ -10,7 +10,7 @@ script = ExtResource("1_aiqyh")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(293, 635)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_pg7ss")
+texture = ExtResource("2_pi6am")
 region_enabled = true
 region_rect = Rect2(0, 171, 1230, 1821)
 
@@ -18,7 +18,7 @@ region_rect = Rect2(0, 171, 1230, 1821)
 position = Vector2(561, 1168)
 rotation = 0.261502
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_pg7ss")
+texture = ExtResource("2_pi6am")
 region_enabled = true
 region_rect = Rect2(1652, 894, 452, 744)
 

@@ -137,12 +137,23 @@ func pick_skill_for_shop(n):
 		if skill_id in skill_id_list or  Loader.skill_loader.is_not_for_sale(skill_id):
 			continue
 		list[skill_id] = 1
+			
+		
 		
 	var ans = []
 	for i in n:
 		if list.size() == 0:
 			break
-		var choosen = Util.random_choice(list,GameState.rng)
+		var choosen
+		
+		if stage_idx == 2 and i == 0:
+			var special_list = {}
+			special_list["s_good_stuff"] = 1
+			special_list["s_boost_low_rality"] = 1
+			special_list["s_firstlook"] = 1
+			choosen = Util.random_choice(special_list,GameState.rng)
+		else:
+			choosen = Util.random_choice(list,GameState.rng)
 		ans.append(choosen)
 		list.erase(choosen)
 	return ans

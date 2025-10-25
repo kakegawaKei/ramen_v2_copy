@@ -16,6 +16,8 @@ func _ready():
 		GameState.set_run(run)
 		run.init()
 		run.add_cash(10000)
+		GameState.set_state(GameState.State.INTERMISSION)
+		#_on_game_state_change(null)
 	#ここまで
 		
 func _on_game_state_change(state):

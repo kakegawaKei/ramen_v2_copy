@@ -8,6 +8,9 @@ func _ready():
 	$SerifBoxMini.visible = false
 	$SerifBox.visible = false
 
+	EventBus.cash_update.connect(_on_cash_update)
+	EventBus.pointer_hold_item.connect(_on_pointer_hold_item)
+	EventBus.pointer_release_item.connect(_on_pointer_release_item)
 
 func _on_start_fever():
 	do_gj()
@@ -31,6 +34,15 @@ func _on_game_state_change(state):
 		_:
 			visible = false
 
+var facial_priority = 0 
+func face(target,priority):
+	if priority < facial_priority:
+		return
+	facial_priority = priority
+	
+	for sprite in $face.get_children():
+		sprite.visible =  sprite.name == target
+		
 func say(speaker,serif):
 	var sb
 	if GameState.state == GameState.State.INTERMISSION:
@@ -39,8 +51,22 @@ func say(speaker,serif):
 		sb = $SerifBox
 	sb.visible = true
 	sb.add_comment(speaker)
-	sb.add_comment("",true)
 	sb.add_comment(serif,true)
 	await get_tree().create_timer(GameSetting.aBeat*8).timeout
 	sb.visible = false
+	return
 	
+func _on_cash_update(delta):
+	if GameState.state == GameState.State.INTERMISSION:
+		var serif = Util.random_choice_array(["nekosan_shop_maido"])
+		face("money",1)
+		await say("[nekosan]",serif)
+		face("normal",1)
+
+# User guidance
+func _on_pointer_hold_item(item):
+	if is_instance_of(item,SellingItem): 
+		face("money",0)
+	
+func _on_pointer_release_item(item):
+	face("normal",0)
