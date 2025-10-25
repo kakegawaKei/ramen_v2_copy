@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://c6c4fhtx5b1ip" path="res://assets/my_assets/images/kitchen/trash.png" id="12_awdk6"]
 [ext_resource type="PackedScene" uid="uid://cgsgxjt3pclnx" path="res://scenes/ui/nekosan.tscn" id="12_ucj5f"]
 [ext_resource type="Texture2D" uid="uid://fy0dd3ntoj84" path="res://assets/my_assets/images/title/logo.png" id="13_7uqqr"]
-[ext_resource type="PackedScene" uid="uid://be02ow7wosnqu" path="res://scenes/ui/easy_button_large.tscn" id="14_784tc"]
-[ext_resource type="Script" uid="uid://b0n8nyr0tuntd" path="res://scenes/ui/easy_button_large.gd" id="15_rtgr4"]
+[ext_resource type="PackedScene" uid="uid://be02ow7wosnqu" path="res://scenes/ui/game_start_button.tscn" id="14_784tc"]
+[ext_resource type="Script" uid="uid://b0n8nyr0tuntd" path="res://scenes/ui/game_start_button.gd" id="15_rtgr4"]
 
 [node name="Title" type="Node2D"]
 script = ExtResource("1_5vtrw")
@@ -92,6 +92,5 @@ position = Vector2(531, 295)
 texture = ExtResource("13_7uqqr")
 
 [node name="GameStartButton" parent="." instance=ExtResource("14_784tc")]
-position = Vector2(1071, 818)
+position = Vector2(1033, 817)
 script = ExtResource("15_rtgr4")
-lable = "ニューゲーム"

@@ -1,0 +1,270 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2olw6731uvo6"]
+
+[ext_resource type="Texture2D" uid="uid://ciw42r7up8a7i" path="res://assets/my_assets/images/ui/tutorior_sample.png" id="1_dmvni"]
+[ext_resource type="Script" uid="uid://bmcvgtohd3xab" path="res://scenes/ui/tutorior_manager.gd" id="1_y3luv"]
+[ext_resource type="Texture2D" uid="uid://crgsdpwjp0iba" path="res://assets/my_assets/images/ui/tutorial.png" id="2_y3luv"]
+
+[node name="TutoriorManager" type="Node2D"]
+script = ExtResource("1_y3luv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(960, 540)
+texture = ExtResource("1_dmvni")
+metadata/_edit_lock_ = true
+
+[node name="play" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="play"]
+position = Vector2(1034, 529)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(1672, 55, 931, 695)
+
+[node name="Sprite2D3" type="Sprite2D" parent="play"]
+position = Vector2(120, 974)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(1792, 901, 506, 578)
+
+[node name="Sprite2D4" type="Sprite2D" parent="play"]
+position = Vector2(515, 705)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(180, 939, 1094, 518)
+
+[node name="messagebox" type="Sprite2D" parent="play"]
+position = Vector2(430, 475)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="play"]
+offset_left = 293.0
+offset_top = 453.0
+offset_right = 549.0
+offset_bottom = 501.0
+text = "具材を盛付けよう"
+
+[node name="trash" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="trash"]
+position = Vector2(525, 494)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(3163, 746, 386, 377)
+
+[node name="Sprite2D3" type="Sprite2D" parent="trash"]
+position = Vector2(120, 974)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(1792, 901, 506, 578)
+
+[node name="Sprite2D4" type="Sprite2D" parent="trash"]
+position = Vector2(334, 672)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(247, 1714, 452, 366)
+
+[node name="Sprite2D5" type="Sprite2D" parent="trash"]
+position = Vector2(943, 941)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(1217, 1764, 2405, 228)
+
+[node name="Sprite2D6" type="Sprite2D" parent="trash"]
+position = Vector2(1796, 982)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(417, 177, 690, 550)
+
+[node name="messagebox" type="Sprite2D" parent="trash"]
+position = Vector2(214.5, 439)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="trash"]
+offset_left = 78.5
+offset_top = 360.0
+offset_right = 334.5
+offset_bottom = 510.0
+text = "１，
+属性が合わないと
+盛り付けられない"
+
+[node name="messagebox2" type="Sprite2D" parent="trash"]
+position = Vector2(1229.5, 700)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label2" type="Label" parent="trash"]
+offset_left = 1093.5
+offset_top = 621.0
+offset_right = 1349.5
+offset_bottom = 771.0
+text = "２，
+具材を返品して
+交換しよう"
+
+[node name="play3" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="play3"]
+position = Vector2(1034, 529)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(1672, 55, 931, 695)
+
+[node name="Sprite2D3" type="Sprite2D" parent="play3"]
+position = Vector2(120, 974)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(1792, 901, 506, 578)
+
+[node name="Sprite2D4" type="Sprite2D" parent="play3"]
+position = Vector2(515, 705)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(180, 939, 1094, 518)
+
+[node name="messagebox" type="Sprite2D" parent="play3"]
+position = Vector2(1444.5, 480)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="play3"]
+offset_left = 1303.5
+offset_top = 407.0
+offset_right = 1591.5
+offset_bottom = 557.0
+text = "具材は三つまで
+盛付けられる
+あと一つ盛付けよう"
+
+[node name="serve" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="serve"]
+position = Vector2(641, 352)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(3163, 746, 386, 377)
+
+[node name="Sprite2D3" type="Sprite2D" parent="serve"]
+position = Vector2(1125, 250)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(3163, 746, 386, 377)
+
+[node name="Sprite2D5" type="Sprite2D" parent="serve"]
+position = Vector2(641, 532)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(3163, 746, 386, 377)
+
+[node name="Sprite2D4" type="Sprite2D" parent="serve"]
+position = Vector2(824, 541)
+rotation = -2.53228
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(899, 939, 375, 401)
+
+[node name="Sprite2D6" type="Sprite2D" parent="serve"]
+position = Vector2(835, 439)
+rotation = -1.91258
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(899, 939, 375, 401)
+
+[node name="messagebox" type="Sprite2D" parent="serve"]
+position = Vector2(1122.5, 575.5)
+scale = Vector2(0.685751, 0.587037)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="serve"]
+offset_left = 913.5
+offset_top = 477.5
+offset_right = 1329.5
+offset_bottom = 678.5
+text = "スコアが注文を上回ったので
+提供しよう
+注文未満のラーメンを出すと
+チップがもらえないぞ"
+
+[node name="effect" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D5" type="Sprite2D" parent="effect"]
+position = Vector2(90, 1004)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2614, 784, 350, 327)
+
+[node name="messagebox" type="Sprite2D" parent="effect"]
+position = Vector2(244.5, 676)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="effect"]
+offset_left = 79.0
+offset_top = 611.0
+offset_right = 399.0
+offset_bottom = 761.0
+text = "効果を持つ具材もある
+マウスを重ねて
+確かめよう"
+
+[node name="boss" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="boss"]
+position = Vector2(638, 230)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(3163, 746, 386, 377)
+
+[node name="messagebox" type="Sprite2D" parent="boss"]
+position = Vector2(273.5, 227.5)
+scale = Vector2(0.685751, 0.587037)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="boss"]
+offset_left = 64.4999
+offset_top = 173.0
+offset_right = 480.5
+offset_bottom = 374.0
+text = "グルメ客に注文スコア未満の
+ラーメンを出すと即、クビだ"

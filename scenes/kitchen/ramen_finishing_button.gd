@@ -7,7 +7,9 @@ func _ready():
 	
 func clicked_action():
 	#override
-	
+	if locked:
+		return
+		
 	if not InteractionController.state in [InteractionController.State.CARD_PLAIED,InteractionController.State.PLAYING]:
 		return
 	if InteractionController.state == InteractionController.State.CARD_PLAIED:
@@ -25,3 +27,7 @@ func _on_ramen_incoming():
 
 func _on_finish_card_play(x):
 	visible = false
+
+var locked = false
+func lock(is_lock):
+	locked = is_lock

@@ -16,6 +16,8 @@ func shuffle():
 		
 	if GameSetting.cheat_fixed_initial_hand_card.size() > 0:
 		deck_card_list = GameSetting.cheat_fixed_initial_hand_card + deck_card_list
+	if GameState.run.stage_idx == 1 and GameSetting.tutorial_active:
+		deck_card_list = GameSetting.tutorior_card_set + deck_card_list
 		
 func _swap(x,y):
 	var tmp = deck_card_list[x]

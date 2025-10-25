@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyjujnua4lxlv"]
+
+[ext_resource type="Texture2D" uid="uid://crgsdpwjp0iba" path="res://assets/my_assets/images/ui/tutorial.png" id="1_fpr40"]
+[ext_resource type="Script" uid="uid://dfs1s2jid18hs" path="res://scenes/ui/tutorior_message_box.gd" id="1_qmgc8"]
+[ext_resource type="Theme" uid="uid://bmbcl4wyogg7a" path="res://resources/ja/theme_small.tres" id="3_vei74"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fpr40"]
+size = Vector2(394, 219)
+
+[node name="Area2D" type="Area2D"]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_qmgc8")
+
+[node name="TutoriorMessageBox" type="Sprite2D" parent="."]
+scale = Vector2(0.35104, 0.35104)
+texture = ExtResource("1_fpr40")
+region_enabled = true
+region_rect = Rect2(1005, 200, 1166, 673)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -2.5)
+shape = SubResource("RectangleShape2D_fpr40")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 96.0
+offset_top = 69.0
+offset_right = 189.0
+offset_bottom = 117.0
+theme = ExtResource("3_vei74")
+text = ">>Click"

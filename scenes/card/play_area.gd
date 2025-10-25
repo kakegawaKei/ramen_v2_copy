@@ -9,6 +9,7 @@ var ramen:Ramen
 var customer_card:CustomerCard
 
 var stocked_effects:Array[ToppingEffect] = []
+var locked = false
 
 func _ready():
 	type = CardPlace.Type.SELECTED
@@ -126,7 +127,8 @@ func remove_draggable(card):
 	pass
 	
 func can_put_draggable(card, warning = true):
-	
+	if locked:
+		return false
 	if not check_play_limit():
 		if warning:
 			EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",1)
@@ -226,3 +228,6 @@ func img_focus():
 	
 func img_unfocus():
 	$focus.visible = false
+
+func lock(is_lock):
+	locked = is_lock

@@ -163,3 +163,9 @@ func is_fast_forward():
 func holding(x):
 	print_debug("fast_forward")
 	return dragging_card  == x
+
+func lock(key):
+	pass
+	
+func unlock():
+	pass

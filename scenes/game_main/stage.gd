@@ -9,7 +9,7 @@ class_name Stage
 var num_customer
 var current_customer_idx:
 	get():
-		return num_customer -  customer_data_queue.size() - 1
+		return num_customer -  customer_data_queue.size() 
 var fever_lv = 0
 var fever_lv_th = 3
 
@@ -94,6 +94,10 @@ func create_customer_data_queue():
 		if GameSetting.debug_mode and GameSetting.cheat_all_target_score_is_one:
 			cd.target_score = 1
 		
+		
+		if GameSetting.tutorial_active and stage_level == 1 and i == 0:
+			cd.is_tutorial = true
+			cd.colors = ["volume"]
 	# boss)
 	
 	var cd= CustomerData.new()
@@ -136,7 +140,7 @@ func get_customer_colors():
 		
 		
 func pop_customer_data() -> CustomerData:
-	current_customer_idx += 1
+	#current_customer_idx += 1
 		
 	var cd = customer_data_queue.pop_front()
 	return cd

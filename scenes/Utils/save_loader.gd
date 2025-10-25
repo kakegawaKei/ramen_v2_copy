@@ -9,6 +9,7 @@ class_name SaveLoader
 static var dir_path := "res://savedata/"
 # 保存フォルダ内の save_*.json を列挙して、最新だけ読み込む
 	
+
 static func load_latest_save():
 	var latest := _find_latest_save_file(dir_path)
 	if latest == "":
@@ -104,3 +105,10 @@ static func save():
 	f.store_string(json_text)
 	f.close()
 	print_debug("Saved:", path)
+
+static func exist_running_savedata()->bool:
+	if not load_latest_save():
+		return false
+	return true
+		
+	

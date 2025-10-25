@@ -3,6 +3,7 @@ extends DraggingArea
 var type = CardPlace.Type.TRASH
 var target_class = ToppingCard
 var cost_text_origin
+var locked = false
 func _ready():
 	#継承先クラスでは super()._ready() すること!!!
 	
@@ -56,12 +57,17 @@ func put_draggable(card, initial_position= global_position):
 	#card.queue_free()
 	
 	InteractionController.drawcard(InteractionController.DrawTiming.TRASH)
+	EventBus.card_trashed.emit()
 	$cost.text = cost_text_origin.replace("{x}",str(GameState.stage.get_draw_cost()))
 
 func can_put_draggable(card):
-	
+	if locked:
+		return false
 	if not GameState.stage.can_pay_trash_cost():
 		EventBus.send_system_message.emit("CANT_PAY_DRAW_COST", GameSetting.aBeat*4)
 		return false
 	return true
+	
+func lock(is_lock):
+	locked = is_lock
 	

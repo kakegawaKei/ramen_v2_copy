@@ -90,6 +90,7 @@ func overlay_show():
 	
 	$OverlayWindow.text = get_desc()
 	$OverlayWindow.visible=true
+	EventBus.show_overlay_effect_icon.emit()
 func overlay_hide():
 	$OverlayWindow.visible=false
 	

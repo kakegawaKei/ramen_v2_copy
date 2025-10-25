@@ -6,6 +6,7 @@ var reward_fever_lv = 1
 var is_boss = false
 var tip
 var img_idx
+var is_tutorial = false
 
 var protect_for_exit = false
 func init():

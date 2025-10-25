@@ -28,9 +28,12 @@ var world_width = 1920
 var img_idx_yura_glass_on = "yura_glass_on"
 var img_idx_yura = "yura"
 
-var first_customer_req_score = [1,5,9,16,27,42,55,70,85,100]
-var req_score_step_delta = [2,1,2,2,3,3,4,5,7,9]
+var first_customer_req_score = [3,5,9,16,27,42,55,70,85,100]
+var req_score_step_delta = [1,1,2,2,3,3,4,5,7,9]
 
+var tutorial_active = true
+
+var tutorior_card_set = ["t_tamago","t_atuage","t_tamago","t_sheet"]
 var colors = {
 	"newness":Color(60/256.0, 202/256.0, 216/256.0),
 	"taste":Color(179/256.0, 216/256.0, 60/256.0),
@@ -54,5 +57,5 @@ var cheat_initial_skill = {} #= {"s_resonance":1}#{"s_unhappy_recovery":1}#{"s_t
 var cheat_skip_first_stage = false
 var cheat_always_fever = false
 var debug_mode  = true
-var cheat_all_target_score_is_one = true
-var cheat_one_customer_per_stagge = true
+var cheat_all_target_score_is_one = false
+var cheat_one_customer_per_stagge = false

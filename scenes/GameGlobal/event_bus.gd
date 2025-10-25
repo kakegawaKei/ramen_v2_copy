@@ -114,3 +114,6 @@ signal serif_selected(selection_id, serif_idx)
 signal click_for_event()
 
 signal game_state_change(state)
+signal card_trashed()
+
+signal show_overlay_effect_icon()

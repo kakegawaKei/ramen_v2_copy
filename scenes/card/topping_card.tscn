@@ -138,10 +138,22 @@ position = Vector2(-51, 25)
 [node name="ef2" parent="." instance=ExtResource("8_5jai5")]
 position = Vector2(-51, 77)
 
-[node name="Selectable" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(31, 59)
+[node name="Selectable" type="Node2D" parent="."]
+
+[node name="Selectable" type="Sprite2D" parent="Selectable"]
+position = Vector2(-3, -7)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("13_xvrfv")
-region_enabled = true
 region_rect = Rect2(42, 45, 137, 144)
+
+[node name="Name2" type="Label" parent="Selectable"]
+offset_left = -73.0
+offset_top = 15.0
+offset_right = 195.0
+offset_bottom = 88.0
+scale = Vector2(0.55, 0.578)
+theme = ExtResource("10_33lve")
+theme_override_font_sizes/font_size = 24
+text = "xxxxxxx属性xxxxxxx
+xxxxxx不一致xxxxxx"
+horizontal_alignment = 1

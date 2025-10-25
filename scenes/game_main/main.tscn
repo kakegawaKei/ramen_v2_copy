@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=30 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_23prw"]
@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://cv57q1xnq2u5u" path="res://scenes/shop/deck_window.tscn" id="23_wiphw"]
 [ext_resource type="PackedScene" uid="uid://dgvj82han88mq" path="res://scenes/ui/click_stopper.tscn" id="24_qiafk"]
 [ext_resource type="PackedScene" uid="uid://cgsgxjt3pclnx" path="res://scenes/ui/nekosan.tscn" id="25_qiafk"]
+[ext_resource type="PackedScene" uid="uid://b2olw6731uvo6" path="res://scenes/ui/tutorior_manager.tscn" id="27_agcxu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
 size = Vector2(315, 241)
@@ -82,10 +83,12 @@ texture = ExtResource("7_e2joy")
 script = ExtResource("4_ap21y")
 
 [node name="CardTrashArea" parent="kitchen" instance=ExtResource("7_aqb56")]
+unique_name_in_owner = true
 z_index = 1
 position = Vector2(1753, 914)
 
 [node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
+unique_name_in_owner = true
 position = Vector2(1052, 612)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/PlayArea"]
@@ -146,9 +149,11 @@ z_index = 100
 position = Vector2(1295, 201)
 
 [node name="RamenFinishingButton" parent="." instance=ExtResource("21_utgax")]
+unique_name_in_owner = true
 position = Vector2(1134, 249)
 
-[node name="RamenFinishingButton2" parent="." instance=ExtResource("20_bcbbo")]
+[node name="RedoButton" parent="." instance=ExtResource("20_bcbbo")]
+unique_name_in_owner = true
 position = Vector2(913, 246)
 
 [node name="result_window" parent="." instance=ExtResource("21_41qt6")]
@@ -182,3 +187,7 @@ position = Vector2(-361, -182)
 
 [node name="nekosan" parent="." instance=ExtResource("25_qiafk")]
 visible = false
+
+[node name="TutoriorManager" parent="." instance=ExtResource("27_agcxu")]
+unique_name_in_owner = true
+z_index = 100

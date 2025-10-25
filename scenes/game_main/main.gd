@@ -21,12 +21,20 @@ func loop() -> void:
 		save_point = StageSavePoint.new()
 		save_point.make()
 		print_debug("make_save_point")
-		await refill_hands()
+		if GameSetting.tutorial_active and GameState.stage.stage_level == 1 and not %TutoriorManager.activated:
+			pass
+		else:
+			await refill_hands()
 
 		await pop_cusstomer_and_ramen()
+		if GameSetting.tutorial_active and GameState.stage.stage_level == 1 and GameState.current_customer.data.is_boss:		
+			%TutoriorManager.tutorior_boss()
+			
 		GameSetting.beat_mult = 1.0
 		InteractionController.set_state(InteractionController.State.PLAYING)
 		#調理終了を待つ
+		if GameSetting.tutorial_active and GameState.stage.stage_level == 1 and not %TutoriorManager.activated:
+			%TutoriorManager.start_tutorior()
 		var go_to_scoreing = await EventBus.finish_card_play
 		InteractionController.set_state(InteractionController.State.IDLE)
 		
@@ -124,7 +132,10 @@ func start_stage() -> void:
 	for i in range(4):
 		await get_tree().create_timer(GameSetting.aBeat).timeout
 	
-	await refill_hands()
+	if GameSetting.tutorial_active and GameState.stage.stage_level == 1:
+		pass
+	else:
+		await refill_hands()
 	for i in range(4):
 		await get_tree().create_timer(GameSetting.aBeat).timeout
 	
@@ -140,14 +151,17 @@ func pop_cusstomer_and_ramen():
 	
 	EventBus.customer_approaching.emit(cd)
 	var machine = $"/root/Main/boiler"
+	
 	machine.cook_ramen()
 	for i in range(6):
 		await get_tree().create_timer(GameSetting.aBeat).timeout
-	
+	print(GameState.run.stage_idx)
+	print(GameState.stage.current_customer_idx)
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	GameState.play_area().put_draggable(customer_card)
 	
 	machine.door_open(true)
 	
@@ -159,7 +173,6 @@ func pop_cusstomer_and_ramen():
 	GameState.play_area().set_ramen(ramen)
 	
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
-	GameState.play_area().put_draggable(customer_card)
 	EventBus.customer_incoming.emit(cd)
 	EventBus.ramen_incoming.emit()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
@@ -169,7 +182,7 @@ func pop_cusstomer_and_ramen():
 
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	await GameState.skill_manager().customer_incoming()
-	
+	return
 	
 	# fever bonus
 	#if GameState.stage.is_fever():

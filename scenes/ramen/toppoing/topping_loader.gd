@@ -20,7 +20,7 @@ func create_topping_data(topping_id:String):
 		
 	var product = ToppingData.new()
 
-	if "color" in 	topping_data[topping_id]:
+	if "color" in topping_data[topping_id]:
 		var c =  topping_data[topping_id]["color"]
 		if c not in GameSetting.topping_colors:
 			push_error("no such color ", c, " in ", topping_id)

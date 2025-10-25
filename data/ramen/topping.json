@@ -81,16 +81,16 @@
 	"prefix": "prefix_taste",
 	"short_name": "short_nm_t_atuage"
   },
-  "t_koumi": {
-	"topping_id": "t_koumi",
-	"parts_name": "nm_t_koumi",
+  "t_aona": {
+	"topping_id": "t_aona",
+	"parts_name": "nm_t_aona",
 	"color": "taste",
 	"rarity": 2,
 	"score": 2,
 	"effect_id": "ef_wild",
-	"img": "koumi.png",
+	"img": "aona.png",
 	"prefix": "prefix_taste",
-	"short_name": "short_nm_t_koumi"
+	"short_name": "short_nm_t_aona"
   },
   "t_big_mennma": {
 	"topping_id": "t_big_mennma",
