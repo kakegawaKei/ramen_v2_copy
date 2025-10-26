@@ -90,11 +90,30 @@ func apply_topping(topping:ToppingCard):
 	$AddedScore.text = str(topping.get_score())
 	var tween = create_tween()
 	tween.tween_property($AddedScore, "position",Vector2(0,-50),GameSetting.aBeat/4*3).as_relative()
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	#await get_tree().create_timer(GameSetting.aBeat/2).timeout
 	
+	$ColorIcon.colors= topping.colors
+	$ColorIcon.visible = true
+	tween = create_tween()
+	tween.tween_property($ColorIcon, "position",Vector2(0,-50),GameSetting.aBeat/4*3).as_relative()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
+	
+	var bullet = $ColorIcon.duplicate()
+	add_child(bullet)
+	EventBus.fly_to.emit(bullet,"ramen_color",GameSetting.aBeat/2)
+	$ColorIcon.visible = false
+	
+	await get_tree().create_timer(GameSetting.aBeat).timeout
+	bullet = $AddedScore.duplicate()
+	add_child(bullet)
+	EventBus.fly_to.emit(bullet,"ramen_color",GameSetting.aBeat/2)
 	$AddedScore.visible = false
+	
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
+	
 	$AddedScore.position -= Vector2(0,-50)
+	$ColorIcon.position -= Vector2(0,-50)
 	topping.onoff(false)
 	topping.z_index -= 1000
 	#draw_score()

@@ -46,15 +46,23 @@ var effect_icons:Dictionary[ToppingEffect, EffectIcon] = {}
 
 func draw_score(ramen:Ramen):
 	
-	var t = create_tween()
-	t.parallel().tween_property(self, "base_score",ramen.get_base_score(), GameSetting.aBeat)
-	t.parallel().tween_property(self, "mult",int(ramen.score_mult_showing), GameSetting.aBeat)
-	t.parallel().tween_property(self, "score",ramen.get_score(), GameSetting.aBeat)
 	$ColorIcon.colors = GameState.play_area().get_next_color()
 	
 	$ToppingLimit.text = tr("num_addable_topping") + ":"  + str( GameState.play_area().num_playable_topping())
 
-
+	
+	await get_tree().create_timer(GameSetting.aBeat/2).timeout
+	if not ramen:
+		return
+	var t = create_tween()
+	var bs_delta = ramen.get_base_score() - _bs
+	var dur = GameSetting.aBeat
+	if bs_delta < 5:
+		dur = 0
+	t.parallel().tween_property(self, "base_score",ramen.get_base_score(), dur)
+	t.parallel().tween_property(self, "mult",int(ramen.score_mult_showing), dur)
+	t.parallel().tween_property(self, "score",ramen.get_score(), dur)
+	
 func _on_ramen_effect_added(ramen):
 	for effect in GameState.play_area().stocked_effects:
 

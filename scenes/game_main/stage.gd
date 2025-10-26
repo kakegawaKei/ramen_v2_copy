@@ -161,6 +161,8 @@ func add_fever_lv(delta:int):
 		await start_fever()
 		
 func start_fever():
+	if customer_data_queue.size() == 0:
+		return
 	await GameState.get_tree().create_timer(GameSetting.aBeat*1).timeout
 	for cd in customer_data_queue:
 		cd.colors = GameSetting.topping_colors.duplicate()

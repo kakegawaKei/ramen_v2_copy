@@ -47,4 +47,4 @@ region_rect = Rect2(1652, 894, 452, 744)
 position = Vector2(681, 256)
 
 [node name="SerifBoxMini" parent="." instance=ExtResource("4_frmq3")]
-position = Vector2(101, 55)
+position = Vector2(101, 223)

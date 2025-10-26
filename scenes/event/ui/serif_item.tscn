@@ -3,5 +3,6 @@
 [ext_resource type="Theme" uid="uid://cvlvamwy8rqmh" path="res://resources/ja/theme_serif_box.tres" id="1_4lcw5"]
 
 [node name="SerifItem" type="Label"]
+custom_minimum_size = Vector2(0, 70)
 theme = ExtResource("1_4lcw5")
 autowrap_mode = 2

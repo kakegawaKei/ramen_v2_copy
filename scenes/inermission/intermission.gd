@@ -5,7 +5,7 @@ func _ready():
 	
 	EventBus.game_state_change.connect(_on_game_state_change)
 	EventBus.try_to_buy.connect(_on_try_to_buy)
-	windows = [$shop_windows/Status,$shop_windows/shop,$shop_windows/calender,$shop_windows/next_stage]
+	windows = [$shop_windows/cash,$shop_windows/shop,$shop_windows/Status,$shop_windows/calender,$shop_windows/next_stage]
 	for w in windows:
 		w.visible = false
 	#
@@ -32,15 +32,15 @@ func init():
 	init_calender()
 	GameState.skill_manager().init()
 	
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	for w in windows:
 		
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		var v = w.global_position
 		w.global_position = v + Vector2(0,100)
 		w.visible = true
 		var tween = create_tween()
 		tween.tween_property(w, "global_position",v, GameSetting.aBeat/4)
-		await tween.finished
+		await get_tree().create_timer(GameSetting.aBeat/8).timeout
 
 func init_calender():
 	var text = $shop_windows/calender/yura.text

@@ -28,12 +28,12 @@ var world_width = 1920
 var img_idx_yura_glass_on = "yura_glass_on"
 var img_idx_yura = "yura"
 
-var first_customer_req_score = [3,5,9,16,27,42,55,70,85,100]
+var first_customer_req_score = [4,5,9,16,27,42,55,70,85,100]
 var req_score_step_delta = [1,1,2,2,3,3,4,5,7,9]
 
 var tutorial_active = true
 
-var tutorior_card_set = ["t_tamago","t_atuage","t_tamago","t_sheet"]
+var tutorior_card_set = ["t_tamago","t_icecream","t_aona","t_atuage"]
 var colors = {
 	"newness":Color(60/256.0, 202/256.0, 216/256.0),
 	"taste":Color(179/256.0, 216/256.0, 60/256.0),

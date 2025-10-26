@@ -29,7 +29,7 @@ func _on_game_state_change(state):
 		GameState.State.INTERMISSION:
 			visible = true
 			var serif = Util.random_choice_array(["nekosan_shop_incoming1","nekosan_shop_incoming2","nekosan_shop_incoming3"])
-			await get_tree().create_timer(GameSetting.aBeat*6).timeout
+			await get_tree().create_timer(GameSetting.aBeat*4).timeout
 			say("[nekosan]",serif)
 		_:
 			visible = false
@@ -47,11 +47,13 @@ func say(speaker,serif):
 	var sb
 	if GameState.state == GameState.State.INTERMISSION:
 		sb = $SerifBoxMini
+		sb.visible = true
+		sb.add_comment(serif)
 	else:
 		sb = $SerifBox
-	sb.visible = true
-	sb.add_comment(speaker)
-	sb.add_comment(serif,true)
+		sb.visible = true
+		sb.add_comment(speaker)
+		sb.add_comment(serif,true)
 	await get_tree().create_timer(GameSetting.aBeat*8).timeout
 	sb.visible = false
 	return

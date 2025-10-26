@@ -6,7 +6,7 @@ func _ready():
 	EventBus.fly_to_position.connect(_on_fly_to_position)
 
 
-func _on_fly_to(sprite:Node2D, destination:String, duration:float):
+func _on_fly_to(sprite, destination:String, duration:float):
 	
 	var destination_node = find_child(destination)
 	if not destination_node:
@@ -19,7 +19,7 @@ func _on_fly_to(sprite:Node2D, destination:String, duration:float):
 	await tween.finished
 	sprite.queue_free()
 
-func _on_fly_to_position(sprite:Node2D, destination:Vector2, duration:float):
+func _on_fly_to_position(sprite, destination:Vector2, duration:float):
 	
 	
 	add_child(sprite)

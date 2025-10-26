@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bd73vdmojbcja"]
+[gd_scene load_steps=16 format=3 uid="uid://bd73vdmojbcja"]
 
 [ext_resource type="Script" uid="uid://d3yvwxhllm1jv" path="res://scenes/ramen/ramen.gd" id="1_8q6kl"]
 [ext_resource type="PackedScene" uid="uid://cqcxuodb0cq1o" path="res://scenes/ui/number_indicator.tscn" id="2_ag06d"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://u1jev4dy2ryq" path="res://assets/my_assets/images/kitchen/negi_machine_2.png" id="6_3514d"]
 [ext_resource type="Texture2D" uid="uid://4ilw75yoswlq" path="res://assets/my_assets/images/kitchen/hand.png" id="6_s2f7b"]
 [ext_resource type="Texture2D" uid="uid://c6lh2jst4ousy" path="res://assets/my_assets/images/kitchen/negi_machine_3.png" id="7_s2f7b"]
+[ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="8_63tj2"]
 [ext_resource type="Texture2D" uid="uid://coe5l3ppmad74" path="res://assets/my_assets/images/kitchen/yuge.png" id="10_tqghr"]
 [ext_resource type="Texture2D" uid="uid://2xpawak1b1qo" path="res://assets/my_assets/images/kitchen/donburi_front.png" id="11_2kd4u"]
 [ext_resource type="PackedScene" uid="uid://c6d5gvai2by6t" path="res://scenes/ramen/topping_hardpoint.tscn" id="11_os3xr"]
@@ -193,6 +194,12 @@ text = "洗練された
 ラーメン"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ColorIcon" parent="." instance=ExtResource("8_63tj2")]
+visible = false
+z_index = 300
+position = Vector2(-152, -212)
+scale = Vector2(0.5, 0.5)
 
 [node name="topping_hardpoint1" parent="." instance=ExtResource("11_os3xr")]
 position = Vector2(-75, -94)

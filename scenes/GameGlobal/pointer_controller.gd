@@ -25,7 +25,7 @@ var _set_pointer_priority= 0
 func _set_pointer(img:Texture,priority):
 	if priority < _set_pointer_priority:
 		return
-	Input.set_custom_mouse_cursor(img ,0,img.get_size()/2)
+	Input.set_custom_mouse_cursor(img ,0,img.get_size()/4)
 	
 func _on_interaction_state_change(state):
 	match state:
@@ -93,18 +93,17 @@ func _unhandled_input(e: InputEvent) -> void:
 
 func _update_hover(global_pos: Vector2) -> void:
 	var top := _pick_topmost_area(global_pos,false)
-	#print(top)
+	
 	if not top:
 		
 		for hoverd_item in hovered_items:
-			if not is_instance_valid(hoverd_item):
-				continue
-			if hoverd_item.has_method("overlay_hide"):
-				hoverd_item.overlay_hide()
+			if is_instance_valid(hoverd_item):
+				if hoverd_item.has_method("overlay_hide"):
+					hoverd_item.overlay_hide()
 		hovered_items = []
 		return
 	#print("_update_hover")
-	if top in hovered_items:
+	elif top in hovered_items:
 		return
 	#
 	var new_array = []
@@ -114,9 +113,11 @@ func _update_hover(global_pos: Vector2) -> void:
 		if not hoverd_item:
 			continue
 		if hoverd_item.is_ancestor_of(top):
+			#print(top)
 			#print("oya")
 			new_array.append(hoverd_item)
 		else:
+			#print(top)
 			#print("noya")
 			if hoverd_item.has_method("overlay_hide"):
 				hoverd_item.overlay_hide()
@@ -144,6 +145,7 @@ func _pick_topmost_area(global_pos: Vector2, for_click) -> Area2D:
 	# 前面順（CanvasLayer > z_index(合成) > 兄弟順）
 	if for_click:
 		hits = hits.filter(func(x):return x["collider"].has_method("on_clicked"))
+	hits = hits.filter(func(x):return x["collider"].is_visible_in_tree())
 		
 	if hits.is_empty(): return null
 	hits.sort_custom(Callable(self, "_cmp_frontmost"))

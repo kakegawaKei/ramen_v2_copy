@@ -273,8 +273,8 @@ func get_desc(one_lv_up = false):
 		desc_f = desc_f.replace("{lv*x+a}", str(get_lv_x_a(one_lv_up)))
 		desc_f = desc_f.replace("{count_donw_steps}", str(_calc_cds(one_lv_up)))
 	else:
-		var p = "[color=red]"
-		var s = "[/color]"
+		var p = "[color=dark_orange][b]"
+		var s = "[/b][/color]"
 		desc_f = desc_f.replace("{lv*x+a}", p+str(get_lv_x_a(one_lv_up))+s)
 		desc_f = desc_f.replace("{count_donw_steps}", p+str(_calc_cds(one_lv_up))+s)
 		nm_lv = tr(skill_name) + "  Lv "+p+str(lv+1) +s+ "/" + str(max_lv)

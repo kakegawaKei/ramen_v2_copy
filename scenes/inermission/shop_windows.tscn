@@ -1,9 +1,11 @@
-[gd_scene load_steps=15 format=3 uid="uid://byw703jmu1quy"]
+[gd_scene load_steps=17 format=3 uid="uid://byw703jmu1quy"]
 
 [ext_resource type="Texture2D" uid="uid://uvsq5pqcay8p" path="res://assets/my_assets/images/intermission/intermission_window.png" id="1_3ll6v"]
+[ext_resource type="Texture2D" uid="uid://dum170hoclc0p" path="res://assets/my_assets/images/icons/common_window.png" id="1_704dl"]
 [ext_resource type="Script" uid="uid://dte1nlhdxmnry" path="res://scenes/inermission/cashIndicator.gd" id="3_1ou3e"]
 [ext_resource type="Theme" uid="uid://bmbcl4wyogg7a" path="res://resources/ja/theme_small.tres" id="4_3ll6v"]
 [ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_qsrf6"]
+[ext_resource type="Script" uid="uid://c76j36hhesaji" path="res://scenes/inermission/shop_title.gd" id="5_1ou3e"]
 [ext_resource type="PackedScene" uid="uid://cwbj6hce2qnm5" path="res://scenes/skill/skill_erase_area.tscn" id="5_rtkrs"]
 [ext_resource type="Script" uid="uid://cq42wq2656hos" path="res://scenes/inermission/sl_count.gd" id="6_jbexq"]
 [ext_resource type="Script" uid="uid://c8i3v8qsqebgh" path="res://scenes/skill/skill_update_list.gd" id="7_43amh"]
@@ -20,6 +22,27 @@ size = Vector2(390.5, 166)
 size = Vector2(1305, 319)
 
 [node name="shop_windows" type="Node2D"]
+
+[node name="cash" type="Node2D" parent="."]
+position = Vector2(4, -6)
+
+[node name="Sprite2D" type="Sprite2D" parent="cash"]
+position = Vector2(23, 147)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_704dl")
+region_enabled = true
+region_rect = Rect2(40, 46, 740, 405)
+
+[node name="cash2" type="Label" parent="cash"]
+offset_left = -125.0
+offset_top = 68.0
+offset_right = 289.0
+offset_bottom = 180.0
+theme = ExtResource("4_qsrf6")
+theme_override_constants/line_spacing = 10
+text = "所持金
+JP${x}"
+script = ExtResource("3_1ou3e")
 
 [node name="shop" type="Node2D" parent="."]
 position = Vector2(222, 44)
@@ -40,85 +63,115 @@ texture = ExtResource("1_3ll6v")
 region_enabled = true
 region_rect = Rect2(1140, 64, 1786, 1341)
 
-[node name="line" type="Sprite2D" parent="shop"]
-position = Vector2(428, 86)
-scale = Vector2(0.986729, 0.5)
-texture = ExtResource("1_3ll6v")
-region_enabled = true
-region_rect = Rect2(81, 1921, 852, 117)
+[node name="shop_title" type="Label" parent="shop"]
+offset_left = 104.0
+offset_top = 10.0
+offset_right = 904.0
+offset_bottom = 127.0
+theme = ExtResource("4_qsrf6")
+text = "N3CO-3's ショップ"
+script = ExtResource("5_1ou3e")
+
+[node name="shop_title2" type="Label" parent="shop"]
+custom_minimum_size = Vector2(100, 0)
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 111.0
+offset_bottom = 72.0
+theme = ExtResource("4_qsrf6")
+text = "***"
+horizontal_alignment = 1
+script = ExtResource("5_1ou3e")
+
+[node name="shop_title3" type="Label" parent="shop"]
+custom_minimum_size = Vector2(100, 0)
+offset_left = 495.0
+offset_top = 10.0
+offset_right = 595.0
+offset_bottom = 72.0
+theme = ExtResource("4_qsrf6")
+text = "***"
+horizontal_alignment = 1
+script = ExtResource("5_1ou3e")
+
+[node name="title4" type="Label" parent="shop"]
+offset_left = 68.0
+offset_top = 69.0
+offset_right = 449.0
+offset_bottom = 186.0
+theme = ExtResource("4_3ll6v")
+text = "屋台を進化させよう"
 
 [node name="line2" type="Sprite2D" parent="shop"]
-position = Vector2(226, 422)
+position = Vector2(226, 114.75)
 scale = Vector2(0.546729, 0.5)
 texture = ExtResource("1_3ll6v")
 region_enabled = true
 region_rect = Rect2(75, 1749, 661, 127)
 
 [node name="line3" type="Sprite2D" parent="shop"]
-position = Vector2(604, 424)
+position = Vector2(604, 116.75)
 scale = Vector2(0.546729, 0.5)
 texture = ExtResource("1_3ll6v")
 region_enabled = true
 region_rect = Rect2(81, 1921, 852, 117)
 
-[node name="cash" type="Label" parent="shop"]
-offset_left = 38.0
-offset_top = 13.0
-offset_right = 452.0
-offset_bottom = 101.0
-theme = ExtResource("4_qsrf6")
-text = "所持金:JP${x}"
-script = ExtResource("3_1ou3e")
+[node name="line4" type="Sprite2D" parent="shop"]
+position = Vector2(226, 398)
+scale = Vector2(0.546729, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(75, 1749, 661, 127)
 
-[node name="title" type="Label" parent="shop"]
-offset_left = 38.0
-offset_top = 87.0
-offset_right = 419.0
-offset_bottom = 204.0
-text = "N3CO-3's ショップ"
+[node name="line5" type="Sprite2D" parent="shop"]
+position = Vector2(604, 400)
+scale = Vector2(0.546729, 0.5)
+texture = ExtResource("1_3ll6v")
+region_enabled = true
+region_rect = Rect2(81, 1921, 852, 117)
 
 [node name="title2" type="Label" parent="shop"]
 offset_left = 68.0
-offset_top = 138.0
+offset_top = 114.0
 offset_right = 449.0
-offset_bottom = 255.0
+offset_bottom = 231.0
 theme = ExtResource("4_3ll6v")
 text = "入荷チケットの購入"
 
 [node name="pack1" type="Node2D" parent="shop"]
 z_index = 20
-position = Vector2(98, 178)
+position = Vector2(98, 154)
 
 [node name="pack2" type="Node2D" parent="shop"]
 z_index = 20
-position = Vector2(322, 178)
+position = Vector2(322, 154)
 
 [node name="pack3" type="Node2D" parent="shop"]
 z_index = 20
-position = Vector2(546, 178)
+position = Vector2(546, 154)
 
 [node name="title3" type="Label" parent="shop"]
 offset_left = 66.0
-offset_top = 440.0
+offset_top = 416.0
 offset_right = 447.0
-offset_bottom = 557.0
+offset_bottom = 533.0
 theme = ExtResource("4_3ll6v")
 text = "サブルーチンの購入"
 
 [node name="skill1" type="Node2D" parent="shop"]
 z_index = 20
-position = Vector2(106, 502)
+position = Vector2(106, 478)
 
 [node name="skill2" type="Node2D" parent="shop"]
 z_index = 20
-position = Vector2(257, 502)
+position = Vector2(257, 478)
 
 [node name="skill3" type="Node2D" parent="shop"]
 z_index = 20
-position = Vector2(408, 502)
+position = Vector2(408, 478)
 
 [node name="SkillEraseArea" parent="shop" instance=ExtResource("5_rtkrs")]
-position = Vector2(700, 474)
+position = Vector2(700, 450)
 
 [node name="Status" type="Node2D" parent="."]
 position = Vector2(93, 795)

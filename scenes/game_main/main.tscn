@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=32 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_23prw"]
@@ -27,12 +27,21 @@
 [ext_resource type="PackedScene" uid="uid://dgvj82han88mq" path="res://scenes/ui/click_stopper.tscn" id="24_qiafk"]
 [ext_resource type="PackedScene" uid="uid://cgsgxjt3pclnx" path="res://scenes/ui/nekosan.tscn" id="25_qiafk"]
 [ext_resource type="PackedScene" uid="uid://b2olw6731uvo6" path="res://scenes/ui/tutorior_manager.tscn" id="27_agcxu"]
+[ext_resource type="Shader" uid="uid://bjl2omygqfx50" path="res://resources/shader/main.gdshader" id="28_7tx6i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbify"]
 size = Vector2(315, 241)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ic"]
 size = Vector2(1633, 311.625)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nbph8"]
+shader = ExtResource("28_7tx6i")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/inner_radius = 0.3
+shader_parameter/outer_radius = 0.9
+shader_parameter/min_saturation = 0.2
+shader_parameter/edge_softness = 1.0
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_n7h7b")
@@ -129,6 +138,9 @@ script = ExtResource("19_bcbbo")
 [node name="cash" type="Node2D" parent="FlyingManager"]
 position = Vector2(1263, 306)
 
+[node name="ramen_color" type="Node2D" parent="FlyingManager"]
+position = Vector2(537, 506)
+
 [node name="domburi" type="Node2D" parent="FlyingManager"]
 position = Vector2(1057, 593)
 
@@ -191,3 +203,13 @@ visible = false
 [node name="TutoriorManager" parent="." instance=ExtResource("27_agcxu")]
 unique_name_in_owner = true
 z_index = 100
+
+[node name="shaderEffect" type="ColorRect" parent="."]
+visible = false
+z_index = 3000
+material = SubResource("ShaderMaterial_nbph8")
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(48.3269, 27.2343)
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.24, 1)

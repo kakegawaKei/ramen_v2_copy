@@ -7,60 +7,96 @@ var tutorior_active:
 		return GameSetting.tutorial_active
 		
 
+func _ready() -> void:
+	if GameState.run:
+		visible = true
+		for c in get_children():
+			c.visible = false
+		
 func start_tutorior():
 	activated = true
 	#step1
 	lock("PLAY_CARD")
 	InteractionController.drawcard(InteractionController.DrawTiming.REFILL)
-	await get_tree().create_timer(GameSetting.aBeat).timeout
-	$play.visible = true
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	show_item($play,true)
 	await EventBus.card_plaied
-	$play.visible = false
+	show_item($play,false)
 	
 	#step2
 	lock("TRASH")
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	InteractionController.drawcard(InteractionController.DrawTiming.REFILL)
-	await get_tree().create_timer(GameSetting.aBeat).timeout
-	$trash.visible = true
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	show_item($trash,true)
 	await EventBus.card_trashed
 	unlock()
-	$trash.visible = false
+	show_item($trash,false)
 	
 	#step3
-	lock("PLAY_CARD")
+	lock("EFFECT")
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	$play.visible = true
-	await EventBus.card_plaied
-	$play.visible = false
+	show_item($effect,true)
+	await EventBus.show_overlay_effect_icon
+	await get_tree().create_timer(GameSetting.aBeat*10).timeout
+	show_item($effect,false)
 	
 	#step4
-	lock("EFFECT")
-	InteractionController.drawcard(InteractionController.DrawTiming.REFILL)
+	lock("PLAY_CARD")
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	$effect.visible = true
-	await EventBus.show_overlay_effect_icon
-	await get_tree().create_timer(GameSetting.aBeat*4).timeout
-	$effect.visible = false
+	show_item($play,true)
+	await EventBus.card_plaied
+	show_item($play,false)
+	
 	
 	#step5
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	InteractionController.drawcard(InteractionController.DrawTiming.REFILL)
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	lock("PLAY_CARD")
-	$play.visible = true
+	show_item($play3,true)
 	await EventBus.card_plaied
-	$play.visible = false
+	show_item($play3,false)
 	
 	#step5
 	lock("SERVE")
-	$serve.visible = true
+	show_item($serve,true)
 	await EventBus.finish_card_play
-	$serve.visible = false
+	show_item($serve,false)
 	unlock()
 	
 func tutorior_boss():
 	#step5
-	$boss.visible = true
+	show_item($boss,true)
 	await EventBus.finish_card_play
-	$boss.visible = false
+	show_item($boss,false)
 	
+func show_item(target:Node2D,is_visible):
+	
+	target.visible = is_visible
+	
+	if not is_visible:
+		return
+		
+	for item in target.get_children():
+		item.visible = false
+			
+	for item in target.get_children():
+		item.visible = true
+		
+		var star = item.find_child("star")
+		
+		if star:
+			for i in range(3):
+				star.modulate.a = 0.5
+				await get_tree().create_timer(GameSetting.aBeat/2).timeout
+				star.modulate.a = 1
+				await get_tree().create_timer(GameSetting.aBeat/2).timeout
+			
+			star.modulate.a = 1
+		await get_tree().create_timer(GameSetting.aBeat*2).timeout
+	
+		
 
 func lock(key):
 	match key:

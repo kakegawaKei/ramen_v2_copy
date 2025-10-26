@@ -7,20 +7,22 @@
 [node name="EventTutorial" type="Node2D"]
 script = ExtResource("1_aiqyh")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="SerifBox" parent="." instance=ExtResource("3_pi6am")]
+position = Vector2(658, 266)
+
+[node name="nekosan" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="nekosan"]
 position = Vector2(293, 635)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_pi6am")
 region_enabled = true
 region_rect = Rect2(0, 171, 1230, 1821)
 
-[node name="Sprite2D2" type="Sprite2D" parent="."]
+[node name="Sprite2D2" type="Sprite2D" parent="nekosan"]
 position = Vector2(561, 1168)
 rotation = 0.261502
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_pi6am")
 region_enabled = true
 region_rect = Rect2(1652, 894, 452, 744)
-
-[node name="SerifBox" parent="." instance=ExtResource("3_pi6am")]
-position = Vector2(658, 266)

@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://f0isstuu1sc6"]
+[gd_scene load_steps=7 format=3 uid="uid://f0isstuu1sc6"]
 
 [ext_resource type="Script" uid="uid://dv5vaalx7m7d" path="res://scenes/card/effect_icon.gd" id="1_7ncu3"]
 [ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="1_i7s0s"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="2_tcaig"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="3_nc2ad"]
 [ext_resource type="PackedScene" uid="uid://bha6awvk1ooca" path="res://scenes/ui/overlay_window.tscn" id="4_krvln"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tcaig"]
@@ -37,12 +38,24 @@ texture = ExtResource("1_i7s0s")
 region_enabled = true
 region_rect = Rect2(512, 512, 128, 128)
 
-[node name="wild" type="Sprite2D" parent="."]
+[node name="wild" type="Node2D" parent="."]
 visible = false
+
+[node name="wild" type="Sprite2D" parent="wild"]
+position = Vector2(0, -9)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("1_i7s0s")
 region_enabled = true
-region_rect = Rect2(640, 512, 128, 128)
+region_rect = Rect2(640, 512, 128, 98)
+
+[node name="Label" type="Label" parent="wild"]
+offset_left = -14.0
+offset_top = 5.0
+offset_right = 26.0
+offset_bottom = 53.0
+theme = ExtResource("3_nc2ad")
+theme_override_colors/font_color = Color(1, 0.709667, 0.33, 1)
+text = "ALL"
 
 [node name="add1" type="Sprite2D" parent="."]
 visible = false
@@ -95,6 +108,7 @@ region_enabled = true
 region_rect = Rect2(640, 640, 128, 128)
 
 [node name="overlay" type="Label" parent="."]
+z_index = 1000
 offset_right = 40.0
 offset_bottom = 48.0
 
@@ -103,4 +117,5 @@ position = Vector2(41, -160)
 
 [node name="OverlayWindow" parent="." instance=ExtResource("4_krvln")]
 visible = false
+z_index = 300
 position = Vector2(-390, -160)

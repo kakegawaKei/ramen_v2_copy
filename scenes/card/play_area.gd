@@ -53,6 +53,8 @@ func can_add_topping():
 var card_playing_queue = []
 var put_draggable_is_running = false
 func put_draggable(new_card, initial_position= global_position):
+	if new_card is ToppingCard and not GameState.current_ramen:
+		return false
 	new_card.lock_for_drag = true
 	var aleardy_put_draggable_is_running = put_draggable_is_running
 	put_draggable_is_running  = true
@@ -70,6 +72,7 @@ func put_draggable(new_card, initial_position= global_position):
 	
 func _put_draggable(new_card):
 	if new_card is ToppingCard:
+			
 		add_child(new_card)
 		new_card.global_position = $/root/Main/toppingCardConsumePosition.global_position
 		new_card.z_index += 100

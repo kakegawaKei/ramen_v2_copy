@@ -17,13 +17,11 @@ func end():
 	
 func say(speaker,serif):
 	$SerifBox.add_serif(speaker)
-	$SerifBox.add_serif("",true)
 	$SerifBox.add_serif(serif,true)
 	await EventBus.click_for_event
 
 func select(selectins):
 	$SerifBox.add_serif("[you]")
-	$SerifBox.add_serif("",true)
 	for selection in selectins:
 		$SerifBox.add_selection("dummy",selection)
 		
