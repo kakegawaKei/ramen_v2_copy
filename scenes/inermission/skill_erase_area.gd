@@ -13,7 +13,10 @@ func _ready():
 	$fee.visible = false
 
 func put_draggable(item:SellingItem, initial_position= global_position):
+	
 	item.leave_current_loccation()
+	GameState.run.remove_skill(item.skill_id)
+	GameState.run.add_cash(-item.get_skill_remove_fee())
 	
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	var x = 30
@@ -23,9 +26,6 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 		await get_tree().create_timer(GameSetting.aBeat/8).timeout
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		
-	GameState.run.remove_skill(item.skill_id)
-	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	GameState.run.add_cash(-item.get_skill_remove_fee())
 	
 	pass
 	

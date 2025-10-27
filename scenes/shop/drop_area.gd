@@ -22,6 +22,7 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	get_parent().lock()
 	$/root/Intermission.remove_holding_pack_view(get_parent().pack_view_source)
 	
+	InteractionController.set_state(InteractionController.State.BUYING_EFFECT)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	var x = 30
 	for i in range(8):
@@ -40,7 +41,7 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	get_parent().close()
 	lock = false
 	#get_parent().pack.queue_free()
-	pass
+	InteractionController.set_state(InteractionController.State.INTERMISSION)
 	
 func remove_draggable(item:SellingItem):
 	

@@ -126,6 +126,7 @@ func pick_pack_for_shop(n):
 		
 	var ans = []
 	for i in n:
+		#print(GameState.rng.seed, " ",GameState.rng.state)
 		var choosen = Util.random_choice(list,GameState.rng)
 		ans.append(choosen.pack_id)
 		list.erase(choosen)

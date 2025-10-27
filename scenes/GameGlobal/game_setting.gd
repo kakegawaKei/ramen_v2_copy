@@ -55,12 +55,13 @@ var colors = {
 #var cheat_always_fever = true
 
 
-var cheat_all_cards_are_wild = true
-var cheat_fixed_initial_hand_card = ["t_icecream","t_icecream","t_icecream","t_icecream","t_icecream","t_icecream","t_icecream"]
+var cheat_all_cards_are_wild = false
+var cheat_fixed_initial_hand_card = []#["t_icecream","t_icecream","t_icecream","t_icecream","t_icecream","t_icecream","t_icecream"]
 var cheat_play_card_limit_is_max = false
 var cheat_initial_skill = {} #= {"s_resonance":1}#{"s_unhappy_recovery":1}#{"s_trash_and_bonus":4}#["s_noreturn_2","s_good_stuff"]
 var cheat_skip_first_stage = false
 var cheat_always_fever = false
-var debug_mode  = true
+var debug_mode  = false
 var cheat_all_target_score_is_one = false
 var cheat_one_customer_per_stagge = false
+var cheat_all_event_off = false

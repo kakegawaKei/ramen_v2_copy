@@ -17,11 +17,15 @@ func launch_event(event_name, script_name = null):
 	
 	
 func trigger_stage_setup_ended(stage_lv):
+	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
+		return
 	match stage_lv:
 		1:
 			await launch_event("event_tutorial")
 	
 func trigger_before_exit_custmer(stage_level,customer_result:CustomerResult, img_idx):
+	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
+		return
 	if stage_level == 1:
 		if img_idx == GameSetting.img_idx_yura_glass_on and customer_result.is_cleard:
 			await GameState.current_customer.img.surprice()
@@ -29,11 +33,15 @@ func trigger_before_exit_custmer(stage_level,customer_result:CustomerResult, img
 			await launch_event("event_yura","event_yura_01")
 			
 func trigger_after_exit_custmer(stage_level,customer_result:CustomerResult):
+	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
+		return
 	if stage_level == 1:
 		if GameSetting.tutorial_active and GameState.stage.num_served_customer() == 2:
 			await launch_event("event_tutorial","event_tutorial_heart")
 
 func trigger_end_stage():
+	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
+		return
 	if GameState.run.is_game_over:
 		if GameState.run.stage_idx in GameState.run.yura_days:
 			await launch_event("event_yura","event_go1_yura")

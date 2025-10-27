@@ -50,7 +50,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		print_debug("clicked")
 		
-		if  InteractionController.state in [ InteractionController.State.PLAYING, InteractionController.State.INTERMISSION, InteractionController.State.CARD_PLAIED]:
+		if  InteractionController.state in [ InteractionController.State.PLAYING, InteractionController.State.INTERMISSION
+		, InteractionController.State.CARD_PLAIED, InteractionController.State.BUYING_EFFECT]:
 			var top := _pick_topmost_area(e.position, true)
 			print_debug(top)
 			if top:

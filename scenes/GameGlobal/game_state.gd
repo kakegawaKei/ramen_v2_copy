@@ -100,8 +100,8 @@ func set_state(s:State):
 func create_save_data():
 	var data = {"data":{},"metadata":{}}
 	data["data"]["run"] = run.make_save_data()
-	data["data"]["rng_seed"] = rng.seed
-	data["data"]["rng_state"] = rng.state
+	data["data"]["rng_seed"] = str(rng.seed)
+	data["data"]["rng_state"] = str(rng.state)
 	return data
 	
 func load_latest_save() -> bool:
@@ -112,9 +112,10 @@ func load_latest_save() -> bool:
 	set_run(Run.new())
 	run.load_save_data(data["data"]["run"])
 	
-	init_rnd(data["data"]["rng_seed"])
-	rng.state = data["data"]["rng_state"] 
-	
+	init_rnd(int(data["data"]["rng_seed"]))
+	rng.state = int(data["data"]["rng_state"]) 
+	print(data["data"]["rng_state"])
+	print(rng.state)
 	return true
 	
 func halt_run():

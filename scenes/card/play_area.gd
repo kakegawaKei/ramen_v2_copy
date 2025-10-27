@@ -65,7 +65,7 @@ func put_draggable(new_card, initial_position= global_position):
 	if aleardy_put_draggable_is_running:
 		new_card.global_position = $card_queue_pos.global_position + Vector2(30,30) * card_playing_queue.size()
 					
-		InteractionController.fast_forward(4)
+		InteractionController.fast_forward(2)
 		return
 	
 	while card_playing_queue.size() > 0:
@@ -147,6 +147,8 @@ func remove_draggable(card):
 	pass
 	
 func can_put_draggable(card, warning = true):
+	if not GameState.current_ramen:
+		return false
 	if locked:
 		return false
 	return card is ToppingCard

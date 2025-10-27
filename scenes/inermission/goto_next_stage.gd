@@ -4,6 +4,8 @@ extends GadgetButton
 func clicked_action():
 	#override
 	if visible:
+		if InteractionController.state != InteractionController.State.INTERMISSION:
+			return
 		GameState.set_state(GameState.State.ON_STAGE)
 
 func _on_ramen_incoming():
