@@ -111,7 +111,7 @@ func update_skill(skill_id):
 	EventBus.skill_updated.emit(skill_id)
 	
 func get_skill_update_fee(skill_id) -> int:
-	return skill_id_list[skill_id] * 70 + 70
+	return skill_id_list[skill_id] * 50 + 50
 	
 func get_max_skill_num():
 	return 6

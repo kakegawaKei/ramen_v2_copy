@@ -56,6 +56,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			if top:
 				if top.has_method("on_clicked"):
 					top.call("on_clicked", e)
+						
 		
 		elif e.pressed and InteractionController.state == InteractionController.State.IDLE:
 			InteractionController.fast_forward()

@@ -44,6 +44,7 @@ func _ready():
 	lock_for_drag = false
 	
 	$window1.visible = false
+	$window2.visible = false
 	#$window2.visible = false
 	#$window3.visible = false
 	$Name.visible = false
@@ -84,7 +85,7 @@ func set_data(_data: ToppingData):
 	$ColorIcon.colors = data.colors
 	$RarityIcon.rarity = data.rarity
 
-	for i in [1]:	
+	for i in [1,2]:	
 		var window = find_child("window"+str(i))		
 		for n in window.find_children("*"):
 			n.visible = false
@@ -179,7 +180,9 @@ func add_score_bonus(bonus):
 
 
 func back_to_origin():
+	
 	move_to(origin, GameSetting.aBeat/4,origin_rotation)
+	lock_for_drag = false
 
 func leave_current_loccation():
 	get_parent().remove_card(self)		
@@ -230,11 +233,13 @@ func setup_ar():
 func off_ar():
 	#$window3.visible = false
 	$Name.visible = false
+	$Name2.visible = false
 	$RarityIcon.visible = false
 	$window1.visible = false
 	$ColorIcon.visible = false
 	
-	#$window2.visible = false
+	$Selectable.visible = false
+	$window2.visible = false
 	$Score.visible = false
 	for i in data.topping_effects.size():
 		find_child("ef"+str(i+1)).visible = false
@@ -264,10 +269,13 @@ func my_copy():
 var ovl_orig
 func overlay_show():
 	if not lock_for_drag:
-		if global_position:
-			ovl_orig = global_position
-			global_position.y = ovl_orig.y - 30
+		#if global_position:
+			#ovl_orig = global_position
+			#global_position.y = ovl_orig.y - 30
+		$window2.visible = true
+	pass
 func overlay_hide():
-	if not lock_for_drag:
-		if global_position and ovl_orig:
-			global_position.y = ovl_orig.y
+	#if not lock_for_drag:
+		#if global_position and ovl_orig:
+			#global_position.y = ovl_orig.y
+	$window2.visible = false

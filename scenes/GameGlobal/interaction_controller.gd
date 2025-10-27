@@ -84,7 +84,7 @@ func put_draggable_on(draggable:Node2D, destination):
 			draggable.back_to_origin()
 			return 
 				
-	await draggable.leave_current_loccation()
+	#await draggable.leave_current_loccation()
 	await destination.put_draggable(draggable,gp)
 		
 	#
@@ -115,7 +115,8 @@ func _on_cooking_start_button_clicked(button):
 	
 
 func set_state(s):
-	GameSetting.beat_mult = 1
+	if s != State.CARD_PLAIED:
+		GameSetting.beat_mult = 1
 	state = s
 	EventBus.interaction_state_change.emit(s)
 
@@ -154,14 +155,15 @@ func grabbing():
 	if dragging_card: return true
 	return false
 	
-func fast_forward():
-	GameSetting.beat_mult = 16
-#
+func fast_forward(mult  =16):
+	GameSetting.beat_mult = mult
+func super_fast_forward():
+	GameSetting.beat_mult = -1
+	
 func is_fast_forward():
 	return GameSetting.beat_mult > 1
 
 func holding(x):
-	print_debug("fast_forward")
 	return dragging_card  == x
 
 func lock(key):

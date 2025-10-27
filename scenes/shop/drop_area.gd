@@ -16,6 +16,8 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	if lock:
 		return
 	
+	item.leave_current_loccation()
+	
 	lock = true
 	get_parent().lock()
 	$/root/Intermission.remove_holding_pack_view(get_parent().pack_view_source)

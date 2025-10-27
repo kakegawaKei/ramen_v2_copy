@@ -56,23 +56,39 @@ func put_draggable(new_card, initial_position= global_position):
 	if new_card is ToppingCard and not GameState.current_ramen:
 		return false
 	new_card.lock_for_drag = true
+	new_card.lock_for_move = true
 	var aleardy_put_draggable_is_running = put_draggable_is_running
 	put_draggable_is_running  = true
 	InteractionController.set_state(InteractionController.State.CARD_PLAIED)
 	#calc_effect()
 	card_playing_queue.append(new_card)
 	if aleardy_put_draggable_is_running:
+		new_card.global_position = $card_queue_pos.global_position + Vector2(30,30) * card_playing_queue.size()
+					
+		InteractionController.fast_forward(4)
 		return
 	
 	while card_playing_queue.size() > 0:
-		await _put_draggable(card_playing_queue.pop_front())
+		var card = card_playing_queue.pop_front()
+		var sucseed_to_play = await _put_draggable(card)
+		if not sucseed_to_play:
+			for c in card_playing_queue + [card]:
+				c.lock_for_move = false
+				c.lock_for_drag = false
+			GameState.hands()._align_cards(false)
+			card_playing_queue = []
+			
 		
 	InteractionController.set_state(InteractionController.State.PLAYING)
 	put_draggable_is_running = false
 	
 func _put_draggable(new_card):
 	if new_card is ToppingCard:
-			
+		new_card = new_card as ToppingCard
+		if not can_play(new_card):
+			return false
+		
+		new_card.leave_current_loccation()
 		add_child(new_card)
 		new_card.global_position = $/root/Main/toppingCardConsumePosition.global_position
 		new_card.z_index += 100
@@ -81,9 +97,9 @@ func _put_draggable(new_card):
 		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 		#new_card.onoff(false)
 		#new_card.visible = false
-		
 	
 	elif new_card is CustomerCard:
+		#new_card.leave_current_loccation()
 		add_child(new_card)
 		customer_card = new_card
 		customer_card.global_position = $customer_card_position.global_position
@@ -93,6 +109,7 @@ func _put_draggable(new_card):
 	EventBus.card_plaied.emit(new_card)
 	card_playing_queue.erase(new_card)
 	
+	return true
 	
 	
 func play_card(card:ToppingCard):	
@@ -132,6 +149,9 @@ func remove_draggable(card):
 func can_put_draggable(card, warning = true):
 	if locked:
 		return false
+	return card is ToppingCard
+	
+func can_play(card, warning = true):
 	if not check_play_limit():
 		if warning:
 			EventBus.send_system_message.emit("HIT_PLAY_CARD_LIMIT",1)
@@ -158,8 +178,9 @@ func check_play_limit():
 	return 1 + get_toppings().size() <= ramen.topping_limit
 
 func cleanup():	
-	customer_card.queue_free()
-	customer_card = null
+	if customer_card:
+		customer_card.queue_free()
+		customer_card = null
 	
 	for e in stocked_effects:
 		e.duration = -100

@@ -1,4 +1,5 @@
-{  "s_good_stuff": {
+{
+  "s_good_stuff": {
 	"skill_id": "s_good_stuff",
 	"skill_name": "nm_s_good_stuff",
 	"activate_timing": "after_draw",
@@ -88,8 +89,8 @@
 	"max_lv": 3,
 	"desc": "desc_s_trash_and_bonus",
 	"effect_id": "unique_give_score_from_trashed_card",
-	"x": 25,
-	"a": 25,
+	"x": 30,
+	"a": 0,
 	"skill_remove_fee": 0,
 	"skill_icon_sheet": "skill1",
 	"skill_icon_index_x": 1,
@@ -135,7 +136,7 @@
 	"max_lv": 3,
 	"desc": "desc_s_trash_boost",
 	"effect_id": "give_score_mult_to_ramen",
-	"x": 8,
+	"x": 7,
 	"a": 0,
 	"skill_remove_fee": 0,
 	"skill_icon_sheet": "skill1",

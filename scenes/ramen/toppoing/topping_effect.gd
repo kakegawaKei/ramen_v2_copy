@@ -33,8 +33,8 @@ static func create(effect_id:String, effect_scale:int, duration:int) -> ToppingE
 func apply_effect_to_ramen(ramen:Ramen):
 	match effect_id:
 		"ef_additional_play":
-			await anime_activate()
 			ramen.add_topping_limit(scale)
+			await anime_activate()
 		_:
 			return
 	

@@ -13,7 +13,8 @@ func _ready():
 	$fee.visible = false
 
 func put_draggable(item:SellingItem, initial_position= global_position):
-		
+	item.leave_current_loccation()
+	
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	var x = 30
 	for i in range(8):

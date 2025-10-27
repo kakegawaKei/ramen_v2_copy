@@ -50,10 +50,12 @@ func img_unfocus():
 
 
 func put_draggable(card, initial_position= global_position):
-	pass
+	card.leave_current_loccation()
+	
 	GameState.stage.pay_draw_cost()
 
 	await GameState.skill_manager().after_trash(card)
+	
 	#card.queue_free()
 	
 	InteractionController.drawcard(InteractionController.DrawTiming.TRASH)

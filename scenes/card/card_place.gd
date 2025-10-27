@@ -60,6 +60,9 @@ func _align_cards(align_instant):
 
 	for idx in cards.size():
 		var card = cards[idx]
+		if InteractionController.holding(card):
+			continue
+			
 		var idx_x:int =idx % get_n_columns()
 		var idx_y:int = floori(idx / get_n_columns())
 		

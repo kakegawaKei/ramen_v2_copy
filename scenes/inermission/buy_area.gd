@@ -12,6 +12,8 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	
 	if is_instance_of( item,PackView):
 		item.back_to_origin()
+	item.leave_current_loccation()
+	
 	EventBus.try_to_buy.emit(item)
 	
 func remove_draggable(item:SellingItem):

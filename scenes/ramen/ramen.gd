@@ -206,8 +206,9 @@ func get_ramen_name():
 			prefixes[p][0] += 1
 			prefixes[p][1] += topping.get_score()
 	var prefix = _choose_naming_element(prefixes)
-	if prefixes[prefix][0] == 1:
-		prefix = ""
+	if prefix in prefixes:
+		if prefixes[prefix][0] == 1:
+			prefix = ""
 	prefix = tr(prefix)
 	
 	var topping_name = ""
