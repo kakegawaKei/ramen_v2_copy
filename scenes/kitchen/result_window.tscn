@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cxuvphy4el5h5" path="res://scenes/kitchen/result_window.gd" id="1_tx6ed"]
 [ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="2_tx6ed"]
-[ext_resource type="Theme" uid="uid://b2jlk4m2bdv8q" path="res://resources/ja/theme_h1.tres" id="3_d3pf3"]
-[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_tx6ed"]
+[ext_resource type="Theme" uid="uid://b2jlk4m2bdv8q" path="res://resources/translations/ja/theme_h1.tres" id="3_d3pf3"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/translations/ja/theme_h2.tres" id="4_tx6ed"]
 [ext_resource type="PackedScene" uid="uid://ccaunljru0d87" path="res://scenes/ui/customer_forcast_indiator.tscn" id="5_tx6ed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tx6ed"]
@@ -95,7 +95,7 @@ layout_mode = 2
 [node name="title" type="Label" parent="income/vb/trash"]
 layout_mode = 2
 theme = ExtResource("4_tx6ed")
-text = "返品:"
+text = "具材交換:"
 
 [node name="val" type="Label" parent="income/vb/trash"]
 layout_mode = 2

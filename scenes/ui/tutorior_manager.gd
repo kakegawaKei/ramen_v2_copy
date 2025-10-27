@@ -71,6 +71,19 @@ func tutorior_boss():
 	await EventBus.finish_card_play
 	show_item($boss,false)
 	
+func tutorior_fever():
+	show_item($fever,true)
+	#await EventBus.customer_incoming
+	#$"fever/1/arrow".visible = false
+	#$"fever/1/star".visible = false
+	#$"fever/2".visible = false
+	InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
+	await EventBus.click_somewhere
+	InteractionController.set_state(InteractionController.State.EVENT)
+	show_item($fever,false)
+	GameState.deck.add_cards_at_front(GameSetting.tutorior_card_set_3)
+	return
+	
 func show_item(target:Node2D,is_visible):
 	
 	target.visible = is_visible
@@ -78,22 +91,31 @@ func show_item(target:Node2D,is_visible):
 	if not is_visible:
 		return
 		
-	for item in target.get_children():
-		item.visible = false
+	for group in target.get_children():
+		group.visible = false
 			
-	for item in target.get_children():
-		item.visible = true
+	for group in target.get_children():
+		group.visible = true
+		#for item in group.get_children():
+			#item.visible = false
 		
-		var star = item.find_child("star")
+		var star = group.find_child("star")
 		
 		if star:
 			for i in range(3):
-				star.modulate.a = 0.5
+				#star.visible = true
+				star.modulate.a = 0.2
 				await get_tree().create_timer(GameSetting.aBeat/2).timeout
 				star.modulate.a = 1
 				await get_tree().create_timer(GameSetting.aBeat/2).timeout
-			
+				
+				#if i == 0:
+					#for item in group.get_children():
+						#item.visible = true
+						
 			star.modulate.a = 1
+		#for item in group.get_children():
+					#item.visible = true
 		await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	
 		

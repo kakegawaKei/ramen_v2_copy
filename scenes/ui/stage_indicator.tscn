@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="1_3n5fu"]
 [ext_resource type="Script" uid="uid://bb0nbe136g1cg" path="res://scenes/ui/stage_indicator.gd" id="1_ps4ed"]
-[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_7aije"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="4_mh326"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/translations/ja/theme_h2.tres" id="4_7aije"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/translations/ja/theme_indicator_hitns.tres" id="4_mh326"]
 
 [node name="stage_indicator" type="Node2D"]
 script = ExtResource("1_ps4ed")

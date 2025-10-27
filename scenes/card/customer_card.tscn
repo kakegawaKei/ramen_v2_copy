@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="2_3o4jt"]
 [ext_resource type="Script" uid="uid://b1u5to0fp1spr" path="res://scenes/card/customer_card.gd" id="2_gao31"]
-[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="3_3o4jt"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/translations/ja/theme_h2.tres" id="3_3o4jt"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="4_3o4jt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06ud1"]

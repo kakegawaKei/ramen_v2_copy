@@ -1,8 +1,15 @@
 [gd_scene load_steps=2 format=3 uid="uid://debjno03owdo0"]
 
-[ext_resource type="Theme" uid="uid://cvlvamwy8rqmh" path="res://resources/ja/theme_serif_box.tres" id="1_4lcw5"]
+[ext_resource type="Theme" uid="uid://cvlvamwy8rqmh" path="res://resources/translations/ja/theme_serif_box.tres" id="1_4lcw5"]
 
-[node name="SerifItem" type="Label"]
+[node name="SerifItem" type="RichTextLabel"]
 custom_minimum_size = Vector2(0, 70)
+offset_right = 1.0
+offset_bottom = 70.0
+size_flags_vertical = 0
+mouse_filter = 2
 theme = ExtResource("1_4lcw5")
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 autowrap_mode = 2

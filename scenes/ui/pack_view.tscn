@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://6vj1jufk88qr" path="res://scenes/ui/pack_view.gd" id="1_5p8y6"]
 [ext_resource type="Texture2D" uid="uid://uvsq5pqcay8p" path="res://assets/my_assets/images/intermission/intermission_window.png" id="2_kldnf"]
 [ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/card/CardPlace.tscn" id="2_uh8y7"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="3_g3p68"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/translations/ja/theme_indicator_hitns.tres" id="3_g3p68"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="5_ilnnu"]
 [ext_resource type="PackedScene" uid="uid://d3oya0cqsls34" path="res://scenes/card/rarity_icon.tscn" id="6_akkvk"]
 

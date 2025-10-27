@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://f0isstuu1sc6" path="res://scenes/card/effect_icon.tscn" id="8_5jai5"]
 [ext_resource type="Texture2D" uid="uid://bc8eppwq31sdg" path="res://assets/my_assets/images/card/card_window_3.png" id="8_33lve"]
 [ext_resource type="Texture2D" uid="uid://bg3ok45c5yq1d" path="res://assets/my_assets/images/card/card_window_4.png" id="9_vaas0"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="10_33lve"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/translations/ja/theme_indicator_hitns.tres" id="10_33lve"]
 [ext_resource type="Texture2D" uid="uid://b2idegprcrtx4" path="res://assets/my_assets/images/card/card_window_acc.png" id="13_xvrfv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bdnv"]

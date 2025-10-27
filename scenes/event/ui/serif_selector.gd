@@ -9,7 +9,7 @@ func _ready():
 func set_selection(selection_id,serif_id):
 	self.selection_id = selection_id
 	self.serif_id = serif_id
-	text = "> " + tr(serif_id)
+	text = "> " + GameTerm.replace_terms(tr(serif_id))
 	
 func _button_pressed():
 	print_debug(selection_id,serif_id)

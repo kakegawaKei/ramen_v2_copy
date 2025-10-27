@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dum170hoclc0p" path="res://assets/my_assets/images/icons/common_window.png" id="1_b1kjo"]
 [ext_resource type="Script" uid="uid://bxkgcxficiq7w" path="res://scenes/ui/common_window.gd" id="1_jrku1"]
-[ext_resource type="Theme" uid="uid://bqsklbvdd1aa4" path="res://resources/ja/main_theme.tres" id="3_jrku1"]
+[ext_resource type="Theme" uid="uid://bqsklbvdd1aa4" path="res://resources/translations/ja/main_theme.tres" id="3_jrku1"]
 
 [node name="common_window" type="Node2D"]
 script = ExtResource("1_jrku1")

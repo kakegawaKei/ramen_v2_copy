@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dv5vaalx7m7d" path="res://scenes/card/effect_icon.gd" id="1_7ncu3"]
 [ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="1_i7s0s"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="2_tcaig"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="3_nc2ad"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/translations/ja/theme_indicator_hitns.tres" id="3_nc2ad"]
 [ext_resource type="PackedScene" uid="uid://bha6awvk1ooca" path="res://scenes/ui/overlay_window.tscn" id="4_krvln"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tcaig"]
@@ -113,9 +113,8 @@ offset_right = 40.0
 offset_bottom = 48.0
 
 [node name="OverlayPoint2" type="Node2D" parent="."]
-position = Vector2(41, -160)
+position = Vector2(47, -179)
 
 [node name="OverlayWindow" parent="." instance=ExtResource("4_krvln")]
-visible = false
 z_index = 300
-position = Vector2(-390, -160)
+position = Vector2(-568, -174)

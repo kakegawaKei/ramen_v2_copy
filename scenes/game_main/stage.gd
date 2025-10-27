@@ -95,9 +95,14 @@ func create_customer_data_queue():
 			cd.target_score = 1
 		
 		
-		if GameSetting.tutorial_active and stage_level == 1 and i == 0:
+		if GameSetting.tutorial_active and stage_level == 1:
 			cd.is_tutorial = true
-			cd.colors = ["volume"]
+			if i == 0:
+				cd.colors = ["volume"]
+			if i == 1:
+				cd.colors = ["newness"]
+			if i == 2:
+				cd.colors = ["taste"]
 	# boss)
 	
 	var cd= CustomerData.new()
@@ -163,12 +168,15 @@ func add_fever_lv(delta:int):
 func start_fever():
 	if customer_data_queue.size() == 0:
 		return
+		
 	await GameState.get_tree().create_timer(GameSetting.aBeat*1).timeout
 	for cd in customer_data_queue:
 		cd.colors = GameSetting.topping_colors.duplicate()
 	EventBus.start_fever.emit()
 	for i in range(8):
 		await GameState.get_tree().create_timer(GameSetting.aBeat).timeout
+		
+	
 	
 func is_fever():
 	#return true
@@ -218,3 +226,6 @@ func get_num_initial_hand():
 func get_tip(tip):
 	GameState.run.add_cash(tip)
 	income += tip
+
+func num_served_customer():
+	return customer_results.size()

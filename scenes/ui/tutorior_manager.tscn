@@ -147,8 +147,8 @@ offset_top = 734.0
 offset_right = 1201.5
 offset_bottom = 884.0
 text = "２，
-具材を返品して
-交換しよう"
+具材を交換しよう
+(有料です)"
 
 [node name="star" type="Sprite2D" parent="trash/2"]
 position = Vector2(842, 866)
@@ -415,6 +415,53 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_y3luv")
 region_enabled = true
 region_rect = Rect2(2650, 1342, 250, 237)
+
+[node name="fever" type="Node2D" parent="."]
+
+[node name="1" type="Node2D" parent="fever"]
+position = Vector2(559, 31)
+
+[node name="messagebox" type="Sprite2D" parent="fever/1"]
+position = Vector2(1084, 111)
+scale = Vector2(0.764544, 0.58)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="RichTextLabel" parent="fever/1"]
+offset_left = 868.0
+offset_top = 5.0
+offset_right = 1318.0
+offset_bottom = 245.0
+mouse_filter = 2
+bbcode_enabled = true
+text = "[img={width:48, valign:center}]res://texture/card/icon_heart.tres[/img]好評を三つ集めると
+以後の注文の属性が
+「[img={width:48, valign:center}]res://texture/card/icon_color_all.tres[/img]お任せ」になり
+最初の具材の属性が自由になる"
+fit_content = true
+
+[node name="arrow" type="Sprite2D" parent="fever/1"]
+position = Vector2(835, 316)
+rotation = 2.18028
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(832, 896, 448, 320)
+
+[node name="star" type="Sprite2D" parent="fever/1"]
+position = Vector2(758, 145)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2650, 1342, 250, 237)
+
+[node name="Label2" type="Label" parent="fever/1"]
+offset_left = 1227.0
+offset_top = 189.0
+offset_right = 1483.0
+offset_bottom = 339.0
+text = ">>click"
 
 [node name="shaderEffect" type="ColorRect" parent="."]
 visible = false

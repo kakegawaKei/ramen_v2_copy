@@ -6,7 +6,7 @@ class_name SaveLoader
 #     print(result.data)
 
 # ---------------------------------------------------------
-static var dir_path := "res://savedata/"
+static var dir_path := ProjectSettings.globalize_path("user://savedata")
 # 保存フォルダ内の save_*.json を列挙して、最新だけ読み込む
 	
 
@@ -68,7 +68,10 @@ static func save():
 	# データ整形
 	var data = GameState.create_save_data()
 	var path = _join(dir_path, create_save_data_name(data))
-
+	
+	if not DirAccess.dir_exists_absolute(dir_path):
+		DirAccess.make_dir_recursive_absolute(dir_path)
+	
 	var run_state = "RUNNING"
 	if GameState.run.is_cleared:
 		run_state = "CLEARED"

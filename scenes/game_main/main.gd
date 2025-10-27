@@ -270,6 +270,10 @@ func exit_custmer(customer_result):
 	elif not GameState.current_customer.data.protect_for_exit:
 		GameState.cleanup_customer()
 	#refill_hands()
+	
+	
+	if customer_result:
+		await EventManager.trigger_after_exit_custmer(GameState.run.stage_idx,customer_result)
 	return
 	
 func refill_hands():

@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cgsgxjt3pclnx"]
+[gd_scene load_steps=7 format=3 uid="uid://cgsgxjt3pclnx"]
 
 [ext_resource type="Script" uid="uid://fwoikwdjqxpk" path="res://scenes/ui/nekosan.gd" id="1_7qljk"]
 [ext_resource type="Texture2D" uid="uid://me1nnq58yq2d" path="res://assets/my_assets/images/event/nekosan_01.png" id="2_frmq3"]
 [ext_resource type="PackedScene" uid="uid://24xgw7ylys7g" path="res://scenes/event/ui/serif_box.tscn" id="3_frmq3"]
 [ext_resource type="Texture2D" uid="uid://cs1wx2yhofgu1" path="res://assets/my_assets/images/event/nekosan_02.png" id="3_j7byb"]
 [ext_resource type="PackedScene" uid="uid://bwwo3d0dikffo" path="res://scenes/event/ui/serif_box_mini.tscn" id="4_frmq3"]
+[ext_resource type="Texture2D" uid="uid://d2nsmi1sd7qaj" path="res://assets/my_assets/images/event/nekosan_03.png" id="4_wg1ox"]
 
 [node name="nekosan" type="Node2D"]
 z_index = 1000
@@ -20,7 +21,8 @@ region_rect = Rect2(1334, 69, 726, 538)
 
 [node name="face" type="Node2D" parent="."]
 
-[node name="normal" type="Sprite2D" parent="face"]
+[node name="up" type="Sprite2D" parent="face"]
+visible = false
 position = Vector2(293, 635)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_frmq3")
@@ -34,6 +36,29 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_j7byb")
 region_enabled = true
 region_rect = Rect2(0, 171, 1230, 1821)
+
+[node name="normal" type="Node2D" parent="face"]
+
+[node name="Sprite2D" type="Sprite2D" parent="face/normal"]
+position = Vector2(293, 635)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wg1ox")
+region_enabled = true
+region_rect = Rect2(0, 171, 1230, 1821)
+
+[node name="Sprite2D2" type="Sprite2D" parent="face/normal"]
+position = Vector2(129, 527)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wg1ox")
+region_enabled = true
+region_rect = Rect2(2355, 928, 158, 132)
+
+[node name="Sprite2D3" type="Sprite2D" parent="face/normal"]
+position = Vector2(319, 869)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wg1ox")
+region_enabled = true
+region_rect = Rect2(2355, 928, 158, 132)
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 position = Vector2(368, 1172)

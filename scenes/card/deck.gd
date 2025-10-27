@@ -1,5 +1,5 @@
 class_name Deck
-var deck_card_list
+var deck_card_list:Array
 var idx = 0
 
 func init():
@@ -17,8 +17,13 @@ func shuffle():
 	if GameSetting.cheat_fixed_initial_hand_card.size() > 0:
 		deck_card_list = GameSetting.cheat_fixed_initial_hand_card + deck_card_list
 	if GameState.run.stage_idx == 1 and GameSetting.tutorial_active:
-		deck_card_list = GameSetting.tutorior_card_set + deck_card_list
+		deck_card_list = GameSetting.tutorior_card_set+GameSetting.tutorior_card_set_2 + deck_card_list
 		
+func add_cards_at_front(cards):
+	deck_card_list = cards + deck_card_list.slice(idx)
+	idx = 0
+	
+	
 func _swap(x,y):
 	var tmp = deck_card_list[x]
 	deck_card_list[x] = deck_card_list[y]

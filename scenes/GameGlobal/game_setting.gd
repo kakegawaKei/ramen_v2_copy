@@ -34,6 +34,8 @@ var req_score_step_delta = [1,1,2,2,3,3,4,5,7,9]
 var tutorial_active = true
 
 var tutorior_card_set = ["t_tamago","t_icecream","t_aona","t_atuage"]
+var tutorior_card_set_2 = ["t_icecream","t_sheet","t_aona","t_atuage","t_atuage","t_tamago","t_tamago"]
+var tutorior_card_set_3 = ["t_big_mennma","t_buta1","t_banana","t_buta1"]
 var colors = {
 	"newness":Color(60/256.0, 202/256.0, 216/256.0),
 	"taste":Color(179/256.0, 216/256.0, 60/256.0),
@@ -56,6 +58,6 @@ var cheat_play_card_limit_is_max = false
 var cheat_initial_skill = {} #= {"s_resonance":1}#{"s_unhappy_recovery":1}#{"s_trash_and_bonus":4}#["s_noreturn_2","s_good_stuff"]
 var cheat_skip_first_stage = false
 var cheat_always_fever = false
-var debug_mode  = true
+var debug_mode  = false
 var cheat_all_target_score_is_one = false
 var cheat_one_customer_per_stagge = false

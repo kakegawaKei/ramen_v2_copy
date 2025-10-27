@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://hxlfw8cn8al8" path="res://scenes/kitchen/ramen_finishing_button.gd" id="1_x880m"]
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="2_qlp8k"]
-[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="3_330r4"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/translations/ja/theme_h2.tres" id="3_330r4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_330r4"]
 size = Vector2(221, 179)

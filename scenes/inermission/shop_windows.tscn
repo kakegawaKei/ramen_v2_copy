@@ -1,10 +1,10 @@
-[gd_scene load_steps=17 format=3 uid="uid://byw703jmu1quy"]
+[gd_scene load_steps=18 format=3 uid="uid://byw703jmu1quy"]
 
 [ext_resource type="Texture2D" uid="uid://uvsq5pqcay8p" path="res://assets/my_assets/images/intermission/intermission_window.png" id="1_3ll6v"]
 [ext_resource type="Texture2D" uid="uid://dum170hoclc0p" path="res://assets/my_assets/images/icons/common_window.png" id="1_704dl"]
 [ext_resource type="Script" uid="uid://dte1nlhdxmnry" path="res://scenes/inermission/cashIndicator.gd" id="3_1ou3e"]
-[ext_resource type="Theme" uid="uid://bmbcl4wyogg7a" path="res://resources/ja/theme_small.tres" id="4_3ll6v"]
-[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_qsrf6"]
+[ext_resource type="Theme" uid="uid://bmbcl4wyogg7a" path="res://resources/translations/ja/theme_small.tres" id="4_3ll6v"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/translations/ja/theme_h2.tres" id="4_qsrf6"]
 [ext_resource type="Script" uid="uid://c76j36hhesaji" path="res://scenes/inermission/shop_title.gd" id="5_1ou3e"]
 [ext_resource type="PackedScene" uid="uid://cwbj6hce2qnm5" path="res://scenes/skill/skill_erase_area.tscn" id="5_rtkrs"]
 [ext_resource type="Script" uid="uid://cq42wq2656hos" path="res://scenes/inermission/sl_count.gd" id="6_jbexq"]
@@ -12,8 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://cmnmwg6lph4w0" path="res://scenes/ui/deck_check_button.tscn" id="8_y0yw2"]
 [ext_resource type="Script" uid="uid://cvcdhcp6u3ea0" path="res://scenes/inermission/goto_next_stage.gd" id="9_epmmm"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="10_qg7um"]
-[ext_resource type="Theme" uid="uid://du26ctq4u0v5x" path="res://resources/ja/theme_overlay_content.tres" id="11_3m16t"]
+[ext_resource type="Theme" uid="uid://du26ctq4u0v5x" path="res://resources/translations/ja/theme_overlay_content.tres" id="11_3m16t"]
 [ext_resource type="Script" uid="uid://tqxy4dkomvol" path="res://scenes/inermission/buy_area.gd" id="12_bg27m"]
+[ext_resource type="Texture2D" uid="uid://bd26jic0h6k3l" path="res://assets/my_assets/images/intermission/intermission_window_orange.png" id="15_qsrf6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_as64t"]
 size = Vector2(390.5, 166)
@@ -349,7 +350,7 @@ shape = SubResource("RectangleShape2D_yqgbp")
 [node name="window" type="Sprite2D" parent="BuyArea"]
 position = Vector2(638, 150)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_3ll6v")
+texture = ExtResource("15_qsrf6")
 region_enabled = true
 region_rect = Rect2(1132, 1428, 2693, 693)
 
@@ -357,7 +358,7 @@ region_rect = Rect2(1132, 1428, 2693, 693)
 visible = false
 position = Vector2(638, 150)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_3ll6v")
+texture = ExtResource("15_qsrf6")
 region_enabled = true
 region_rect = Rect2(1132, 1428, 2693, 693)
 

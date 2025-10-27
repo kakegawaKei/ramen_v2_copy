@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bi6imob5j70ld"]
 
 [ext_resource type="Script" uid="uid://cqssay0en526c" path="res://scenes/skill/skill_update_button.gd" id="1_4eqeh"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="2_w2rfi"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/translations/ja/theme_indicator_hitns.tres" id="2_w2rfi"]
 [ext_resource type="PackedScene" uid="uid://bha6awvk1ooca" path="res://scenes/ui/overlay_window.tscn" id="3_w2rfi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4eqeh"]
@@ -47,7 +47,7 @@ text = "Update"
 horizontal_alignment = 1
 
 [node name="OverlayWindow" parent="." instance=ExtResource("3_w2rfi")]
-position = Vector2(118, -179)
+position = Vector2(118, -399)
 
 [node name="OverlayWindow2" parent="." instance=ExtResource("3_w2rfi")]
-position = Vector2(118, 12)
+position = Vector2(119, -108)

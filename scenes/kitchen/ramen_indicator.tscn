@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://blwlcr8rq103b" path="res://scenes/kitchen/ramen_indicator.gd" id="1_n4vd5"]
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="2_6vbuh"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="3_2xnly"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/translations/ja/theme_indicator_hitns.tres" id="3_2xnly"]
 [ext_resource type="PackedScene" uid="uid://lll8f4xcao2q" path="res://scenes/card/color_icon.tscn" id="3_gwdar"]
-[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="5_2xnly"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/translations/ja/theme_h2.tres" id="5_2xnly"]
 
 [node name="RamenIndicator" type="Node2D"]
 script = ExtResource("1_n4vd5")

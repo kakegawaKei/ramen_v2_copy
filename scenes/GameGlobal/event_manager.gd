@@ -27,6 +27,11 @@ func trigger_before_exit_custmer(stage_level,customer_result:CustomerResult, img
 			await GameState.current_customer.img.surprice()
 			await get_tree().create_timer(GameSetting.aBeat*4).timeout
 			await launch_event("event_yura","event_yura_01")
+			
+func trigger_after_exit_custmer(stage_level,customer_result:CustomerResult):
+	if stage_level == 1:
+		if GameSetting.tutorial_active and GameState.stage.num_served_customer() == 2:
+			await launch_event("event_tutorial","event_tutorial_heart")
 
 func trigger_end_stage():
 	if GameState.run.is_game_over:

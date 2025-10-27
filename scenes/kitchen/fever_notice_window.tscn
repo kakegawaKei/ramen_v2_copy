@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpjboeqd0nw5p" path="res://scenes/kitchen/fever_notice_window.gd" id="1_cbgu7"]
 [ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="2_mputx"]
-[ext_resource type="Theme" uid="uid://bqsklbvdd1aa4" path="res://resources/ja/main_theme.tres" id="3_bgsor"]
+[ext_resource type="Theme" uid="uid://bqsklbvdd1aa4" path="res://resources/translations/ja/main_theme.tres" id="3_bgsor"]
 [ext_resource type="FontFile" uid="uid://bpdyh545w5lxy" path="res://fonts/Mplus1-Black.otf" id="4_1fg1b"]
 
 [node name="fever_notice_window" type="Node2D"]

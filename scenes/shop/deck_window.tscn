@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="4_ef286"]
 [ext_resource type="PackedScene" uid="uid://pgwktoyhmk8e" path="res://scenes/ui/easy_button.tscn" id="4_f633j"]
 [ext_resource type="Script" uid="uid://44bgsnpaoyxa" path="res://scenes/shop/close_button.gd" id="5_ef286"]
-[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/ja/theme_indicator_hitns.tres" id="5_f633j"]
+[ext_resource type="Theme" uid="uid://bij3nr5a6tybu" path="res://resources/translations/ja/theme_indicator_hitns.tres" id="5_f633j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ef286"]
 size = Vector2(1110, 565.375)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://f8cqp7msumug" path="res://scenes/event/ui/serif_box.gd" id="1_tlxrf"]
 [ext_resource type="Texture2D" uid="uid://bn1hjlfy0yhr3" path="res://assets/my_assets/images/kitchen/result.png" id="2_tlxrf"]
-[ext_resource type="Theme" uid="uid://cvlvamwy8rqmh" path="res://resources/ja/theme_serif_box.tres" id="3_acq4q"]
+[ext_resource type="Theme" uid="uid://cvlvamwy8rqmh" path="res://resources/translations/ja/theme_serif_box.tres" id="3_acq4q"]
 
 [node name="SerifBox" type="Node2D"]
 script = ExtResource("1_tlxrf")

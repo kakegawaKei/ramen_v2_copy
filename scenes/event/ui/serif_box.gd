@@ -29,7 +29,7 @@ func add_serif(serif_id,add = false):
 	if not add:
 		cleanup()
 	var item = load("res://scenes/event/ui/serif_item.tscn").instantiate()
-	item.text = tr(serif_id)
+	item.text = GameTerm.replace_terms(tr(serif_id))
 	box.add_child(item)
 	$click.visible = true
 
@@ -37,7 +37,7 @@ func add_comment(serif_id,add = false):
 	if not add:
 		cleanup()
 	var item = load("res://scenes/event/ui/serif_item.tscn").instantiate()
-	item.text = tr(serif_id)
+	item.text = GameTerm.replace_terms(tr(serif_id))
 	box.add_child(item)
 	$click.visible = false
 	

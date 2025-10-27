@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d2f4pfx2xpnf4" path="res://assets/my_assets/images/kitchen/donburi_base.png" id="2_nm87d"]
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="2_w8gsw"]
 [ext_resource type="Texture2D" uid="uid://cdl1per2qbp3x" path="res://assets/my_assets/images/ramen/flash.png" id="3_0g3pw"]
-[ext_resource type="Theme" uid="uid://b2jlk4m2bdv8q" path="res://resources/ja/theme_h1.tres" id="5_os3xr"]
+[ext_resource type="Theme" uid="uid://b2jlk4m2bdv8q" path="res://resources/translations/ja/theme_h1.tres" id="5_os3xr"]
 [ext_resource type="Texture2D" uid="uid://b7jskviy7jh45" path="res://assets/my_assets/images/kitchen/negi.png" id="6_0ct64"]
 [ext_resource type="Texture2D" uid="uid://u1jev4dy2ryq" path="res://assets/my_assets/images/kitchen/negi_machine_2.png" id="6_3514d"]
 [ext_resource type="Texture2D" uid="uid://4ilw75yoswlq" path="res://assets/my_assets/images/kitchen/hand.png" id="6_s2f7b"]

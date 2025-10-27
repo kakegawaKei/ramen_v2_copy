@@ -64,6 +64,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif e.pressed and InteractionController.state == InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE:
 			EventBus.click_somewhere.emit()
 		elif InteractionController.state == InteractionController.State.EVENT:
+			# UIのclick寄港で対応するのでなにもしない
 			pass
 				
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://crgsdpwjp0iba" path="res://assets/my_assets/images/ui/tutorial.png" id="1_fpr40"]
 [ext_resource type="Script" uid="uid://dfs1s2jid18hs" path="res://scenes/ui/tutorior_message_box.gd" id="1_qmgc8"]
-[ext_resource type="Theme" uid="uid://bmbcl4wyogg7a" path="res://resources/ja/theme_small.tres" id="3_vei74"]
+[ext_resource type="Theme" uid="uid://bmbcl4wyogg7a" path="res://resources/translations/ja/theme_small.tres" id="3_vei74"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fpr40"]
 size = Vector2(394, 219)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://clg61mrqe1ysf"]
 
 [ext_resource type="Script" uid="uid://idej2qtlhtd2" path="res://scenes/game_main/score_indicator.gd" id="1_gkj1q"]
-[ext_resource type="LabelSettings" uid="uid://dk3xhgkb2vhxn" path="res://resources/ja/label_settings_ui_large.tres" id="2_00o4b"]
+[ext_resource type="LabelSettings" uid="uid://dk3xhgkb2vhxn" path="res://resources/translations/ja/label_settings_ui_large.tres" id="2_00o4b"]
 
 [node name="ScoreIndicator" type="Node2D"]
 script = ExtResource("1_gkj1q")

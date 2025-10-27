@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ciwq5t3hrm4ir" path="res://scenes/card/play_area.gd" id="2_113eh"]
 [ext_resource type="PackedScene" uid="uid://d3yp7shh38h3" path="res://scenes/kitchen/ramen_indicator.tscn" id="2_e1f3k"]
 [ext_resource type="Texture2D" uid="uid://bpgscu3eu54he" path="res://assets/my_assets/images/kitchen/kitchen_windows.png" id="3_e1f3k"]
-[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/ja/theme_h2.tres" id="4_63d8m"]
+[ext_resource type="Theme" uid="uid://cc6s2ucpvtp5e" path="res://resources/translations/ja/theme_h2.tres" id="4_63d8m"]
 
 [node name="PlayArea" type="Area2D"]
 collision_layer = 2

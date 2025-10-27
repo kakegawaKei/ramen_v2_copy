@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://nac6ckeyll8d"]
 
-[ext_resource type="Theme" uid="uid://du26ctq4u0v5x" path="res://resources/ja/theme_overlay_content.tres" id="1_0p3nv"]
+[ext_resource type="Theme" uid="uid://du26ctq4u0v5x" path="res://resources/translations/ja/theme_overlay_content.tres" id="1_0p3nv"]
 [ext_resource type="Texture2D" uid="uid://dum170hoclc0p" path="res://assets/my_assets/images/icons/common_window.png" id="1_db4oa"]
 
 [node name="ColorIconOverlay" type="Node2D"]
@@ -8,33 +8,26 @@ z_index = 100
 
 [node name="ColorRect" type="ColorRect" parent="."]
 custom_minimum_size = Vector2(340, 180)
-offset_left = 1.0
-offset_top = 2.0
-offset_right = 341.0
-offset_bottom = 182.0
-scale = Vector2(1.01281, 0.522814)
+offset_top = -15.0
+offset_right = 340.0
+offset_bottom = 165.0
+scale = Vector2(1.01281, 0.981783)
 mouse_filter = 2
 color = Color(0.33, 0.33, 0.33, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(171, 42)
+position = Vector2(171, 74)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_db4oa")
 region_enabled = true
-region_rect = Rect2(40, 46, 740, 204)
+region_rect = Rect2(40, 46, 740, 405)
 
-[node name="Sprite2D2" type="Sprite2D" parent="."]
-position = Vector2(171, 101)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_db4oa")
-region_enabled = true
-region_rect = Rect2(40, 415, 740, 36)
-
-[node name="Label" type="Label" parent="."]
-offset_left = 44.0
-offset_top = 18.0
-offset_right = 284.0
-offset_bottom = 81.0
+[node name="Label" type="RichTextLabel" parent="."]
+offset_left = 43.0
+offset_top = 1.0
+offset_right = 343.0
+offset_bottom = 151.0
 theme = ExtResource("1_0p3nv")
-text = "属性：なんでもOK
-信頼もしくは思考放棄の証"
+text = "属性：洗練
+分かる人には分かる"
+vertical_alignment = 1
