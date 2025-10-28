@@ -127,6 +127,7 @@ position = Vector2(1460, 85)
 position = Vector2(937, 482)
 
 [node name="SkillManager" type="Node2D" parent="."]
+z_index = 10
 position = Vector2(535, 28)
 script = ExtResource("13_hxul6")
 metadata/_custom_type_script = "uid://4wh8b72qdtq1"
@@ -162,10 +163,12 @@ position = Vector2(1295, 201)
 
 [node name="RamenFinishingButton" parent="." instance=ExtResource("21_utgax")]
 unique_name_in_owner = true
+z_index = 5
 position = Vector2(1134, 249)
 
 [node name="RedoButton" parent="." instance=ExtResource("20_bcbbo")]
 unique_name_in_owner = true
+z_index = 5
 position = Vector2(913, 246)
 
 [node name="result_window" parent="." instance=ExtResource("21_41qt6")]

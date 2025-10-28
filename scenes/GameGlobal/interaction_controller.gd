@@ -53,11 +53,13 @@ func _on_draggable_clicked(draggable: Node, info) -> void:
 # ON_STAGE
 func release_dragging_card():
 	if dragging_card:
-		if not dragging_card.destination:					
+		if not dragging_card.destination:		
+			dragging_card.z_index -= 10			
 			dragging_card.back_to_origin()
 			dragging_card = null
 		elif dragging_card.destination:			
 			var c = dragging_card
+			dragging_card.z_index -= 10
 			dragging_card = null		
 			put_draggable_on(c, c.destination)	
 	EventBus.pointer_release_item.emit(dragging_card)
@@ -66,7 +68,7 @@ func hold_dragging_card(card):
 	dragging_card = card
 	drag_offset = card.global_position - card.get_global_mouse_position()
 	dragging_card.origin = card.global_position
-	
+	card.z_index += 10
 	EventBus.pointer_hold_item.emit(card)
 		
 func _unhandled_input(event: InputEvent) -> void:

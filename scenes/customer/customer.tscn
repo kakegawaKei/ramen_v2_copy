@@ -14,6 +14,7 @@ position = Vector2(243, -569)
 
 [node name="smile" type="Sprite2D" parent="eval"]
 visible = false
+z_index = 100
 position = Vector2(-56.25, -2)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_duem0")
@@ -22,6 +23,7 @@ region_rect = Rect2(39, 810, 195, 176)
 
 [node name="jd" type="Sprite2D" parent="eval"]
 visible = false
+z_index = 100
 position = Vector2(47.75, -2)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_duem0")

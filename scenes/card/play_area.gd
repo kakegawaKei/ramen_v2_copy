@@ -98,7 +98,11 @@ func _put_draggable(new_card):
 		#new_card.onoff(false)
 		#new_card.visible = false
 	
-	elif new_card is CustomerCard:
+	EventBus.card_plaied.emit(new_card)
+	card_playing_queue.erase(new_card)
+	
+func set_customer_card(new_card):
+	if new_card is CustomerCard:
 		#new_card.leave_current_loccation()
 		add_child(new_card)
 		customer_card = new_card

@@ -47,7 +47,9 @@ text = "Update"
 horizontal_alignment = 1
 
 [node name="OverlayWindow" parent="." instance=ExtResource("3_w2rfi")]
+z_index = 20
 position = Vector2(118, -399)
 
 [node name="OverlayWindow2" parent="." instance=ExtResource("3_w2rfi")]
+z_index = 20
 position = Vector2(119, -108)

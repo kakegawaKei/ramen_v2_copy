@@ -23,14 +23,22 @@ func trigger_stage_setup_ended(stage_lv):
 		1:
 			await launch_event("event_tutorial")
 	
-func trigger_before_exit_custmer(stage_level,customer_result:CustomerResult, img_idx):
+func trigger_before_exit_custmer(stage_level,customer_result:CustomerResult, data:CustomerData):
 	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
 		return
 	if stage_level == 1:
-		if img_idx == GameSetting.img_idx_yura_glass_on and customer_result.is_cleard:
+		if data.img_idx == GameSetting.img_idx_yura_glass_on and customer_result.is_cleard:
 			await GameState.current_customer.img.surprice()
 			await get_tree().create_timer(GameSetting.aBeat*4).timeout
 			await launch_event("event_yura","event_yura_01")
+			
+	if stage_level == GameState.run.yura_days[0] and data.img_idx == GameSetting.img_idx_yura :
+		if not customer_result.is_cleard:
+			await launch_event("event_yura","event_go1_yura")
+			data.protect_for_exit = false
+		else:
+			await launch_event("event_yura","event_yura_02")
+			data.protect_for_exit = false
 			
 func trigger_after_exit_custmer(stage_level,customer_result:CustomerResult):
 	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
@@ -42,14 +50,7 @@ func trigger_after_exit_custmer(stage_level,customer_result:CustomerResult):
 func trigger_end_stage():
 	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
 		return
-	if GameState.run.is_game_over:
-		if GameState.run.stage_idx in GameState.run.yura_days:
-			await launch_event("event_yura","event_go1_yura")
-			
 		
-	elif GameState.stage.is_cleared():
-		if  GameState.run.stage_idx == GameState.run.yura_days[0]:
-			await launch_event("event_yura","event_yura_02")
 
 
 	if GameState.run.is_cleared or GameState.run.is_game_over:

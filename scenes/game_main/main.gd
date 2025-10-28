@@ -161,7 +161,7 @@ func pop_cusstomer_and_ramen():
 	$"/root/Main/CustomerLocation".add_child(customer)
 	GameState.new_customer(customer)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	GameState.play_area().put_draggable(customer_card)
+	GameState.play_area().set_customer_card(customer_card)
 	
 	machine.door_open(true)
 	
@@ -263,7 +263,7 @@ func exit_custmer(customer_result):
 	GameState.cleanup_ramen()
 	
 	if customer_result:
-		await EventManager.trigger_before_exit_custmer(GameState.run.stage_idx,customer_result, GameState.current_customer.data.img_idx)
+		await EventManager.trigger_before_exit_custmer(GameState.run.stage_idx,customer_result, GameState.current_customer.data)
 	
 	if not customer_result:
 		GameState.cleanup_customer()
