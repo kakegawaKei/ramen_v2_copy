@@ -16,6 +16,14 @@ func main():
 	
 	$ColorRect.gui_input.connect(_on_gui_input)
 	await get_tree().create_timer(3).timeout
+	
+	$click.visible = true
+	$click.text = ">>  click  <<"
+	await get_tree().create_timer(GameSetting.aBeat/8).timeout
+	$click.text = ">> click <<"
+	await get_tree().create_timer(GameSetting.aBeat/8).timeout
+	$click.text = ">>click<<"
+	
 	await EventBus.click_for_event
 	
 	end()

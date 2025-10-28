@@ -24,6 +24,8 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	
 	InteractionController.set_state(InteractionController.State.BUYING_EFFECT)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	var price = get_parent().pack_view.selling_price()
+	GameState.run.add_cash(-price)
 	var x = 30
 	for i in range(8):
 		self.global_position += Vector2(x,0)
@@ -33,10 +35,8 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 		
 	GameState.run.replace_pack(get_parent().pack_view.pack, item.pack, get_parent().find_pack_view_idx(item))
 	
-	var price = get_parent().pack_view.selling_price()
 	get_parent().deck_update()
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	GameState.run.add_cash(-price)
 	await get_tree().create_timer(GameSetting.aBeat*4).timeout
 	get_parent().close()
 	lock = false

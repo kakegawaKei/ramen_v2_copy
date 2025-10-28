@@ -55,9 +55,9 @@ var put_draggable_is_running = false
 func put_draggable(new_card, initial_position= global_position):
 	if new_card is ToppingCard and not GameState.current_ramen:
 		return false
+	var aleardy_put_draggable_is_running = put_draggable_is_running
 	new_card.lock_for_drag = true
 	new_card.lock_for_move = true
-	var aleardy_put_draggable_is_running = put_draggable_is_running
 	put_draggable_is_running  = true
 	InteractionController.set_state(InteractionController.State.CARD_PLAIED)
 	#calc_effect()
@@ -100,6 +100,7 @@ func _put_draggable(new_card):
 	
 	EventBus.card_plaied.emit(new_card)
 	card_playing_queue.erase(new_card)
+	return true
 	
 func set_customer_card(new_card):
 	if new_card is CustomerCard:
@@ -113,7 +114,6 @@ func set_customer_card(new_card):
 	EventBus.card_plaied.emit(new_card)
 	card_playing_queue.erase(new_card)
 	
-	return true
 	
 	
 func play_card(card:ToppingCard):	

@@ -55,9 +55,9 @@ func draw_score(ramen:Ramen):
 	if not ramen:
 		return
 	var t = create_tween()
-	var bs_delta = ramen.get_base_score() - _bs
+	var s_delta = ramen.get_score() - _s
 	var dur = GameSetting.aBeat
-	if bs_delta < 5:
+	if s_delta < 2:
 		dur = 0
 	t.parallel().tween_property(self, "base_score",ramen.get_base_score(), dur)
 	t.parallel().tween_property(self, "mult",int(ramen.score_mult_showing), dur)

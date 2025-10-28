@@ -170,6 +170,8 @@ func show_score():
 	#$indicator/Score.text = text
 
 func finishing():
+	for hp in hardpoints:
+		hp.finalize()
 	if toppings.size()< 2:
 		$"negi".global_position.y +=80
 	
@@ -257,8 +259,6 @@ func finazile():
 	$name.text = get_ramen_name()
 	z_index += 1000
 	
-	for hp in hardpoints:
-		hp.finalize()
 		
 	$finalize_ve.visible = true
 	$finalize_ve/a.visible = true

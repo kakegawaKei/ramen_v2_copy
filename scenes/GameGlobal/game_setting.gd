@@ -34,7 +34,7 @@ var img_idx_yura = "yura"
 var first_customer_req_score = [4,5,9,16,27,42,55,70,85,100]
 var req_score_step_delta = [1,1,2,2,3,3,4,5,7,9]
 
-var tutorial_active = true
+var tutorial_active = false
 
 var tutorior_card_set = ["t_tamago","t_icecream","t_aona","t_atuage"]
 var tutorior_card_set_2 = ["t_icecream","t_sheet","t_aona","t_atuage","t_atuage","t_tamago","t_tamago"]
@@ -55,13 +55,13 @@ var colors = {
 #var cheat_always_fever = true
 
 
+var debug_mode  = true
 var cheat_all_cards_are_wild = false
 var cheat_fixed_initial_hand_card = []#["t_icecream","t_icecream","t_icecream","t_icecream","t_icecream","t_icecream","t_icecream"]
 var cheat_play_card_limit_is_max = false
 var cheat_initial_skill = {} #= {"s_resonance":1}#{"s_unhappy_recovery":1}#{"s_trash_and_bonus":4}#["s_noreturn_2","s_good_stuff"]
 var cheat_skip_first_stage = false
 var cheat_always_fever = false
-var debug_mode  = false
 var cheat_all_target_score_is_one = false
 var cheat_one_customer_per_stagge = false
 var cheat_all_event_off = false

@@ -178,9 +178,10 @@ func skill_activate(trigger_card:ToppingCard):
 				if c.get_score() > target.get_score():
 					target = c
 			var v = ceil(trigger_card.get_score())
-			await fire_icon(target)
-			target.add_score_bonus( floori(v * get_lv_x_a()/100.0) )
-			print("unique_give_score_from_trashed_card ", v)
+			if v > 0:
+				await fire_icon(target)
+				target.add_score_bonus( floori(v * get_lv_x_a()/100.0) )
+				print("unique_give_score_from_trashed_card ", v)
 			
 		"unique_no_trash_card_score_boosting":
 			if counter > 0:

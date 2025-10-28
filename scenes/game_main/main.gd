@@ -201,9 +201,9 @@ func serve_ramen():
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	await GameState.current_customer.eat()
 	
-	if not InteractionController.is_fast_forward():
-		InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
-		await EventBus.click_somewhere
+	#if not InteractionController.is_fast_forward():
+	InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
+	await EventBus.click_somewhere
 	InteractionController.set_state(InteractionController.State.IDLE)
 	GameState.current_ramen.visible = false
 	EventBus.ramen_exit.emit()
