@@ -117,3 +117,5 @@ signal game_state_change(state)
 signal card_trashed()
 
 signal show_overlay_effect_icon()
+
+signal order_remove_holding_pack_view(item)

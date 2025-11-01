@@ -20,7 +20,7 @@ func _ready() -> void:
 	EventBus.draggable_clicked.connect(_on_draggable_clicked)
 	EventBus.card_plaied.connect(_on_card_plaied)
 	EventBus.interaction__cooking_start_button_clicked.connect(_on_cooking_start_button_clicked)
-	kitchen =  $/root/Main/kitchen
+	kitchen =  %kitchen
 	
 	
 
@@ -133,7 +133,7 @@ func drawcard(timing:DrawTiming):
 	#cards.assign(packbutton.pack.open_pack())
 	
 	var card = GameState.deck.draw()
-	GameState.hands().add_card(card,$/root/Main/kitchen/Deck.global_position)
+	GameState.hands().add_card(card,get_tree().get_first_node_in_group("deck").global_position)
 	card.rotation = -15.0/180*PI
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	check_playable_cards()

@@ -41,7 +41,7 @@ func loop() -> void:
 		var customer_result = null
 		if go_to_scoreing:
 			#調理演出の終了を待つ
-			$/root/Main/negi_machine.visible = false
+			%negi_machine.visible = false
 			await GameState.current_ramen.finishing()
 			#await get_tree().create_timer(GameSetting.aBeat).timeout
 			await serve_ramen()
@@ -119,9 +119,9 @@ func start_stage() -> void:
 	var deck := Deck.new()
 	deck.init()
 	GameState.set_deck(deck) 
-	GameState.skill_manager().init()
 	
 	await get_tree().create_timer(GameSetting.aBeat).timeout
+	GameState.skill_manager().init()
 	
 
 	GameState.skill_manager().start_stage()
@@ -150,7 +150,7 @@ func pop_cusstomer_and_ramen():
 	
 	
 	EventBus.customer_approaching.emit(cd)
-	var machine = $"/root/Main/boiler"
+	var machine = %boiler
 	
 	machine.cook_ramen()
 	for i in range(6):
@@ -158,7 +158,7 @@ func pop_cusstomer_and_ramen():
 	print(GameState.run.stage_idx)
 	print(GameState.stage.current_customer_idx)
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
-	$"/root/Main/CustomerLocation".add_child(customer)
+	%CustomerLocation.add_child(customer)
 	GameState.new_customer(customer)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	GameState.play_area().set_customer_card(customer_card)
@@ -190,7 +190,7 @@ func pop_cusstomer_and_ramen():
 		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	
 func serve_ramen():
-	$/root/Main/negi_machine.visible = true
+	%negi_machine.visible = true
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	#GameState.current_ramen.find_child("hand").visible = true	
 	GameState.current_ramen.finazile()
@@ -298,4 +298,4 @@ func refill_hands():
 		
 	
 func end_stage() -> void:
-	await $/root/Main/result_window.pop()
+	await %result_window.pop()

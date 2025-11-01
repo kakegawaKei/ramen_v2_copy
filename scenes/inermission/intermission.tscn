@@ -17,6 +17,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_a2c30")
 
 [node name="shop_windows" parent="." instance=ExtResource("3_prrp2")]
+unique_name_in_owner = true
 position = Vector2(333, -19)
 
 [node name="PackSwapWindow" parent="." instance=ExtResource("3_do3d2")]

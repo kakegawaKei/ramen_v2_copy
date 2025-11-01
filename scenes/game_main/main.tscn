@@ -73,6 +73,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_fsjup")
 
 [node name="CustomerLocation" type="Node2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(328, 649)
 
 [node name="bg_kitchen_table" type="Sprite2D" parent="."]
@@ -81,14 +82,17 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_hekmw")
 
 [node name="boiler" parent="." instance=ExtResource("7_fsjup")]
+unique_name_in_owner = true
 position = Vector2(1670, 384)
 
 [node name="negi_machine" type="Sprite2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(1391, 704)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_e2joy")
 
 [node name="kitchen" type="Node2D" parent="."]
+unique_name_in_owner = true
 script = ExtResource("4_ap21y")
 
 [node name="CardTrashArea" parent="kitchen" instance=ExtResource("7_aqb56")]
@@ -96,14 +100,14 @@ unique_name_in_owner = true
 z_index = 1
 position = Vector2(1753, 914)
 
-[node name="PlayArea" parent="kitchen" instance=ExtResource("9_aqb56")]
+[node name="PlayArea" parent="kitchen" groups=["play_area"] instance=ExtResource("9_aqb56")]
 unique_name_in_owner = true
 position = Vector2(1052, 612)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/PlayArea"]
 shape = SubResource("RectangleShape2D_mbify")
 
-[node name="CardPlace" parent="kitchen" instance=ExtResource("5_bm8ic")]
+[node name="CardHands" parent="kitchen" groups=["card_hands"] instance=ExtResource("5_bm8ic")]
 z_index = 10
 position = Vector2(114, 739)
 n_rows = 1
@@ -112,11 +116,11 @@ card_limit = 9
 type = 1
 curve = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/CardPlace"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen/CardHands"]
 position = Vector2(754, 205)
 shape = SubResource("RectangleShape2D_bm8ic")
 
-[node name="Deck" type="Node2D" parent="kitchen"]
+[node name="Deck" type="Node2D" parent="kitchen" groups=["deck"]]
 position = Vector2(1660, 828)
 
 [node name="ScoreIndicator" parent="." instance=ExtResource("9_1oqiu")]
@@ -124,9 +128,11 @@ visible = false
 position = Vector2(1460, 85)
 
 [node name="toppingCardConsumePosition" type="Node2D" parent="."]
+unique_name_in_owner = true
 position = Vector2(937, 482)
 
-[node name="SkillManager" type="Node2D" parent="."]
+[node name="SkillManager" type="Node2D" parent="." groups=["skill_list"]]
+unique_name_in_owner = true
 z_index = 10
 position = Vector2(535, 28)
 script = ExtResource("13_hxul6")
@@ -172,6 +178,7 @@ z_index = 5
 position = Vector2(913, 246)
 
 [node name="result_window" parent="." instance=ExtResource("21_41qt6")]
+unique_name_in_owner = true
 visible = false
 z_index = 500
 position = Vector2(425, 150)

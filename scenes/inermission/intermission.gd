@@ -5,6 +5,7 @@ func _ready():
 	
 	EventBus.game_state_change.connect(_on_game_state_change)
 	EventBus.try_to_buy.connect(_on_try_to_buy)
+	EventBus.order_remove_holding_pack_view.connect(_on_order_remove_holding_pack_view)
 	windows = [$shop_windows/cash,$shop_windows/shop,$shop_windows/Status,$shop_windows/calender,$shop_windows/next_stage]
 	for w in windows:
 		w.visible = false
@@ -90,7 +91,7 @@ func _on_try_to_buy(item):
 		GameState.run.update_skill(item.skill.skill_id)
 		GameState.run.add_cash(-item.selling_price())
 		
-func remove_holding_pack_view(pack_view_source):
+func _on_order_remove_holding_pack_view(pack_view_source):
 	for idx in range(1,4):
 		$shop_windows/shop.find_child("pack"+str(idx)).remove_child(pack_view_source)
 	

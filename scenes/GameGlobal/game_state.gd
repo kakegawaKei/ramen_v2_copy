@@ -64,18 +64,14 @@ func set_deck(d):
 	deck = d
 
 func play_area()->PlayArea:
-	return $/root/Main/kitchen/PlayArea
+	return get_tree().get_first_node_in_group("play_area")
 
 func hands()->CardPlace:
-	return $/root/Main/kitchen/CardPlace
+	return get_tree().get_first_node_in_group("card_hands")
 
 func skill_manager()->SkillManager:
-	match state:
-		State.ON_STAGE:
-			return $/root/Main/SkillManager
-		State.INTERMISSION:
-			return $/root/Intermission/shop_windows/Status/SkillUpdateList
-	return null
+	return get_tree().get_first_node_in_group("skill_list")
+
 
 func set_state(s:State):
 	var prev_state = state

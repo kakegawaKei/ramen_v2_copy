@@ -99,7 +99,7 @@ func drawcard(timing:DrawTiming):
 	#cards.assign(packbutton.pack.open_pack())
 	
 	var card = GameState.deck.draw()
-	await GameState.hands().put_draggable(card,$/root/Main/kitchen/Deck.global_position)
+	await GameState.hands().put_draggable(card,%kitchen.find_child("Deck").global_position)
 	check_playable_cards()
 	
 

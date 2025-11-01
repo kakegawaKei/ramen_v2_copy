@@ -210,7 +210,8 @@ theme = ExtResource("4_3ll6v")
 text = "{x}/{y}"
 script = ExtResource("6_jbexq")
 
-[node name="SkillUpdateList" type="Node2D" parent="Status"]
+[node name="SkillUpdateList" type="Node2D" parent="Status" groups=["skill_list"]]
+unique_name_in_owner = true
 position = Vector2(235, 24)
 script = ExtResource("7_43amh")
 

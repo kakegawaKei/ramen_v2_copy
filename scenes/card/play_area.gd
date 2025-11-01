@@ -90,7 +90,7 @@ func _put_draggable(new_card):
 		
 		new_card.leave_current_loccation()
 		add_child(new_card)
-		new_card.global_position = $/root/Main/toppingCardConsumePosition.global_position
+		new_card.global_position = %toppingCardConsumePosition.global_position
 		new_card.z_index += 100
 		
 		await play_card(new_card)

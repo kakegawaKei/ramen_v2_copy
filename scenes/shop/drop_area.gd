@@ -20,7 +20,7 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	
 	lock = true
 	get_parent().lock()
-	$/root/Intermission.remove_holding_pack_view(get_parent().pack_view_source)
+	EventBus.order_remove_holding_pack_view.emit(get_parent().pack_view_source)
 	
 	InteractionController.set_state(InteractionController.State.BUYING_EFFECT)
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
