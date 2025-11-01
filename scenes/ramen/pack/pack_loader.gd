@@ -8,7 +8,7 @@ func init():
 	
 
 # ファイルオブジェクト作成
-	var csv = FileAccess.open("res://data/ramen/pack.txt", FileAccess.READ)
+	var csv = FileAccess.open("res://data/ramen/pack.csv", FileAccess.READ)
 	var line = csv.get_csv_line()
 	line = csv.get_csv_line() # 1行目はヘッダーなので読み飛ばす
 
