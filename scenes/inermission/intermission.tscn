@@ -39,6 +39,7 @@ position = Vector2(-458, -464)
 block_overlay = false
 
 [node name="nekosan" parent="." instance=ExtResource("17_6po0q")]
+unique_name_in_owner = true
 visible = false
 z_index = 500
 position = Vector2(-23, 0)

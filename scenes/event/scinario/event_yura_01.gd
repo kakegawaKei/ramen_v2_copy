@@ -18,10 +18,10 @@ func main():
 			await say("[yura]", "e1_selection1_2_yura_answer")
 			
 	await say("[yura]", "e1_yura4")
+	show_illust("02")
 	await say("[yura]", "e1_yura5")
 	
-	show_illust("02")
-	await say("[yura]", "e1_yura6")
+	#await say("[yura]", "e1_yura6")
 	
 	ans = await select(["e1_selection2_1", "e1_selection2_2"])
 	match ans:

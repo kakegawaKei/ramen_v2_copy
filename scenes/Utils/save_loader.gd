@@ -10,7 +10,7 @@ static var dir_path := ProjectSettings.globalize_path("user://savedata")
 # 保存フォルダ内の save_*.json を列挙して、最新だけ読み込む
 	
 
-static func load_latest_save():
+static func load_latest_save(running_data_only = true):
 	var latest := _find_latest_save_file(dir_path)
 	if latest == "":
 		push_warning("No save_*.json found in: %s" % dir_path)
@@ -18,7 +18,7 @@ static func load_latest_save():
 	var save_data_group = _load_json(latest)
 	print_debug("save_data_loaded:"+latest)
 	
-	if save_data_group["metadata"]["run_state"] != "RUNNING":
+	if running_data_only and save_data_group["metadata"]["run_state"] != "RUNNING":
 		return null
 	return find_lates_savedata_from_group(save_data_group)
 	

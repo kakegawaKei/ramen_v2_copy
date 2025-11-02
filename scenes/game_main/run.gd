@@ -26,10 +26,10 @@ func init():
 	#skill_id_list["s_dummy_focus"] = 10
 	
 	for i in range(1, last_stage_idx+1):
-		if i <= 2:
+		if i <= 1:
 			stage_colors[i] = "all"
 		else:
-			stage_colors[i] = Util.random_choice_array(GameSetting.topping_colors + ["all"])
+			stage_colors[i] = Util.random_choice_array(GameSetting.topping_colors+GameSetting.topping_colors+GameSetting.topping_colors + ["all"])
 		
 
 func load_save_data(data):

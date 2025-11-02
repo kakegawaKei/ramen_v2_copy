@@ -56,6 +56,10 @@ func trigger_end_stage():
 	if GameState.run.is_cleared or GameState.run.is_game_over:
 		await launch_event("thank_you_for_playing")
 
+func trigger_start_intermission():
+	if GameState.run.stage_idx == 2:
+		await launch_event("event_tutorial","event_tutorial_intermission")
+		
 func cleanup():
 	if current_event:
 		current_event.queue_free()

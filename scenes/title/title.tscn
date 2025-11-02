@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cbta54v4f58df" path="res://scenes/ui/common_window.tscn" id="11_hgyff"]
 [ext_resource type="Texture2D" uid="uid://c6c4fhtx5b1ip" path="res://assets/my_assets/images/kitchen/trash.png" id="12_awdk6"]
 [ext_resource type="PackedScene" uid="uid://cgsgxjt3pclnx" path="res://scenes/ui/nekosan.tscn" id="12_ucj5f"]
-[ext_resource type="Texture2D" uid="uid://fy0dd3ntoj84" path="res://assets/my_assets/images/title/logo.png" id="13_7uqqr"]
+[ext_resource type="Texture2D" uid="uid://daqitao6t02vs" path="res://assets/my_assets/images/title/logo_jp.png" id="13_rtgr4"]
 [ext_resource type="PackedScene" uid="uid://be02ow7wosnqu" path="res://scenes/ui/game_start_button.tscn" id="14_784tc"]
 [ext_resource type="Script" uid="uid://b0n8nyr0tuntd" path="res://scenes/ui/game_start_button.gd" id="15_rtgr4"]
 
@@ -87,10 +87,25 @@ region_enabled = true
 region_rect = Rect2(24, 159, 331, 424)
 
 [node name="title" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(531, 295)
-texture = ExtResource("13_7uqqr")
+position = Vector2(639, 448)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_rtgr4")
 
 [node name="GameStartButton" parent="." instance=ExtResource("14_784tc")]
 position = Vector2(1033, 817)
 script = ExtResource("15_rtgr4")
+
+[node name="user_id" type="Label" parent="."]
+offset_left = 1278.0
+offset_top = 1030.0
+offset_right = 1870.0
+offset_bottom = 1078.0
+theme_override_font_sizes/font_size = 24
+text = "最後にプレイされた方のアンケートIDは　1234　です"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 280.0
+offset_top = 720.0
+offset_right = 363.0
+offset_bottom = 768.0
+text = "Ver.α"

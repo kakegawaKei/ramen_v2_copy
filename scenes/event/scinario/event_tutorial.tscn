@@ -1,74 +1,16 @@
-[gd_scene load_steps=6 format=3 uid="uid://hh2sles10783"]
+[gd_scene load_steps=5 format=3 uid="uid://hh2sles10783"]
 
 [ext_resource type="Script" uid="uid://ccyaqotyxvgj" path="res://scenes/event/scinario/event_tutorial.gd" id="1_aiqyh"]
-[ext_resource type="Texture2D" uid="uid://me1nnq58yq2d" path="res://assets/my_assets/images/event/nekosan_01.png" id="2_pi6am"]
 [ext_resource type="PackedScene" uid="uid://24xgw7ylys7g" path="res://scenes/event/ui/serif_box.tscn" id="3_pi6am"]
-[ext_resource type="Texture2D" uid="uid://d2nsmi1sd7qaj" path="res://assets/my_assets/images/event/nekosan_03.png" id="3_ri6l8"]
-[ext_resource type="Texture2D" uid="uid://bel0ek25wbhnm" path="res://assets/my_assets/images/icons/card_icons.png" id="4_bspqg"]
+[ext_resource type="PackedScene" uid="uid://cgsgxjt3pclnx" path="res://scenes/ui/nekosan.tscn" id="4_bspqg"]
+[ext_resource type="PackedScene" uid="uid://dgvj82han88mq" path="res://scenes/ui/click_stopper.tscn" id="6_hvd7x"]
 
 [node name="EventTutorial" type="Node2D"]
 script = ExtResource("1_aiqyh")
 
+[node name="ClickStopper" parent="." instance=ExtResource("6_hvd7x")]
+
 [node name="SerifBox" parent="." instance=ExtResource("3_pi6am")]
 position = Vector2(658, 266)
 
-[node name="nekosan" type="Node2D" parent="."]
-
-[node name="Sprite2D" type="Sprite2D" parent="nekosan"]
-position = Vector2(293, 635)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_ri6l8")
-region_enabled = true
-region_rect = Rect2(0, 171, 1230, 1821)
-
-[node name="Sprite2D2" type="Sprite2D" parent="nekosan"]
-position = Vector2(129, 527)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_ri6l8")
-region_enabled = true
-region_rect = Rect2(2355, 928, 158, 132)
-
-[node name="Sprite2D3" type="Sprite2D" parent="nekosan"]
-position = Vector2(319, 869)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_ri6l8")
-region_enabled = true
-region_rect = Rect2(2355, 928, 158, 132)
-
-[node name="arm" type="Node2D" parent="nekosan"]
-
-[node name="normal" type="Sprite2D" parent="nekosan/arm"]
-position = Vector2(561, 1168)
-rotation = 0.261502
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_pi6am")
-region_enabled = true
-region_rect = Rect2(1652, 894, 452, 744)
-
-[node name="throw_heart1" type="Node2D" parent="nekosan/arm"]
-visible = false
-position = Vector2(-103, -41)
-
-[node name="normal2" type="Sprite2D" parent="nekosan/arm/throw_heart1"]
-position = Vector2(561, 1168)
-rotation = 0.261502
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_pi6am")
-region_enabled = true
-region_rect = Rect2(1652, 894, 452, 744)
-
-[node name="heart" type="Sprite2D" parent="nekosan/arm/throw_heart1"]
-position = Vector2(645, 975)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("4_bspqg")
-region_enabled = true
-region_rect = Rect2(39, 810, 195, 176)
-
-[node name="throw_heart2" type="Sprite2D" parent="nekosan/arm"]
-visible = false
-position = Vector2(652, 1129)
-rotation = 0.898772
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_pi6am")
-region_enabled = true
-region_rect = Rect2(1652, 894, 452, 744)
+[node name="nekosan" parent="." instance=ExtResource("4_bspqg")]

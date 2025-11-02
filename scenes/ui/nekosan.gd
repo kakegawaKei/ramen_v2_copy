@@ -3,7 +3,6 @@ extends Node2D
 
 func _ready():
 	EventBus.start_fever.connect(_on_start_fever)
-	EventBus.game_state_change.connect(_on_game_state_change)
 	visible = false
 	$SerifBoxMini.visible = false
 	$SerifBox.visible = false
@@ -24,15 +23,11 @@ func do_gj():
 	$gj.visible = false
 	visible = false
 	
-func _on_game_state_change(state):
-	match state:
-		GameState.State.INTERMISSION:
-			visible = true
-			var serif = Util.random_choice_array(["nekosan_shop_incoming1","nekosan_shop_incoming2","nekosan_shop_incoming3"])
-			await get_tree().create_timer(GameSetting.aBeat*4).timeout
-			say("[nekosan]",serif)
-		_:
-			visible = false
+func trigger_start_intermission():
+	visible = true
+	var serif = Util.random_choice_array(["nekosan_shop_incoming1","nekosan_shop_incoming2","nekosan_shop_incoming3"])
+	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	say("[nekosan]",serif)
 
 var facial_priority = 0 
 func face(target,priority):

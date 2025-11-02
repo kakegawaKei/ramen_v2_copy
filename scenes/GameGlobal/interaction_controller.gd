@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 
 enum State { IDLE, PLAYING, STAGE_RESULT, INTERMISSION,CARD_PLAIED,WAIT_FOR_CLICK_SOMEWHERE,EVENT,BUYING_EFFECT }
 var state: State = State.IDLE
@@ -69,7 +69,14 @@ func hold_dragging_card(card):
 	drag_offset = card.global_position - card.get_global_mouse_position()
 	dragging_card.origin = card.global_position
 	card.z_index += 10
+	
+	
+	if dragging_card.get_parent().has_method("child_is_held"):
+		dragging_card.get_parent().child_is_held(card)
+	
 	EventBus.pointer_hold_item.emit(card)
+	
+	
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if dragging_card and event is InputEventMouseMotion:

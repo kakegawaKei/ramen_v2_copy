@@ -19,7 +19,7 @@ var showing_score_bonus:
 		
 var score_bonus = 0
 var ar_on = false
-
+var lock_for_drag = false
 var _override_colors = []
 var override_colors:
 	set(v):

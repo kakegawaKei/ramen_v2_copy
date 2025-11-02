@@ -3,7 +3,6 @@ extends Node2D
 var windows 
 func _ready():
 	
-	EventBus.game_state_change.connect(_on_game_state_change)
 	EventBus.try_to_buy.connect(_on_try_to_buy)
 	EventBus.order_remove_holding_pack_view.connect(_on_order_remove_holding_pack_view)
 	windows = [$shop_windows/cash,$shop_windows/shop,$shop_windows/Status,$shop_windows/calender,$shop_windows/next_stage]
@@ -20,14 +19,11 @@ func _ready():
 		GameState.set_state(GameState.State.INTERMISSION)
 		#_on_game_state_change(null)
 	#ここまで
-		
-func _on_game_state_change(state):
-	InteractionController.set_state(InteractionController.State.INTERMISSION)
 	
+	call_deferred("init")
 		
-	init()
-	
 func init():
+	InteractionController.set_state(InteractionController.State.IDLE)
 	init_next_stage()
 	init_shop()
 	init_calender()
@@ -42,6 +38,12 @@ func init():
 		var tween = create_tween()
 		tween.tween_property(w, "global_position",v, GameSetting.aBeat/4)
 		await get_tree().create_timer(GameSetting.aBeat/8).timeout
+		
+	await EventManager.trigger_start_intermission()
+	
+	InteractionController.set_state(InteractionController.State.INTERMISSION)
+	%nekosan.trigger_start_intermission()
+	
 
 func init_calender():
 	var text = $shop_windows/calender/yura.text

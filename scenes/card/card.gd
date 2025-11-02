@@ -8,8 +8,9 @@ var type = Type.NONE
 var is_selectable = true
 var place :CardPlace
 var is_moving = false
-var lock_for_drag = true
 var lock_for_move = false
+
+
 func _ready():	
 	type = Type.TOPPING
 

@@ -69,7 +69,9 @@ region_enabled = true
 region_rect = Rect2(1652, 894, 452, 744)
 
 [node name="SerifBox" parent="." instance=ExtResource("3_frmq3")]
+z_index = 10
 position = Vector2(681, 256)
 
 [node name="SerifBoxMini" parent="." instance=ExtResource("4_frmq3")]
+z_index = 10
 position = Vector2(101, 223)

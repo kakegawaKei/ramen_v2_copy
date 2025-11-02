@@ -1,4 +1,4 @@
-extends DraggingArea
+extends Area2D
 class_name PlayArea
 
 var type
@@ -62,6 +62,7 @@ func put_draggable(new_card, initial_position= global_position):
 	InteractionController.set_state(InteractionController.State.CARD_PLAIED)
 	#calc_effect()
 	card_playing_queue.append(new_card)
+	
 	if aleardy_put_draggable_is_running:
 		new_card.global_position = $card_queue_pos.global_position + Vector2(30,30) * card_playing_queue.size()
 					
