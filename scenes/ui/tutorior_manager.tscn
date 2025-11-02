@@ -13,7 +13,7 @@ shader_parameter/outer_radius = 0.9
 shader_parameter/min_saturation = 1.0
 shader_parameter/edge_softness = 1.0
 
-[node name="TutoriorManager" type="Node2D"]
+[node name="TutoriorManager" type="Node2D" groups=["tutorior_manager"]]
 script = ExtResource("1_y3luv")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -429,16 +429,16 @@ region_enabled = true
 region_rect = Rect2(2831, 92, 786, 540)
 
 [node name="Label" type="RichTextLabel" parent="fever/1"]
-offset_left = 868.0
+offset_left = 832.0
 offset_top = 5.0
-offset_right = 1318.0
+offset_right = 1312.0
 offset_bottom = 245.0
 mouse_filter = 2
 bbcode_enabled = true
 text = "[img={width:48, valign:center}]res://texture/card/icon_heart.tres[/img]好評を三つ集めると
 以後の注文の属性が
 「[img={width:48, valign:center}]res://texture/card/icon_color_all.tres[/img]お任せ」になり
-最初の具材の属性が自由になる"
+最初の盛付けは属性を無視できる"
 fit_content = true
 
 [node name="arrow" type="Sprite2D" parent="fever/1"]
@@ -458,9 +458,9 @@ region_rect = Rect2(2650, 1342, 250, 237)
 
 [node name="Label2" type="Label" parent="fever/1"]
 offset_left = 1227.0
-offset_top = 189.0
+offset_top = 197.0
 offset_right = 1483.0
-offset_bottom = 339.0
+offset_bottom = 347.0
 text = ">>click"
 
 [node name="shaderEffect" type="ColorRect" parent="."]

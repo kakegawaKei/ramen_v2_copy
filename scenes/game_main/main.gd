@@ -277,7 +277,7 @@ func exit_custmer(customer_result):
 	return
 	
 func refill_hands():
-	var a = GameState.stage.get_num_initial_hand() - GameState.hands().cards.size()
+	var a = GameState.stage.get_num_initial_hand() - GameState.hands().card_num()
 	if a <= 0 :
 		return
 	for i in a:

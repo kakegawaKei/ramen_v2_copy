@@ -57,6 +57,8 @@ func trigger_end_stage():
 		await launch_event("thank_you_for_playing")
 
 func trigger_start_intermission():
+	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
+		return
 	if GameState.run.stage_idx == 2:
 		await launch_event("event_tutorial","event_tutorial_intermission")
 		

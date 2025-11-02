@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ccyaqotyxvgj" path="res://scenes/event/scinario/event_tutorial.gd" id="1_aiqyh"]
 [ext_resource type="PackedScene" uid="uid://24xgw7ylys7g" path="res://scenes/event/ui/serif_box.tscn" id="3_pi6am"]
-[ext_resource type="PackedScene" uid="uid://cgsgxjt3pclnx" path="res://scenes/ui/nekosan.tscn" id="4_bspqg"]
+[ext_resource type="PackedScene" uid="uid://dh0rnwc6i456s" path="res://scenes/ui/nekosan_pupet.tscn" id="4_bspqg"]
 [ext_resource type="PackedScene" uid="uid://dgvj82han88mq" path="res://scenes/ui/click_stopper.tscn" id="6_hvd7x"]
 
 [node name="EventTutorial" type="Node2D"]
@@ -12,5 +12,14 @@ script = ExtResource("1_aiqyh")
 
 [node name="SerifBox" parent="." instance=ExtResource("3_pi6am")]
 position = Vector2(658, 266)
+
+[node name="ColorRect2" type="ColorRect" parent="SerifBox"]
+z_index = -1
+offset_left = -68.0
+offset_top = -40.0
+offset_right = -28.0
+scale = Vector2(21.4671, 9.82439)
+mouse_filter = 2
+color = Color(0.25, 0.25, 0.25, 0.945098)
 
 [node name="nekosan" parent="." instance=ExtResource("4_bspqg")]

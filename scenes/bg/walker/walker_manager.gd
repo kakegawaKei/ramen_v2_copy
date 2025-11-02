@@ -5,6 +5,7 @@ var acting_walkers = []
 
 func _ready():
 	call_deferred("loop")
+	call_deferred("loop_car")
 	readied_walkers = [$walker]#,$walker2,$walker3]
 	
 func loop():
@@ -29,6 +30,7 @@ func loop():
 				dir_arr = shuffle(dir_arr)
 			
 		counter+= 1
+			#
 			#
 	#while true:
 		#
@@ -84,3 +86,40 @@ func _swap(arr,x,y):
 	var tmp = arr[x]
 	arr[x] = arr[y]
 	arr[y] = tmp
+	
+	
+func loop_car():
+	var next_timing = randi_range(15,30)
+	var counter = 0
+	var dir_arr = [true,true,false,false]
+	
+	var orig  = $car.global_position
+			
+	dir_arr = shuffle(dir_arr)
+	var dir_idx = 0
+	while get_tree():
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+
+		if counter >= next_timing :
+			print_debug("launch_car")
+			var tween = create_tween()
+			
+			if dir_arr[dir_idx]:
+				#左向き
+				await tween.tween_property($car, "global_position", orig - Vector2(1920*2,0), GameSetting.aBeat*3).finished
+			else:
+				$car.global_position -= Vector2(1920*2,0)
+				await tween.tween_property($car, "global_position", orig , GameSetting.aBeat*3).finished
+				
+			if not get_tree():
+				break
+			$car.global_position = orig
+				
+			counter = 0
+			next_timing = randi_range(15,30)
+			dir_idx += 1
+			if dir_idx >= dir_arr.size():
+				dir_idx = 0
+				dir_arr = shuffle(dir_arr)
+
+		counter+= 1

@@ -168,7 +168,7 @@ func skill_activate(trigger_card:ToppingCard):
 			GameState.stage.add_hand_limit(lv*x+a)
 		"give_score_mult_to_card":
 			await fire_icon(trigger_card)
-			trigger_card.mult_score_mult(x*lv+a)
+			trigger_card.mult_score_mult( (x*lv+a)/100.0+1.0)
 			
 		"unique_give_score_from_trashed_card":
 			var target 
@@ -287,7 +287,7 @@ func get_desc(one_lv_up = false):
 	return nm_lv + "\n"+desc_f
 	
 func selling_price()->int:
-	return 50
+	return GameSetting.skill_price
 
 func my_copy():
 	var d = Loader.skill_loader.create_skill(skill_id)

@@ -67,6 +67,7 @@ func on_clicked(event: InputEvent) -> void:
 		# クリック情報を作ってEventBus経由で通知
 		var local_pos := to_local(event.position)
 		origin_rotation = rotation
+		original_parent = get_parent()
 		EventBus.draggable_clicked.emit(self, ClickInfo.from_mouse_event(event, local_pos))
 		print_debug("clicked")
 	elif event is InputEventMouseButton and not event.pressed:
@@ -139,7 +140,7 @@ func consume():
 	return
 	
 func get_score():
-	return (data.score + score_bonus) * score_mult
+	return floori((data.score + score_bonus) * score_mult)
 func get_showing_score():
 	return (data.score + showing_score_bonus) * score_mult
 	
@@ -179,13 +180,19 @@ func add_score_bonus(bonus):
 	#score_bonus = a
 
 
+var original_parent = null
 func back_to_origin():
-	
-	move_to(origin, GameSetting.aBeat/4,origin_rotation)
-	lock_for_drag = false
+	print("MY PARENT IS ",original_parent)
+	if original_parent is CardPlace:
+		original_parent.add_card(self, global_position, false)
+	else:
+		move_to(origin, GameSetting.aBeat/4,origin_rotation)
+		lock_for_drag = false
 
 func leave_current_loccation():
-	get_parent().remove_card(self)		
+	if get_parent().has_method("leave_card"):
+		get_parent().leave_card(self)
+	get_parent().remove_card(self)
 
 func rarity():
 	return data.rarity

@@ -16,6 +16,7 @@ func main():
 	$nekosan/face/normal.visible = false
 	$nekosan/face/money.visible = true
 	await say("[nekosan]", "tutorial2_05")
+	$nekosan.visible = false
 	end()
 	
 

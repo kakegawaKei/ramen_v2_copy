@@ -1,10 +1,11 @@
-[gd_scene load_steps=32 format=3 uid="uid://dvqa8hb5bnv5v"]
+[gd_scene load_steps=33 format=3 uid="uid://dvqa8hb5bnv5v"]
 
 [ext_resource type="Script" uid="uid://djwvxylirl5gh" path="res://scenes/game_main/main.gd" id="1_n7h7b"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_23prw"]
 [ext_resource type="PackedScene" uid="uid://txix3stk3asb" path="res://scenes/Utils/fps_indicator.tscn" id="3_7vl8c"]
 [ext_resource type="Texture2D" uid="uid://cjxbyjid4ipvv" path="res://assets/my_assets/images/kitchen/bg/main_noren.png" id="3_e2joy"]
 [ext_resource type="PackedScene" uid="uid://bsiphea66abw8" path="res://scenes/bg/walker/walker_manager.tscn" id="3_hekmw"]
+[ext_resource type="Texture2D" uid="uid://mwi0kwr8wgj6" path="res://assets/my_assets/images/kitchen/bg/main_back_object.png" id="3_nbph8"]
 [ext_resource type="Script" uid="uid://ch5lhrx4dvxi6" path="res://scenes/kitchen/kitchen.gd" id="4_ap21y"]
 [ext_resource type="PackedScene" uid="uid://6clhpbfrjub1" path="res://scenes/card/CardPlace.tscn" id="5_bm8ic"]
 [ext_resource type="Texture2D" uid="uid://bgkpgke003bdu" path="res://assets/my_assets/images/kitchen/bg/main_table.png" id="5_fsjup"]
@@ -47,10 +48,16 @@ shader_parameter/edge_softness = 1.0
 script = ExtResource("1_n7h7b")
 
 [node name="bg_back" type="Sprite2D" parent="."]
-z_index = -10
+z_index = -15
 position = Vector2(960, 540)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_23prw")
+
+[node name="bg_back2" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_nbph8")
 
 [node name="walker_manager" parent="." instance=ExtResource("3_hekmw")]
 z_index = -9
@@ -63,9 +70,11 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_e2joy")
 
 [node name="FpsIndicator" parent="." instance=ExtResource("3_7vl8c")]
-visible = false
+z_index = 1000
 offset_right = 51.0
 offset_bottom = 23.0
+mouse_filter = 0
+text = "FPS"
 
 [node name="bg_customer_table" type="Sprite2D" parent="."]
 position = Vector2(960, 540)
@@ -212,6 +221,7 @@ visible = false
 
 [node name="TutoriorManager" parent="." instance=ExtResource("27_agcxu")]
 unique_name_in_owner = true
+visible = false
 z_index = 100
 
 [node name="shaderEffect" type="ColorRect" parent="."]

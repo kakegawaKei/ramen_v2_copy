@@ -29,6 +29,7 @@ func throw_heart():
 	await GameState.stage.add_fever_lv(num)
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	await get_tree().create_timer(GameSetting.aBeat).timeout
-	await %TutoriorManager.tutorior_fever()
+	await get_tree().get_first_node_in_group("tutorior_manager").tutorior_fever()
 
 	return
+	

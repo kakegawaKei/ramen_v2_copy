@@ -28,9 +28,9 @@ region_rect = Rect2(45, 52, 1122, 575)
 [node name="RichTextLabel" type="RichTextLabel" parent="."]
 custom_minimum_size = Vector2(320, 170)
 offset_left = 34.0
-offset_top = 17.0
+offset_top = 9.0
 offset_right = 484.0
-offset_bottom = 237.0
+offset_bottom = 249.0
 mouse_filter = 2
 theme = ExtResource("2_hylyb")
 bbcode_enabled = true

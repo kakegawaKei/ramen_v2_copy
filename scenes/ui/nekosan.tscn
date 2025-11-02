@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cgsgxjt3pclnx"]
+[gd_scene load_steps=8 format=3 uid="uid://cgsgxjt3pclnx"]
 
 [ext_resource type="Script" uid="uid://fwoikwdjqxpk" path="res://scenes/ui/nekosan.gd" id="1_7qljk"]
 [ext_resource type="Texture2D" uid="uid://me1nnq58yq2d" path="res://assets/my_assets/images/event/nekosan_01.png" id="2_frmq3"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cs1wx2yhofgu1" path="res://assets/my_assets/images/event/nekosan_02.png" id="3_j7byb"]
 [ext_resource type="PackedScene" uid="uid://bwwo3d0dikffo" path="res://scenes/event/ui/serif_box_mini.tscn" id="4_frmq3"]
 [ext_resource type="Texture2D" uid="uid://d2nsmi1sd7qaj" path="res://assets/my_assets/images/event/nekosan_03.png" id="4_wg1ox"]
+[ext_resource type="Texture2D" uid="uid://dh6gh16twuo6v" path="res://texture/card/icon_heart.tres" id="7_5bwsp"]
 
 [node name="nekosan" type="Node2D"]
 z_index = 1000
@@ -46,21 +47,26 @@ texture = ExtResource("4_wg1ox")
 region_enabled = true
 region_rect = Rect2(0, 171, 1230, 1821)
 
-[node name="Sprite2D2" type="Sprite2D" parent="face/normal"]
-position = Vector2(129, 527)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("4_wg1ox")
-region_enabled = true
-region_rect = Rect2(2355, 928, 158, 132)
+[node name="SerifBox" parent="." instance=ExtResource("3_frmq3")]
+z_index = 10
+position = Vector2(681, 256)
 
-[node name="Sprite2D3" type="Sprite2D" parent="face/normal"]
-position = Vector2(319, 869)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("4_wg1ox")
-region_enabled = true
-region_rect = Rect2(2355, 928, 158, 132)
+[node name="ColorRect2" type="ColorRect" parent="SerifBox"]
+z_index = -1
+offset_left = -68.0
+offset_top = -40.0
+offset_right = -28.0
+scale = Vector2(21.4671, 9.82439)
+mouse_filter = 2
+color = Color(0.25, 0.25, 0.25, 0.945098)
 
-[node name="Sprite2D2" type="Sprite2D" parent="."]
+[node name="SerifBoxMini" parent="." instance=ExtResource("4_frmq3")]
+z_index = 10
+position = Vector2(101, 223)
+
+[node name="arm" type="Node2D" parent="."]
+
+[node name="normal" type="Sprite2D" parent="arm"]
 position = Vector2(368, 1172)
 rotation = 0.261502
 scale = Vector2(0.5, 0.5)
@@ -68,10 +74,28 @@ texture = ExtResource("2_frmq3")
 region_enabled = true
 region_rect = Rect2(1652, 894, 452, 744)
 
-[node name="SerifBox" parent="." instance=ExtResource("3_frmq3")]
-z_index = 10
-position = Vector2(681, 256)
+[node name="throw_heart2" type="Sprite2D" parent="arm"]
+visible = false
+position = Vector2(722, 1109)
+rotation = 0.261502
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_frmq3")
+region_enabled = true
+region_rect = Rect2(1652, 894, 452, 744)
 
-[node name="SerifBoxMini" parent="." instance=ExtResource("4_frmq3")]
-z_index = 10
-position = Vector2(101, 223)
+[node name="throw_heart1" type="Node2D" parent="arm"]
+visible = false
+
+[node name="throw_heart1" type="Sprite2D" parent="arm/throw_heart1"]
+position = Vector2(548, 1147)
+rotation = 0.261502
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_frmq3")
+region_enabled = true
+region_rect = Rect2(1652, 894, 452, 744)
+
+[node name="heart" type="Sprite2D" parent="arm/throw_heart1"]
+z_index = 1
+position = Vector2(643, 999)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_5bwsp")

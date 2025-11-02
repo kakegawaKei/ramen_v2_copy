@@ -73,10 +73,10 @@ func put_draggable(new_card, initial_position= global_position):
 		var card = card_playing_queue.pop_front()
 		var sucseed_to_play = await _put_draggable(card)
 		if not sucseed_to_play:
-			for c in card_playing_queue + [card]:
+			for c in [card] + card_playing_queue:
 				c.lock_for_move = false
 				c.lock_for_drag = false
-			GameState.hands()._align_cards(false)
+				c.back_to_origin()
 			card_playing_queue = []
 			
 		

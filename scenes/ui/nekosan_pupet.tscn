@@ -1,0 +1,80 @@
+[gd_scene load_steps=5 format=3 uid="uid://dh0rnwc6i456s"]
+
+[ext_resource type="Texture2D" uid="uid://me1nnq58yq2d" path="res://assets/my_assets/images/event/nekosan_01.png" id="2_68sw4"]
+[ext_resource type="Texture2D" uid="uid://cs1wx2yhofgu1" path="res://assets/my_assets/images/event/nekosan_02.png" id="3_qf7x4"]
+[ext_resource type="Texture2D" uid="uid://d2nsmi1sd7qaj" path="res://assets/my_assets/images/event/nekosan_03.png" id="4_t2ax6"]
+[ext_resource type="Texture2D" uid="uid://dh6gh16twuo6v" path="res://texture/card/icon_heart.tres" id="7_b61w3"]
+
+[node name="nekosan_pupet" type="Node2D"]
+z_index = 1000
+
+[node name="gj" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(654, 355)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_68sw4")
+region_enabled = true
+region_rect = Rect2(1334, 69, 726, 538)
+
+[node name="face" type="Node2D" parent="."]
+
+[node name="up" type="Sprite2D" parent="face"]
+visible = false
+position = Vector2(293, 635)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_68sw4")
+region_enabled = true
+region_rect = Rect2(0, 171, 1230, 1821)
+
+[node name="money" type="Sprite2D" parent="face"]
+visible = false
+position = Vector2(293, 635)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_qf7x4")
+region_enabled = true
+region_rect = Rect2(0, 171, 1230, 1821)
+
+[node name="normal" type="Node2D" parent="face"]
+
+[node name="Sprite2D" type="Sprite2D" parent="face/normal"]
+position = Vector2(293, 635)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_t2ax6")
+region_enabled = true
+region_rect = Rect2(0, 171, 1230, 1821)
+
+[node name="arm" type="Node2D" parent="."]
+
+[node name="normal" type="Sprite2D" parent="arm"]
+position = Vector2(368, 1172)
+rotation = 0.261502
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_68sw4")
+region_enabled = true
+region_rect = Rect2(1652, 894, 452, 744)
+
+[node name="throw_heart2" type="Sprite2D" parent="arm"]
+visible = false
+position = Vector2(722, 1109)
+rotation = 0.261502
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_68sw4")
+region_enabled = true
+region_rect = Rect2(1652, 894, 452, 744)
+
+[node name="throw_heart1" type="Node2D" parent="arm"]
+visible = false
+
+[node name="throw_heart1" type="Sprite2D" parent="arm/throw_heart1"]
+position = Vector2(548, 1147)
+rotation = 0.261502
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_68sw4")
+region_enabled = true
+region_rect = Rect2(1652, 894, 452, 744)
+
+[node name="heart" type="Sprite2D" parent="arm/throw_heart1"]
+z_index = 1
+position = Vector2(643, 999)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_b61w3")
