@@ -54,7 +54,6 @@ var boss_mult_default = 1.5
 var initial_cash = 30
 var initial_cash_default = 30
 
-var tutorial_active = true
 
 var tutorior_card_set = ["t_tamago","t_icecream","t_aona","t_atuage"]
 var tutorior_card_set_2 = ["t_icecream","t_sheet","t_aona","t_atuage","t_atuage","t_tamago","t_tamago"]
@@ -74,6 +73,8 @@ var colors = {
 #var cheat_skip_first_stage = false
 #var cheat_always_fever = true
 
+
+var tutorial_active = true
 
 var debug_mode  = false
 var cheat_all_cards_are_wild = false

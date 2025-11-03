@@ -75,6 +75,7 @@ region_rect = Rect2(896, 512, 128, 128)
 visible = false
 position = Vector2(5.96046e-08, -1)
 scale = Vector2(0.2, 0.2)
+overlay_active = false
 
 [node name="dur1" type="Sprite2D" parent="."]
 visible = false

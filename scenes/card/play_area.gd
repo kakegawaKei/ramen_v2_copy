@@ -119,12 +119,12 @@ func set_customer_card(new_card):
 func play_card(card:ToppingCard):	
 	
 	card.z_index += 150
-	await GameState.skill_manager().just_before_card_play(card)
 	await card.ready_to_opening()
 	
 	await get_tree().create_timer(GameSetting.aBeat/2).timeout
 	for e in stocked_effects:
 		await e.apply_effect_to_card(card)
+	await GameState.skill_manager().just_before_card_play(card)
 	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
 	await card.consume()
 	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
