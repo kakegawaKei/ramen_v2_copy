@@ -22,7 +22,7 @@ func init():
 	if GameSetting.cheat_initial_skill.size() > 0:
 		skill_id_list= GameSetting.cheat_initial_skill
 	#skill_id_list["s_dummy_cqc"] = 10
-	#skill_id_list["s_dummy_marksman"] = 10
+	skill_id_list["s_dummy_marksman"] = 10
 	#skill_id_list["s_dummy_focus"] = 10
 	
 	for i in range(1, last_stage_idx+1):

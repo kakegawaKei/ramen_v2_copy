@@ -37,7 +37,7 @@ func put_draggable(item:SellingItem, initial_position= global_position):
 	
 	get_parent().deck_update()
 	await get_tree().create_timer(GameSetting.aBeat*1).timeout
-	await get_tree().create_timer(GameSetting.aBeat*4).timeout
+	await get_tree().create_timer(GameSetting.aBeat*2).timeout
 	get_parent().close()
 	lock = false
 	#get_parent().pack.queue_free()
