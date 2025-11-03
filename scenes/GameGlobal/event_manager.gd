@@ -56,6 +56,10 @@ func trigger_end_stage():
 	if GameState.run.is_cleared or GameState.run.is_game_over:
 		await launch_event("thank_you_for_playing")
 
+func trigger_start_intermission_just_after():
+	if GameState.run.stage_idx == 2:
+		await launch_event("event_skip_stasges_for_tgd")
+	
 func trigger_start_intermission():
 	if GameSetting.cheat_all_event_off and GameSetting.debug_mode:
 		return

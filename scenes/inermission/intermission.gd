@@ -23,6 +23,9 @@ func _ready():
 	call_deferred("init")
 		
 func init():
+	
+	await EventManager.trigger_start_intermission_just_after()
+	
 	InteractionController.set_state(InteractionController.State.IDLE)
 	init_next_stage()
 	init_shop()

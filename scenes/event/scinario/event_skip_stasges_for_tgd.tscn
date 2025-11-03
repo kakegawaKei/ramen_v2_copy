@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgr65sp7pdubf"]
+
+[ext_resource type="Script" uid="uid://5ue0kasgtfi1" path="res://scenes/event/scinario/event_skip_stasges_for_tgd.gd" id="1_d7ge2"]
+[ext_resource type="PackedScene" uid="uid://dmx5a8dhxeygm" path="res://scenes/event/ui/serif_box_tall.tscn" id="2_d7ge2"]
+
+[node name="EventSkipStasgesForTgd" type="Node2D"]
+script = ExtResource("1_d7ge2")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(48.7747, 27.5931)
+color = Color(0.12, 0.12, 0.12, 0.882353)
+
+[node name="SerifBox" parent="." instance=ExtResource("2_d7ge2")]
+position = Vector2(614, 228)
