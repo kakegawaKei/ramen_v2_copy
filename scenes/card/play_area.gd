@@ -120,7 +120,6 @@ func play_card(card:ToppingCard):
 	
 	card.z_index += 150
 	await GameState.skill_manager().just_before_card_play(card)
-	GameState.current_ramen.alert_for_apply_topping(card)
 	await card.ready_to_opening()
 	
 	await get_tree().create_timer(GameSetting.aBeat/2).timeout

@@ -2,7 +2,7 @@ class_name Run
 
 
 var timestamp_str
-var cash:int = 30
+var cash:int = 0
 var pack_list:Array[ToppingPack] = []
 var skill_id_list = {}
 var stage_idx:int = 1
@@ -15,6 +15,12 @@ var is_cleared = false
 
 var latest_stage_result
 
+var first_customer_req_score
+var yura_boss_mult
+var boss_mult
+var req_score_step_delta
+var initial_cash
+
 func init():
 	
 	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_common","p_balance_common"]:
@@ -22,7 +28,7 @@ func init():
 	if GameSetting.cheat_initial_skill.size() > 0:
 		skill_id_list= GameSetting.cheat_initial_skill
 	#skill_id_list["s_dummy_cqc"] = 10
-	skill_id_list["s_dummy_marksman"] = 10
+	#skill_id_list["s_dummy_marksman"] = 10
 	#skill_id_list["s_dummy_focus"] = 10
 	
 	for i in range(1, last_stage_idx+1):
@@ -30,7 +36,14 @@ func init():
 			stage_colors[i] = "all"
 		else:
 			stage_colors[i] = Util.random_choice_array(GameSetting.topping_colors+GameSetting.topping_colors+GameSetting.topping_colors + ["all"])
+			
+	first_customer_req_score = GameSetting.first_customer_req_score
+	yura_boss_mult = GameSetting.yura_boss_mult
+	boss_mult = GameSetting.boss_mult
+	req_score_step_delta = GameSetting.req_score_step_delta
+	initial_cash = GameSetting.initial_cash
 		
+	cash = initial_cash
 
 func load_save_data(data):
 	timestamp_str = data["timestamp_str"]
@@ -45,7 +58,16 @@ func load_save_data(data):
 	for key in  data["stage_colors"]:
 		stage_colors[int(key)] = data["stage_colors"][key]
 	
+	first_customer_req_score = _fetch(data,"first_customer_req_score",GameSetting.first_customer_req_score)
+	yura_boss_mult = _fetch(data,"yura_boss_mult",GameSetting.yura_boss_mult)
+	boss_mult = _fetch(data,"boss_mult",GameSetting.boss_mult)
+	initial_cash = _fetch(data,"initial_cash",GameSetting.initial_cash)
+	req_score_step_delta = _fetch(data,"req_score_step_delta",GameSetting.req_score_step_delta)
 		
+func _fetch(data,key,default):
+	if key in data:
+		return data[key]
+	return default
 func make_save_data():
 	var data = {}
 	data["cash"] = cash
@@ -57,6 +79,12 @@ func make_save_data():
 	data["pack_id_list"] = pack_id_list
 	data["stage_colors"] = stage_colors
 	data["timestamp_str"] = timestamp_str
+	
+	data["first_customer_req_score"] = first_customer_req_score
+	data["yura_boss_mult"] = yura_boss_mult
+	data["boss_mult"] = boss_mult
+	data["req_score_step_delta"] = req_score_step_delta
+	data["initial_cash"] = initial_cash
 	
 	return data
 

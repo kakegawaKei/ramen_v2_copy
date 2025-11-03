@@ -375,7 +375,6 @@ region_enabled = true
 region_rect = Rect2(2650, 1342, 250, 237)
 
 [node name="boss" type="Node2D" parent="."]
-visible = false
 
 [node name="1" type="Node2D" parent="boss"]
 
@@ -388,17 +387,18 @@ region_rect = Rect2(3163, 746, 386, 377)
 
 [node name="messagebox" type="Sprite2D" parent="boss/1"]
 position = Vector2(1046, 83)
-scale = Vector2(0.685751, 0.267037)
+scale = Vector2(0.713121, 0.344957)
 texture = ExtResource("2_y3luv")
 region_enabled = true
 region_rect = Rect2(2831, 92, 786, 540)
 
 [node name="Label" type="Label" parent="boss/1"]
 offset_left = 836.5
-offset_top = 32.0
+offset_top = 9.0
 offset_right = 1252.5
-offset_bottom = 233.0
-text = "グルメ客に注文スコア未満の
+offset_bottom = 210.0
+text = "一日の最後に現れる
+グルメ客に注文スコア未満の
 ラーメンを出すと即、クビだ"
 
 [node name="Sprite2D4" type="Sprite2D" parent="boss/1"]
@@ -417,6 +417,7 @@ region_enabled = true
 region_rect = Rect2(2650, 1342, 250, 237)
 
 [node name="fever" type="Node2D" parent="."]
+visible = false
 
 [node name="1" type="Node2D" parent="fever"]
 position = Vector2(559, 31)

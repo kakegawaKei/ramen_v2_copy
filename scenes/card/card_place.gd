@@ -160,7 +160,7 @@ func get_size():
 
 func random_choice()->Card:
 	var map = {}
-	for c in cards:
+	for c in cards+temporary_leaving_cards:
 		map[c] = 1
 	return Util.random_choice(map,GameState.rng)
 

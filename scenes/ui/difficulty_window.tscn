@@ -1,0 +1,119 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3e2jj37d30qt"]
+
+[ext_resource type="Script" uid="uid://ccyr5b07rylc0" path="res://scenes/ui/difficulty_window.gd" id="1_jwyka"]
+
+[node name="DifficultyWindow" type="Node2D"]
+script = ExtResource("1_jwyka")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 45.0
+offset_top = 28.0
+offset_right = 523.0
+offset_bottom = 412.0
+
+[node name="cust" type="HBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/cust"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "一般客係数"
+
+[node name="Label2" type="Label" parent="VBoxContainer/cust"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "0.0"
+horizontal_alignment = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/cust"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 1
+min_value = -2.0
+max_value = 2.0
+
+[node name="boss" type="HBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/boss"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "グルメ客係数"
+
+[node name="Label2" type="Label" parent="VBoxContainer/boss"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "0.0"
+horizontal_alignment = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/boss"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 1
+min_value = 1.0
+max_value = 2.0
+step = 0.1
+value = 1.3
+
+[node name="yura" type="HBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/yura"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "ユーラ係数"
+
+[node name="Label2" type="Label" parent="VBoxContainer/yura"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "0.0"
+horizontal_alignment = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/yura"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 1
+min_value = 1.0
+max_value = 1.5
+step = 0.1
+value = 1.3
+
+[node name="cash" type="HBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/cash"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "初期所持金"
+
+[node name="Label2" type="Label" parent="VBoxContainer/cash"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "0.0"
+horizontal_alignment = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/cash"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 1
+step = 10.0
+value = 30.0
+
+[node name="button_default" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "デフォルトに戻す"
+
+[node name="button_apply" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "適用して閉じる"
+
+[node name="button_reject" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "適用せず閉じる"

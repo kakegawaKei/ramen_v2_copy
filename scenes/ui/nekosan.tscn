@@ -61,7 +61,7 @@ mouse_filter = 2
 color = Color(0.25, 0.25, 0.25, 0.945098)
 
 [node name="SerifBoxMini" parent="." instance=ExtResource("4_frmq3")]
-z_index = 10
+z_index = 2000
 position = Vector2(101, 223)
 
 [node name="arm" type="Node2D" parent="."]

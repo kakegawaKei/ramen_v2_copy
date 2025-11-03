@@ -38,7 +38,7 @@ func start_tutorior():
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	show_item($effect,true)
 	await EventBus.show_overlay_effect_icon
-	await get_tree().create_timer(GameSetting.aBeat*10).timeout
+	await get_tree().create_timer(GameSetting.aBeat*5).timeout
 	show_item($effect,false)
 	
 	#step4

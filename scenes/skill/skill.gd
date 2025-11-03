@@ -177,10 +177,10 @@ func skill_activate(trigger_card:ToppingCard):
 					target = c 
 				if c.get_score() > target.get_score():
 					target = c
-			var v = ceil(trigger_card.get_score())
+			var v = floori(trigger_card.get_score() * get_lv_x_a()/100.0)
 			if v > 0:
 				await fire_icon(target)
-				target.add_score_bonus( floori(v * get_lv_x_a()/100.0) )
+				target.add_score_bonus( v )
 				print("unique_give_score_from_trashed_card ", v)
 			
 		"unique_no_trash_card_score_boosting":
@@ -192,7 +192,7 @@ func skill_activate(trigger_card:ToppingCard):
 			GameState.current_ramen.add_topping_limit(1)
 		"unique_give_score_mult_to_ramen_from_a_number_of_same_color_cards":
 			var card_count = 0 
-			for c in GameState.hands().cards:
+			for c in GameState.hands().cards + GameState.hands().temporary_leaving_cards:
 				if c.colors[0] == trigger_card.colors[0]:
 					card_count += 1
 			if card_count > 0:

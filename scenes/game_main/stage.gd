@@ -47,11 +47,11 @@ func init(stage_id, stage_level):
 	if stage_level == 1:
 		num_customer = 3
 		
-	first_customer_req_score = GameSetting.first_customer_req_score[stage_level-1]
-	req_score_step_delta = GameSetting.req_score_step_delta[stage_level-1]
-	boss_score = ceili( 1.5 * (first_customer_req_score + req_score_step_delta * (num_customer)))
+	first_customer_req_score = GameState.run.first_customer_req_score[stage_level-1]
+	req_score_step_delta = GameState.run.req_score_step_delta[stage_level-1]
+	boss_score = ceili( GameState.run.boss_mult * (first_customer_req_score + req_score_step_delta * (num_customer)))
 	if stage_level in GameState.run.yura_days:
-		boss_score  = ceili(boss_score * 1.3)
+		boss_score  = ceili(boss_score * GameState.run.yura_boss_mult)
 	tip = (9 + stage_level) * 3
 	boss_tip = tip * 3
 	#
@@ -83,7 +83,7 @@ func create_customer_data_queue():
 		cd.colors = [colors[i]]
 		cd.target_score = first_customer_req_score + i * req_score_step_delta
 		if i >= 2:
-			cd.target_score +=  i * req_score_step_delta
+			cd.target_score +=  (i-1) * req_score_step_delta
 			
 		customer_data_queue.append(cd)
 		cd.tip = tip

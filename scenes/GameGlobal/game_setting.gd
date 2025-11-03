@@ -32,10 +32,29 @@ var world_width = 1920
 var img_idx_yura_glass_on = "yura_glass_on"
 var img_idx_yura = "yura"
 
-var first_customer_req_score = [4,5,9,16,27,42,55,70,85,100]
+var _first_customer_req_score = [4,5,9,16,27,42,55,70,85,100]
+var _first_customer_req_score_modifier = [1,1,2,3,4,4,5,6,7,8]
+var first_customer_req_score:
+	get():
+		var result = _first_customer_req_score.duplicate()
+		for i in range(result.size()):
+			result[i] += _first_customer_req_score_modifier[i] * normal_costomer_modifier
+		return result
+		
+var normal_costomer_modifier = 0
+var normal_costomer_modifier_default = 0
 var req_score_step_delta = [1,1,2,2,3,3,4,5,7,9]
 
-var tutorial_active = false
+var yura_boss_mult = 1.3
+var yura_boss_mult_default = 1.3
+
+var boss_mult = 1.5
+var boss_mult_default = 1.5
+
+var initial_cash = 30
+var initial_cash_default = 30
+
+var tutorial_active = true
 
 var tutorior_card_set = ["t_tamago","t_icecream","t_aona","t_atuage"]
 var tutorior_card_set_2 = ["t_icecream","t_sheet","t_aona","t_atuage","t_atuage","t_tamago","t_tamago"]
@@ -66,3 +85,50 @@ var cheat_always_fever = false
 var cheat_all_target_score_is_one = false
 var cheat_one_customer_per_stagge = false
 var cheat_all_event_off = false
+
+
+static var dir_path := ProjectSettings.globalize_path("user://game_setting")
+static var file_name = "setting.json"
+static func _join(dir_path: String, fname: String) -> String:
+	if dir_path.ends_with("/") or dir_path.ends_with("\\"):
+		return dir_path + fname
+	return dir_path + "/" + fname
+	
+func _ready() -> void:
+	load_data()
+	
+func save():
+
+	# データ整形
+	var path = _join(dir_path, file_name)
+		
+	if not DirAccess.dir_exists_absolute(dir_path):
+		DirAccess.make_dir_recursive_absolute(dir_path)
+		
+	var data = {}
+	data["normal_costomer_modifier"] = normal_costomer_modifier
+	data["boss_mult"] = boss_mult
+	data["yura_boss_mult"] = yura_boss_mult
+	data["initial_cash"] = initial_cash
+	
+	# 書き出し
+	var json_text := JSON.stringify(data, "  ")
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		push_error("Failed to open file for write: %s (err=%d)" % [path, FileAccess.get_open_error()])
+		return
+	f.store_string(json_text)
+	f.close()
+	print_debug("Saved:", path)
+
+func load_data():
+	var path = _join(dir_path, file_name)
+	if not FileAccess.file_exists(path):
+		return
+		
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	normal_costomer_modifier = data["normal_costomer_modifier"]
+	boss_mult = data["boss_mult"]
+	yura_boss_mult = data["yura_boss_mult"]
+	initial_cash = data["initial_cash"]
+	

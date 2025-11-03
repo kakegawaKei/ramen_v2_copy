@@ -67,7 +67,6 @@ fixed_span = true
 [node name="ColorIcon" parent="." instance=ExtResource("5_ilnnu")]
 position = Vector2(79, 111)
 scale = Vector2(0.6, 0.6)
-overlay_active = false
 
 [node name="RarityIcon" parent="." instance=ExtResource("6_akkvk")]
 position = Vector2(163, 74)

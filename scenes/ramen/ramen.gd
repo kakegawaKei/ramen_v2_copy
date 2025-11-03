@@ -76,13 +76,12 @@ func get_base_score():
 	return score
 	
 	
-func alert_for_apply_topping(topping:ToppingCard):
+	
+func apply_topping(topping:ToppingCard):
 	if topping in toppings:
 		push_error(topping," is aleady applied")
 		return
 	toppings.append(topping)
-	
-func apply_topping(topping:ToppingCard):
 	add_child(topping)
 	hardpoints[toppings.size()-1].add(topping)
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
@@ -105,14 +104,12 @@ func apply_topping(topping:ToppingCard):
 	add_child(bullet)
 	EventBus.fly_to.emit(bullet,"ramen_color",GameSetting.aBeat/2)
 	$ColorIcon.visible = false
-	
-	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	bullet = $AddedScore.duplicate()
 	add_child(bullet)
 	EventBus.fly_to.emit(bullet,"ramen_color",GameSetting.aBeat/2)
 	$AddedScore.visible = false
 	
-	#await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat).timeout
 	
 	$AddedScore.position -= Vector2(0,-50)
 	$ColorIcon.position -= Vector2(0,-50)
