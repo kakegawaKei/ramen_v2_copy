@@ -66,7 +66,7 @@ func put_draggable(new_card, initial_position= global_position):
 	if aleardy_put_draggable_is_running:
 		new_card.global_position = $card_queue_pos.global_position + Vector2(30,30) * card_playing_queue.size()
 					
-		InteractionController.fast_forward(2)
+		#InteractionController.fast_forward(2)
 		return
 	
 	while card_playing_queue.size() > 0:
@@ -92,7 +92,6 @@ func _put_draggable(new_card):
 		new_card.leave_current_loccation()
 		add_child(new_card)
 		new_card.global_position = %toppingCardConsumePosition.global_position
-		new_card.z_index += 100
 		
 		await play_card(new_card)
 		#await get_tree().create_timer(GameSetting.aBeat*1).timeout
@@ -119,11 +118,12 @@ func set_customer_card(new_card):
 	
 func play_card(card:ToppingCard):	
 	
+	card.z_index += 150
 	await GameState.skill_manager().just_before_card_play(card)
 	GameState.current_ramen.alert_for_apply_topping(card)
 	await card.ready_to_opening()
 	
-	await get_tree().create_timer(GameSetting.aBeat*1).timeout
+	await get_tree().create_timer(GameSetting.aBeat/2).timeout
 	for e in stocked_effects:
 		await e.apply_effect_to_card(card)
 	#await get_tree().create_timer(GameSetting.aBeat*1).timeout
@@ -194,16 +194,17 @@ func cleanup():
 		e.apply_effect_to_hand()
 	stocked_effects = []
 	card_playing_queue = []
+	ramen = null
 
 
 	
 func is_playable(card:ToppingCard):
 	if GameSetting.cheat_all_cards_are_wild:
 		return true
-	if not GameState.current_customer:
+	if not customer_card:
 		return true
 	var last_colors = get_next_color()
-	
+	#print_debug(last_colors)
 	if get_toppings().size() > 0:
 		for ef in get_toppings()[-1].data.topping_effects:
 			if ef.effect_id == "ef_stopper":

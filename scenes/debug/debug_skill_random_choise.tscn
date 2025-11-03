@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://brekbnpr5grt4"]
+
+[ext_resource type="Script" uid="uid://c6bs56gko8oyp" path="res://scenes/debug/debug_skill_random_choise.gd" id="1_qticg"]
+
+[node name="DebugSkillRandomChoise" type="Node2D"]
+script = ExtResource("1_qticg")

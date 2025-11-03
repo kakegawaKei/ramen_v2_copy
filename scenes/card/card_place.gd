@@ -33,7 +33,7 @@ func add_card(new_card:Card, initial_position= null, move_instant=false):
 	#_align_cards(align_instant)
 	
 func card_num():
-	print( cards.size() ,"  ", temporary_leaving_cards.size())
+	#print( cards.size() ,"  ", temporary_leaving_cards.size())
 	return cards.size() + temporary_leaving_cards.size()
 	
 func _add_card(card:Card, initial_position, move_instant=false):
@@ -64,7 +64,7 @@ func child_is_held(card):
 	if card in cards:
 		temporary_leaving_cards.append(card)
 		cards.erase(card)
-		_align_cards(true)
+		_align_cards(false)
 		
 func leave_card(card):
 	if card in temporary_leaving_cards:

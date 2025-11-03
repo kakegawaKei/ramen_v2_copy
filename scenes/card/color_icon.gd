@@ -17,12 +17,14 @@ var colors:
 
 var overlay_window
 
+@export var overlay_active = true
+
 func _notification(what):
 	if what == NOTIFICATION_TRANSFORM_CHANGED:
 		overlay_hide()
 		
 func overlay_show():
-	if not visible:
+	if not visible or not overlay_active:
 		return
 	if not _colors:
 		return

@@ -42,6 +42,15 @@ offset_right = 187.0
 offset_bottom = 305.0
 horizontal_alignment = 1
 
+[node name="overlay" type="Label" parent="."]
+visible = false
+offset_left = 56.0
+offset_top = -13.0
+offset_right = 230.0
+offset_bottom = 119.0
+theme = ExtResource("3_g3p68")
+text = "右Clickで詳細"
+
 [node name="overlayGuidance" type="Area2D" parent="."]
 z_index = 999
 position = Vector2(18, 183)
@@ -52,12 +61,13 @@ collision_mask = 0
 
 [node name="CardPlace" parent="." instance=ExtResource("2_uh8y7")]
 z_index = 1000
-position = Vector2(20, 196)
+position = Vector2(20, 216)
 fixed_span = true
 
 [node name="ColorIcon" parent="." instance=ExtResource("5_ilnnu")]
 position = Vector2(79, 111)
 scale = Vector2(0.6, 0.6)
+overlay_active = false
 
 [node name="RarityIcon" parent="." instance=ExtResource("6_akkvk")]
 position = Vector2(163, 74)

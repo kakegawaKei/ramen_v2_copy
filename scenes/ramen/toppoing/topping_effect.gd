@@ -47,8 +47,8 @@ func apply_effect_to_card(card:ToppingCard):
 		"ef_multiply":
 			await anime_activate()
 			card.mult_score_mult(scale)
-			await card.get_tree().create_timer(GameSetting.effect_duration/4).timeout
-			await card.get_tree().create_timer(GameSetting.aBeat*1).timeout
+			await card.get_tree().create_timer(GameSetting.effect_duration/2).timeout
+			#await card.get_tree().create_timer(GameSetting.aBeat*1).timeout
 			
 		"ef_change_next_color":
 			await anime_activate()

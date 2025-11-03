@@ -106,9 +106,12 @@ func check_playable_cards():
 	#match state:
 		#State.PLAYING:
 	for card in GameState.hands().get_cards(Card.Type.TOPPING):
-		var eq = GameState.play_area().is_playable(card)
-		card.selectable(eq)
+		_check_playable_card(card)
 		
+func _check_playable_card(card):
+	var eq = GameState.play_area().is_playable(card)
+	card.selectable(eq)
+	
 func _on_cooking_start_button_clicked(button):
 	print_debug("_on_cooking_start_button_clicked")
 	
@@ -143,7 +146,7 @@ func drawcard(timing:DrawTiming):
 	GameState.hands().add_card(card,get_tree().get_first_node_in_group("deck").global_position)
 	card.rotation = -15.0/180*PI
 	await get_tree().create_timer(GameSetting.aBeat*2).timeout
-	check_playable_cards()
+	_check_playable_card(card)
 	
 	await GameState.skill_manager().after_draw(card)
 

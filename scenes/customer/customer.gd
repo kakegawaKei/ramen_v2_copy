@@ -55,5 +55,5 @@ func show_ramen():
 	img.show_idle_for_eat()
 
 	
-func eat():
-	await img.eat()
+func eat(n):
+	await img.eat(n)

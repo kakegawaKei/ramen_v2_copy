@@ -133,7 +133,7 @@ func consume():
 	
 	$img_open1.visible=false
 	$img_open2.visible=true
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+	await get_tree().create_timer(GameSetting.aBeat/2).timeout
 	off_ar()
 	$img_open2.visible=false
 	$img_open3.visible=true
@@ -141,8 +141,9 @@ func consume():
 	
 func get_score():
 	return floori((data.score + score_bonus) * score_mult)
+	
 func get_showing_score():
-	return (data.score + showing_score_bonus) * score_mult
+	return floori((data.score + showing_score_bonus) * score_mult)
 	
 func mult_score_mult(mult):
 	score_mult *= mult

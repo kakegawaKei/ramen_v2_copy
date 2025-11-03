@@ -19,7 +19,6 @@ var customer_data_queue:Array[CustomerData] = []
 
 var first_customer_req_score = 5
 var req_score_step_delta = 1
-var req_score_step_span = 1
 var tip = 10
 
 var boss_color = "random"
@@ -50,7 +49,7 @@ func init(stage_id, stage_level):
 		
 	first_customer_req_score = GameSetting.first_customer_req_score[stage_level-1]
 	req_score_step_delta = GameSetting.req_score_step_delta[stage_level-1]
-	boss_score = ceili( 1.5 * (first_customer_req_score + req_score_step_delta * (num_customer-2)))
+	boss_score = ceili( 1.5 * (first_customer_req_score + req_score_step_delta * (num_customer)))
 	if stage_level in GameState.run.yura_days:
 		boss_score  = ceili(boss_score * 1.3)
 	tip = (9 + stage_level) * 3
@@ -82,7 +81,10 @@ func create_customer_data_queue():
 		
 		var cd= CustomerData.new()
 		cd.colors = [colors[i]]
-		cd.target_score = first_customer_req_score + floori(float(i) / req_score_step_span) * req_score_step_delta
+		cd.target_score = first_customer_req_score + i * req_score_step_delta
+		if i >= 2:
+			cd.target_score +=  i * req_score_step_delta
+			
 		customer_data_queue.append(cd)
 		cd.tip = tip
 		var img_idx = Util.random_choice(chara_im_list,GameState.rng)

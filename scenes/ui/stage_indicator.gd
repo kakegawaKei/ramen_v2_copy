@@ -20,8 +20,9 @@ func _ready():
 	EventBus.stage_score_updated.connect(_on_stage_score_updated)
 	EventBus.cash_update.connect(_on_cash_update)
 #
-	EventBus.customer_approaching.connect(_on_customer_incoming)
+	EventBus.customer_approaching.connect(_on_customer_approaching)
 	EventBus.start_fever.connect(_on_start_fever)
+	EventBus.customer_incoming.connect(_on_customer_incoming)
 
 func _on_stage_score_updated(stage:Stage, key:String, delta):
 	if key != "fever_lv":
@@ -67,7 +68,27 @@ func initialize():
 	
 	#
 func _on_customer_incoming(cd):
+	if _running__on_customer_approaching:
+		return
+	var remove_target
+	for cfi in cfi_array:
+		if cfi.data == cd:
+			remove_target = cfi
+			break
 			
+	if remove_target:
+			
+		cfi_array.erase(remove_target)
+		remove_target.get_parent().remove_child(remove_target)
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		await _align_cfi()
+		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		if cfi_array.size()>= 1:
+			cfi_array[0].show_color()
+			
+var _running__on_customer_approaching = false
+func _on_customer_approaching(cd):
+	_running__on_customer_approaching = true
 	var remove_target
 	for cfi in cfi_array:
 		if cfi.data == cd:
@@ -91,6 +112,7 @@ func _on_customer_incoming(cd):
 	if cfi_array.size()>= 1:
 		cfi_array[0].show_color()
 	
+	_running__on_customer_approaching = false
 	
 			
 func _align_cfi(imdiate=false):

@@ -46,6 +46,7 @@ func _ready():
 		hp.activate( i < topping_limit)
 		i+=1
 	
+	EventBus.interaction_state_change.connect(_on_interaction_state_change)
 func initialize():
 	EventBus.kitchen__update_ramen.emit(self)
 	
@@ -91,6 +92,7 @@ func apply_topping(topping:ToppingCard):
 	var tween = create_tween()
 	tween.tween_property($AddedScore, "position",Vector2(0,-50),GameSetting.aBeat/4*3).as_relative()
 	await get_tree().create_timer(GameSetting.aBeat).timeout
+	topping.visible  = false
 	#await get_tree().create_timer(GameSetting.aBeat/2).timeout
 	
 	$ColorIcon.colors= topping.colors
@@ -104,7 +106,7 @@ func apply_topping(topping:ToppingCard):
 	EventBus.fly_to.emit(bullet,"ramen_color",GameSetting.aBeat/2)
 	$ColorIcon.visible = false
 	
-	await get_tree().create_timer(GameSetting.aBeat).timeout
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	bullet = $AddedScore.duplicate()
 	add_child(bullet)
 	EventBus.fly_to.emit(bullet,"ramen_color",GameSetting.aBeat/2)
@@ -172,26 +174,27 @@ func show_score():
 func finishing():
 	for hp in hardpoints:
 		hp.finalize()
-	if toppings.size()< 2:
+	if toppings.size()<= 2:
 		$"negi".global_position.y +=80
 	
-	$"negi_machine/1".visible = true
+	$"negi_machine/2".visible = true
 	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	
+	#await get_tree().create_timer(GameSetting.aBeat).timeout
 	for i in [1,2,3]:
-		$"negi_machine/1".visible = true
-		$"negi_machine/2".visible = false
+		$"negi_machine/2".visible = true
+		$"negi_machine/1".visible = false
 		if i == 3:
 			break
-		await get_tree().create_timer(GameSetting.aBeat).timeout
-		$"negi_machine/1".visible = false
-		$"negi_machine/2".visible = true
+		await get_tree().create_timer(GameSetting.aBeat/2).timeout
+		$"negi_machine/2".visible = false
+		$"negi_machine/1".visible = true
+		await get_tree().create_timer(GameSetting.aBeat/2).timeout
 		if i == 1:
 			$"negi/1".visible = true
 		if i == 2:
 			$"negi/1".visible = false
 			$"negi/2".visible = true
-		await get_tree().create_timer(GameSetting.aBeat).timeout
 		
 	await get_tree().create_timer(GameSetting.aBeat).timeout
 	$"negi_machine/1".visible = false
@@ -211,7 +214,8 @@ func get_ramen_name():
 	if prefix in prefixes:
 		if prefixes[prefix][0] == 1:
 			prefix = ""
-	prefix = tr(prefix)
+	if prefix != "":
+		prefix = tr(prefix)+"\n"
 	
 	var topping_name = ""
 	
@@ -237,7 +241,7 @@ func get_ramen_name():
 	topping_name1 = tr(topping_name1)
 	topping_name2 = tr(topping_name2)
 	
-	return prefix +"\n"+ topping_name1 +topping_name2 +"\n"+ tr("nm_ramen")
+	return prefix + topping_name1 +" "+topping_name2 +"\n"+ tr("nm_ramen")
 	
 func _choose_naming_element(naming_list)->String:
 	var max1 = 0
@@ -252,7 +256,9 @@ func _choose_naming_element(naming_list)->String:
 					
 	return ans
 	
+var finalized = false
 func finazile():
+	finalized = true
 	#scale = scale * Vector2(1.3,1.3)
 	global_position.y += - 100 
 	$name.visible = true
@@ -269,9 +275,11 @@ func finazile():
 		
 		await get_tree().create_timer(GameSetting.aBeat*1).timeout
 
-	$finalize_ve/click.visible = true
-	$finalize_ve/click.text = ">>  click  <<"
-	await get_tree().create_timer(GameSetting.aBeat/8).timeout
-	$finalize_ve/click.text = ">> click <<"
-	await get_tree().create_timer(GameSetting.aBeat/8).timeout
-	$finalize_ve/click.text = ">>click<<"
+func _on_interaction_state_change(s):
+	if finalized and s == InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE:
+		$finalize_ve/click.visible = true
+		$finalize_ve/click.text = ">>  click  <<"
+		await get_tree().create_timer(GameSetting.aBeat/8).timeout
+		$finalize_ve/click.text = ">> click <<"
+		await get_tree().create_timer(GameSetting.aBeat/8).timeout
+		$finalize_ve/click.text = ">>click<<"

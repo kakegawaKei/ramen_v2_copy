@@ -24,19 +24,19 @@ func show_idle_for_eat():
 	show_element("Larm","1")
 	show_element("Rarm","1")
 
-func eat():
+func eat(n):
 	
 	if $ramen_tmp:
 		$ramen_tmp.visible = false
 	show_element("Larm","2")
 	show_element("Rarm","2")
-	for i in range(3):
+	for i in range(n):
 		show_element("Rarm","3")
 		$mouth.visible = true
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 		show_element("Rarm","2")
 		$mouth.visible = false
-		await get_tree().create_timer(GameSetting.aBeat*1).timeout
+		await get_tree().create_timer(GameSetting.aBeat).timeout
 	show_idle_for_eat()
 	
 	

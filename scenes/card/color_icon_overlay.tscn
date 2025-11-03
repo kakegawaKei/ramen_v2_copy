@@ -27,6 +27,7 @@ offset_left = 43.0
 offset_top = 1.0
 offset_right = 343.0
 offset_bottom = 151.0
+mouse_filter = 2
 theme = ExtResource("1_0p3nv")
 text = "属性：洗練
 分かる人には分かる"

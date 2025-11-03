@@ -125,9 +125,13 @@ func pick_pack_for_shop(n):
 			list[pack] = w
 		
 	var ans = []
+	var prev_color = ""
 	for i in n:
 		#print(GameState.rng.seed, " ",GameState.rng.state)
 		var choosen = Util.random_choice(list,GameState.rng)
+		if choosen.colors[0] == prev_color:
+			choosen = Util.random_choice(list,GameState.rng)
+		prev_color = choosen.colors[0]
 		ans.append(choosen.pack_id)
 		list.erase(choosen)
 	return ans
@@ -137,24 +141,23 @@ func pick_skill_for_shop(n):
 	for skill_id in Loader.skill_loader.data_table:
 		if skill_id in skill_id_list or  Loader.skill_loader.is_not_for_sale(skill_id):
 			continue
-		list[skill_id] = 1
+		list[skill_id] = 10
 			
-		
 		
 	var ans = []
 	for i in n:
 		if list.size() == 0:
 			break
 		var choosen
-		
-		if stage_idx == 2 and i == 0:
-			var special_list = {}
-			special_list["s_good_stuff"] = 1
-			special_list["s_boost_low_rality"] = 1
-			special_list["s_firstlook"] = 1
-			choosen = Util.random_choice(special_list,GameState.rng)
-		else:
-			choosen = Util.random_choice(list,GameState.rng)
+		#
+		#if stage_idx == 2 and i == 0:
+			#var special_list = {}
+			#special_list["s_good_stuff"] = 1
+			#special_list["s_boost_low_rality"] = 1
+			#special_list["s_firstlook"] = 1
+			#choosen = Util.random_choice(special_list,GameState.rng)
+		#else:
+		choosen = Util.random_choice(list,GameState.rng)
 		ans.append(choosen)
 		list.erase(choosen)
 	return ans

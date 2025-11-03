@@ -3,7 +3,8 @@ extends Node2D
 const CLICKABLE_MASK := 1 << 7 # 8-1
 const OVERLAY_MASK := 1 << 5 # 6-1
 
-var hovered_items = []
+#var hovered_items = []
+var hovered_item = null
 var _hover_cooldown_ms := 30
 var _last_hover_ms := -1
 
@@ -49,11 +50,12 @@ func _on_interaction_state_change(state):
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		print_debug("clicked")
+		var top := _pick_topmost_area(e.position, true)
+		print_debug(top)
+		EventBus.pointer_clicked.emit(top)
 		
 		if  InteractionController.state in [ InteractionController.State.PLAYING, InteractionController.State.INTERMISSION
 		, InteractionController.State.CARD_PLAIED, InteractionController.State.BUYING_EFFECT]:
-			var top := _pick_topmost_area(e.position, true)
-			print_debug(top)
 			if top:
 				if top.has_method("on_clicked"):
 					top.call("on_clicked", e)
@@ -70,11 +72,20 @@ func _unhandled_input(e: InputEvent) -> void:
 			pass
 				
 	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
+		var top := _pick_topmost_area(e.position, true)
+		print_debug(top)
 		print_debug("right_clicked")
+		EventBus.pointer_clicked.emit(top)
+		
 		if e.pressed and InteractionController.state == InteractionController.State.IDLE:
 			InteractionController.fast_forward()
 		if e.pressed and InteractionController.state == InteractionController.State.STAGE_RESULT:
 			InteractionController.fast_forward()
+		if e.pressed and InteractionController.state in [ InteractionController.State.PLAYING, InteractionController.State.INTERMISSION
+		, InteractionController.State.CARD_PLAIED, InteractionController.State.BUYING_EFFECT]:
+			if top:
+				if top.has_method("on_clicked_right"):
+					top.call("on_clicked_right", e)
 	elif e is InputEventMouseMotion:
 		if not InteractionController.grabbing():
 				
@@ -96,38 +107,52 @@ func _unhandled_input(e: InputEvent) -> void:
 
 func _update_hover(global_pos: Vector2) -> void:
 	var top := _pick_topmost_area(global_pos,false)
-	
+	#print(top)
 	if not top:
-		
-		for hoverd_item in hovered_items:
-			if is_instance_valid(hoverd_item):
-				if hoverd_item.has_method("overlay_hide"):
-					hoverd_item.overlay_hide()
-		hovered_items = []
-		return
-	#print("_update_hover")
-	elif top in hovered_items:
-		return
-	#
-	var new_array = []
-	for hoverd_item in hovered_items:
-		if not is_instance_valid(hoverd_item):
-			continue
-		if not hoverd_item:
-			continue
-		if hoverd_item.is_ancestor_of(top):
-			#print(top)
-			#print("oya")
-			new_array.append(hoverd_item)
-		else:
-			#print(top)
-			#print("noya")
-			if hoverd_item.has_method("overlay_hide"):
-				hoverd_item.overlay_hide()
-	hovered_items = new_array
-	hovered_items.append(top)
-	if top.has_method("overlay_show"):
-		top.overlay_show()
+		if is_instance_valid(hovered_item):
+			if hovered_item.has_method("overlay_hide"):
+				hovered_item.overlay_hide()
+		hovered_item = null	
+	elif top:
+		if top != hovered_item:
+			if is_instance_valid(hovered_item):
+				if hovered_item.has_method("overlay_hide"):
+					hovered_item.overlay_hide()
+			hovered_item = null	
+			if top.has_method("overlay_show"):
+				top.overlay_show()
+				hovered_item = top	
+		#
+	#if not top:
+		#for hoverd_item in hovered_items:
+			#if is_instance_valid(hoverd_item):
+				#if hoverd_item.has_method("overlay_hide"):
+					#hoverd_item.overlay_hide()
+		#hovered_items = []
+		#return
+	##print("_update_hover")
+	#elif top in hovered_items:
+		#return
+	##
+	#var new_array = []
+	#for hoverd_item in hovered_items:
+		#if not is_instance_valid(hoverd_item):
+			#continue
+		#if not hoverd_item:
+			#continue
+		#if hoverd_item.is_ancestor_of(top):
+			##print(top)
+			##print("oya")
+			#new_array.append(hoverd_item)
+		#else:
+			##print(top)
+			##print("noya")
+			#if hoverd_item.has_method("overlay_hide"):
+				#hoverd_item.overlay_hide()
+	#hovered_items = new_array
+	#hovered_items.append(top)
+	#if top.has_method("overlay_show"):
+		#top.overlay_show()
 		
 func _pick_topmost_area(global_pos: Vector2, for_click) -> Area2D:
 	#print_debug("pta")
