@@ -16,6 +16,11 @@ func loop() -> void:
 	
 	await EventManager.trigger_stage_setup_ended(GameState.stage.stage_level)
 	
+	if GameState.run.check_event_flag("EV_TUTORIAL_SKILL") == 0 and GameSetting.tutorial_active and GameState.run.skill_id_list.size()>0:
+		GameState.run.event_flag["EV_TUTORIAL_SKILL"] = 1
+		await %TutoriorManager.tutorior_skill()
+		
+	
 	var redo_count = 0
 	var initial_loop = true
 	while not GameState.stage.is_finished():
@@ -28,8 +33,11 @@ func loop() -> void:
 			await refill_hands()
 
 		await pop_cusstomer_and_ramen(not initial_loop)
+		
 		if GameSetting.tutorial_active and GameState.stage.stage_level == 1 and GameState.current_customer.data.is_boss:		
 			%TutoriorManager.tutorior_boss()
+		elif GameSetting.tutorial_active and GameState.stage.stage_level == 1 and GameState.stage.customer_results.size()==1:	
+			await %TutoriorManager.tutorior_t2()
 			
 		GameSetting.beat_mult = 1.0
 		InteractionController.set_state(InteractionController.State.PLAYING)

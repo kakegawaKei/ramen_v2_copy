@@ -6,16 +6,18 @@ func main():
 
 
 	var ans = await select(["event_tgd_skip_stage_1_ans1", "event_tgd_skip_stage_1_ans2"])
+	$SerifBox.visible = false
 	
 	if ans == "event_tgd_skip_stage_1_ans2":
 		GameState.run.stage_idx = 4
 		GameState.run.pack_list = []
-		for id in ["p_newness_2","p_taste_2","p_taste_3","p_volume_2", "p_volume_3"]:
+		for id in ["p_newness_2","p_taste_2","p_balance_common","p_volume_2", "p_volume_2"]:
 			GameState.run.pack_list.append(Loader.pack_loader.create_topping_pack(id))
 			
-		GameState.run.skill_id_list = {"s_increace_hand":1,"s_inc_limit_by_pure_color":2, "s_trash_boost":2}
+		GameState.run.skill_id_list = {"s_trash_and_bonus":3,"s_firstlook":1}
 		GameState.run.stage_colors[3] = "volume"
 		
+		GameState.run.event_flag["EV_TGD10_SKIP_STAGES"] = 1
 	end()
 	if ans == "event_tgd_skip_stage_1_ans2":
 		GameState.set_state(GameState.State.ON_STAGE)

@@ -21,6 +21,8 @@ var boss_mult
 var req_score_step_delta
 var initial_cash
 
+var event_flag = {}
+
 func init():
 	
 	for id in ["p_newness_1","p_taste_1","p_volume_1","p_balance_common","p_balance_common"]:
@@ -63,6 +65,8 @@ func load_save_data(data):
 	boss_mult = _fetch(data,"boss_mult",GameSetting.boss_mult)
 	initial_cash = _fetch(data,"initial_cash",GameSetting.initial_cash)
 	req_score_step_delta = _fetch(data,"req_score_step_delta",GameSetting.req_score_step_delta)
+	
+	event_flag = _fetch(data,"event_flag",{})
 		
 func _fetch(data,key,default):
 	if key in data:
@@ -85,6 +89,7 @@ func make_save_data():
 	data["boss_mult"] = boss_mult
 	data["req_score_step_delta"] = req_score_step_delta
 	data["initial_cash"] = initial_cash
+	data["event_flag"] = event_flag
 	
 	return data
 
@@ -209,3 +214,9 @@ func get_next_yura_day():
 	
 func is_last_stage():
 	return stage_idx == last_stage_idx
+
+func check_event_flag(key):
+	if not key in event_flag:
+		return 0
+	else:
+		return event_flag[key]

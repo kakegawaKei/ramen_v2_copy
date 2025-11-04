@@ -48,7 +48,7 @@ func draw_score(ramen:Ramen):
 	
 	$ColorIcon.colors = GameState.play_area().get_next_color()
 	
-	$ToppingLimit.text = tr("num_addable_topping") + ":"  + str( GameState.play_area().num_playable_topping())
+	$ToppingLimit.text = tr("あと") + str( GameState.play_area().num_playable_topping()) + "個"
 
 	
 	await get_tree().create_timer(GameSetting.aBeat/2).timeout

@@ -374,7 +374,134 @@ texture = ExtResource("2_y3luv")
 region_enabled = true
 region_rect = Rect2(2650, 1342, 250, 237)
 
+[node name="turn2" type="Node2D" parent="."]
+
+[node name="1" type="Node2D" parent="turn2"]
+visible = false
+
+[node name="messagebox" type="Sprite2D" parent="turn2/1"]
+position = Vector2(1061.07, 528)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="turn2/1"]
+offset_left = 960.0
+offset_top = 473.0
+offset_right = 1280.0
+offset_bottom = 623.0
+text = "次は自力で
+やってみよう"
+
+[node name="star" type="Sprite2D" parent="turn2/1"]
+position = Vector2(888, 395)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2650, 1342, 250, 237)
+
+[node name="Label2" type="Label" parent="turn2/1"]
+offset_left = 1100.0
+offset_top = 593.0
+offset_right = 1356.0
+offset_bottom = 743.0
+text = ">>click"
+
+[node name="redo" type="Node2D" parent="."]
+
+[node name="1" type="Node2D" parent="redo"]
+
+[node name="Sprite2D5" type="Sprite2D" parent="redo/1"]
+position = Vector2(915, 258)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(417, 177, 690, 550)
+
+[node name="messagebox" type="Sprite2D" parent="redo/1"]
+position = Vector2(1153, 523)
+scale = Vector2(0.626268, 0.626268)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="redo/1"]
+offset_left = 942.0
+offset_top = 412.0
+offset_right = 1358.0
+offset_bottom = 664.0
+text = "困ったらやり直してみよう
+ペナルティ無しで、
+その客の来訪直尾に戻れる
+（回数制限無し）"
+
+[node name="star" type="Sprite2D" parent="redo/1"]
+position = Vector2(832, 366)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2650, 1342, 250, 237)
+
+[node name="Label2" type="Label" parent="redo/1"]
+offset_left = 1228.0
+offset_top = 609.0
+offset_right = 1484.0
+offset_bottom = 759.0
+text = ">>click"
+
+[node name="skill" type="Node2D" parent="."]
+visible = false
+
+[node name="1" type="Node2D" parent="skill"]
+
+[node name="messagebox" type="Sprite2D" parent="skill/1"]
+position = Vector2(1107, 137)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="skill/1"]
+offset_left = 970.5
+offset_top = 63.0
+offset_right = 1290.5
+offset_bottom = 213.0
+text = "マウスを重ねて、
+スキルの効果を
+確認しよう"
+
+[node name="Sprite2D4" type="Sprite2D" parent="skill/1"]
+position = Vector2(850, 91.9999)
+rotation = 3.5061
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(899, 939, 375, 401)
+
+[node name="star" type="Sprite2D" parent="skill/1"]
+position = Vector2(857, 176)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2650, 1342, 250, 237)
+
+[node name="Label2" type="Label" parent="skill/1"]
+offset_left = 1152.0
+offset_top = 208.0
+offset_right = 1408.0
+offset_bottom = 358.0
+text = ">>click"
+
+[node name="Sprite2D2" type="Sprite2D" parent="skill/1"]
+position = Vector2(641, 67)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(417, 177, 690, 550)
+
 [node name="boss" type="Node2D" parent="."]
+visible = false
 
 [node name="1" type="Node2D" parent="boss"]
 

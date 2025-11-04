@@ -84,6 +84,32 @@ func tutorior_fever():
 	GameState.deck.add_cards_at_front(GameSetting.tutorior_card_set_3)
 	return
 	
+func tutorior_skill():
+	var state = InteractionController.state
+	show_item($skill,true)
+	InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
+	#await EventBus.customer_incoming
+	#$"fever/1/arrow".visible = false
+	#$"fever/1/star".visible = false
+	#$"fever/2".visible = false
+	await EventBus.click_somewhere
+	show_item($skill,false)
+	InteractionController.set_state(state)
+	return
+	
+func tutorior_t2():
+	var state = InteractionController.state
+	InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
+	show_item($turn2,true)
+	await EventBus.click_somewhere
+	show_item($turn2,false)
+	
+	show_item($redo,true)
+	await EventBus.click_somewhere
+	show_item($redo,false)
+	InteractionController.set_state(state)
+	return
+	
 func show_item(target:Node2D,is_visible):
 	
 	target.visible = is_visible
@@ -141,6 +167,11 @@ func lock(key):
 			%CardTrashArea.lock(true)
 			%PlayArea.lock(true)
 			%RamenFinishingButton.lock(false)
+			%RedoButton.lock(true)
+		"ALL":
+			%CardTrashArea.lock(true)
+			%PlayArea.lock(true)
+			%RamenFinishingButton.lock(true)
 			%RedoButton.lock(true)
 
 func unlock():

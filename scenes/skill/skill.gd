@@ -133,7 +133,8 @@ func trigger(timing, trigger_card:ToppingCard):
 func fire_icon(target):
 	
 	var fly_time = GameSetting.aBeat/2
-	await get_tree().create_timer(fly_time).timeout
+	if activate_timing != "after_draw":
+		await get_tree().create_timer(fly_time).timeout
 	var icon = $active.duplicate()
 	add_child(icon)
 	icon.global_position = global_position

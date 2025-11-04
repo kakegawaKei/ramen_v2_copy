@@ -40,13 +40,6 @@ horizontal_alignment = 1
 [node name="efs" type="Node2D" parent="."]
 position = Vector2(-130, 99)
 
-[node name="ToppingLimit" type="Label" parent="."]
-visible = false
-offset_left = -127.0
-offset_top = -42.0
-offset_right = -87.0
-offset_bottom = 6.0
-
 [node name="Score" type="Node2D" parent="."]
 position = Vector2(-118, -36)
 
@@ -126,3 +119,31 @@ offset_right = 182.0
 offset_bottom = -64.0
 theme = ExtResource("5_2xnly")
 text = "ラーメン"
+
+[node name="sprite2" type="Sprite2D" parent="."]
+position = Vector2(438, 144.5)
+scale = Vector2(0.5, -0.5)
+texture = ExtResource("2_6vbuh")
+region_enabled = true
+region_rect = Rect2(1933, 98, 85, 234)
+
+[node name="sprite3" type="Sprite2D" parent="."]
+position = Vector2(301, 145)
+scale = Vector2(0.5, -0.5)
+texture = ExtResource("2_6vbuh")
+region_enabled = true
+region_rect = Rect2(1114, 98, 464, 234)
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 172.0
+offset_top = 143.0
+offset_right = 424.0
+offset_bottom = 260.0
+theme = ExtResource("5_2xnly")
+text = "盛付け可能数"
+
+[node name="ToppingLimit" type="Label" parent="."]
+offset_left = 263.0
+offset_top = 106.0
+offset_right = 303.0
+offset_bottom = 154.0
