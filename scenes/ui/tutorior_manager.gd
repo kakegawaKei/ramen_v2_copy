@@ -99,7 +99,13 @@ func tutorior_skill():
 	
 func tutorior_t2():
 	var state = InteractionController.state
-	InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE)
+	InteractionController.set_state(InteractionController.State.WAIT_FOR_CLICK_SOMEWHERE) 
+	
+	
+	show_item($refill,true)
+	await EventBus.click_somewhere
+	show_item($refill,false)
+	
 	show_item($turn2,true)
 	await EventBus.click_somewhere
 	show_item($turn2,false)

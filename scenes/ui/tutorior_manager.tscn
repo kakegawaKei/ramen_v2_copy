@@ -409,6 +409,7 @@ offset_bottom = 743.0
 text = ">>click"
 
 [node name="redo" type="Node2D" parent="."]
+visible = false
 
 [node name="1" type="Node2D" parent="redo"]
 
@@ -449,6 +450,48 @@ offset_top = 609.0
 offset_right = 1484.0
 offset_bottom = 759.0
 text = ">>click"
+
+[node name="refill" type="Node2D" parent="."]
+
+[node name="1" type="Node2D" parent="refill"]
+
+[node name="messagebox" type="Sprite2D" parent="refill/1"]
+position = Vector2(1153, 523)
+scale = Vector2(0.626268, 0.626268)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2831, 92, 786, 540)
+
+[node name="Label" type="Label" parent="refill/1"]
+offset_left = 990.0
+offset_top = 432.0
+offset_right = 1406.0
+offset_bottom = 684.0
+text = "新しい客が来たら、
+手札は七個になるまで
+補充される"
+
+[node name="star" type="Sprite2D" parent="refill/1"]
+position = Vector2(833, 637)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(2650, 1342, 250, 237)
+
+[node name="Label2" type="Label" parent="refill/1"]
+offset_left = 1228.0
+offset_top = 609.0
+offset_right = 1484.0
+offset_bottom = 759.0
+text = ">>click"
+
+[node name="Sprite2D4" type="Sprite2D" parent="refill/1"]
+position = Vector2(910, 680)
+rotation = 2.25977
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_y3luv")
+region_enabled = true
+region_rect = Rect2(899, 939, 375, 401)
 
 [node name="skill" type="Node2D" parent="."]
 visible = false

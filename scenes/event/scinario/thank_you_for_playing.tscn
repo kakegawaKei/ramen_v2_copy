@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://dibhhsjrro3sf"]
+[gd_scene load_steps=4 format=3 uid="uid://dibhhsjrro3sf"]
 
 [ext_resource type="Script" uid="uid://cx3i5qrikve72" path="res://scenes/event/scinario/thank_you_for_playing.gd" id="1_vikem"]
+[ext_resource type="Texture2D" uid="uid://d2nsmi1sd7qaj" path="res://assets/my_assets/images/event/nekosan_03.png" id="2_50rmq"]
+[ext_resource type="Texture2D" uid="uid://dh6gh16twuo6v" path="res://texture/card/icon_heart.tres" id="3_l8h4e"]
 
 [node name="ThankYouForPlaying" type="Node2D"]
 z_index = 1000
@@ -42,3 +44,25 @@ offset_top = 811.0
 offset_right = 1503.0
 offset_bottom = 910.0
 horizontal_alignment = 1
+
+[node name="Nekosan03" type="Sprite2D" parent="."]
+position = Vector2(301, 650)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_50rmq")
+region_enabled = true
+region_rect = Rect2(0, 171, 1230, 1821)
+
+[node name="Nekosan04" type="Sprite2D" parent="."]
+position = Vector2(500, 1209)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_50rmq")
+region_enabled = true
+region_rect = Rect2(1652, 894, 452, 744)
+
+[node name="Nekosan05" type="Sprite2D" parent="."]
+position = Vector2(538, 228)
+rotation = 0.404876
+scale = Vector2(1.21023, 1.21023)
+texture = ExtResource("3_l8h4e")
+region_enabled = true
+region_rect = Rect2(39, 42, 195, 176)

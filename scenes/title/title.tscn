@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://f6v3buou6arr"]
+[gd_scene load_steps=20 format=3 uid="uid://f6v3buou6arr"]
 
 [ext_resource type="Script" uid="uid://bqb3dx3dn5i04" path="res://scenes/title/title.gd" id="1_5vtrw"]
 [ext_resource type="Texture2D" uid="uid://s5ydrdas3gny" path="res://assets/my_assets/images/kitchen/bg/main_back.png" id="2_awdk6"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://be02ow7wosnqu" path="res://scenes/ui/game_start_button.tscn" id="14_784tc"]
 [ext_resource type="Script" uid="uid://b0n8nyr0tuntd" path="res://scenes/ui/game_start_button.gd" id="15_rtgr4"]
 [ext_resource type="Script" uid="uid://dqjflbgdxsbau" path="res://scenes/title/title_setting_window.gd" id="17_bjs8b"]
+[ext_resource type="Texture2D" uid="uid://c1eiv0h3rhvsl" path="res://assets/my_assets/images/pr/QR_steam.png" id="18_dawno"]
+[ext_resource type="Texture2D" uid="uid://c7w455ibgrcbc" path="res://assets/my_assets/images/ui/overlay_window.png" id="18_xraam"]
 
 [node name="Title" type="Node2D"]
 script = ExtResource("1_5vtrw")
@@ -125,3 +127,33 @@ offset_right = 145.0
 offset_bottom = 1048.0
 text = "TGD10"
 script = ExtResource("17_bjs8b")
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(1488, 841)
+
+[node name="QrSteam2" type="Sprite2D" parent="Node2D"]
+position = Vector2(119.045, 23)
+scale = Vector2(0.545728, 0.545728)
+texture = ExtResource("18_xraam")
+region_enabled = true
+region_rect = Rect2(45, 52, 704, 575)
+
+[node name="QrSteam3" type="Sprite2D" parent="Node2D"]
+position = Vector2(352, 23)
+scale = Vector2(0.545728, 0.545728)
+texture = ExtResource("18_xraam")
+region_enabled = true
+region_rect = Rect2(1027, 52, 150, 575)
+
+[node name="QrSteam" type="Sprite2D" parent="Node2D"]
+position = Vector2(163, 76)
+scale = Vector2(0.498132, 0.498132)
+texture = ExtResource("18_dawno")
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_left = -42.0
+offset_top = -106.0
+offset_right = 616.0
+offset_bottom = -7.0
+text = "Steamウィッシュリストは
+こちらから(ΦωΦ)"
